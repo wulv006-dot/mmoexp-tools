@@ -1,0 +1,5 @@
+# Documentation only; verify actual arguments before use.
+[Service]
+User=mmoexp-tools-preview
+WorkingDirectory=<APP_DIRECTORY>
+ExecStart=<VERIFIED_ROUTER_EXECUTABLE_AND_ARGUMENTS>

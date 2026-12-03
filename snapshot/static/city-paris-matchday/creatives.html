@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>FC27 曼城 × 巴黎 · 引流素材预览</title><link rel="stylesheet" href="styles.css?v=6"><link rel="stylesheet" href="creatives.css?v=6"></head>
+<body>
+  <div class="creative-toolbar"><a href="index.html">← 活动页</a><strong>引流素材预览</strong><p>800 × 216 Banner · 560 × 715 弹窗；英文文字为独立网页层，可修改。</p></div>
+  <main class="creative-main">
+    <section class="creative-section banner-section"><h1>主站 Banner <small>800 × 216</small></h1>
+      <a class="campaign-banner" href="index.html?utm_source=mmoexp&utm_medium=onsite&utm_campaign=fc27_city_paris_20261014&utm_content=home_banner#bundles" aria-label="Explore City and Paris FC27 bundles">
+        <div class="banner-stadium"></div><img class="banner-haaland" src="assets/haaland.jpg" alt=""><img class="banner-dembele" src="assets/dembele.png" alt=""><span class="banner-vs" aria-hidden="true">VS</span>
+        <img class="banner-brand" src="assets/mmoexp-logo.png" alt="MMOEXP"><div class="banner-copy"><p>FC27 · CHAMPIONS LEAGUE MATCHDAY</p><h2>CITY vs PARIS.<br><span>BUILD YOUR XI.</span></h2><div class="banner-deal"><b>30% OFF</b><span>11-PLAYER BUNDLES<small>LIMITED TIME</small></span></div><span class="banner-cta">EXPLORE THE BUNDLES ↗</span></div>
+      </a><p class="creative-note">左侧为文案安全区，右侧为真实球员形象。30%基准为对应11卡的Market Price合计，详细规则见落地页；此图为待金额核实的设计稿。</p>
+    </section>
+    <section class="creative-section popup-section"><h1>主站弹窗 <small>560 × 715</small></h1>
+      <div class="campaign-popup"><button type="button" class="popup-close" aria-label="Close promotional preview">×</button><div class="popup-visual"><span class="popup-team-word">CITY / PARIS</span><img class="popup-haaland" src="assets/haaland.jpg" alt="Erling Haaland"><img class="popup-dembele" src="assets/dembele.png" alt="Ousmane Dembélé"><b class="popup-vs">VS</b><span class="popup-fixture">14 OCT 2026 · CHAMPIONS LEAGUE</span></div><div class="popup-copy"><img class="popup-brand" src="assets/mmoexp-logo.png" alt="MMOEXP"><p>THE FC27 MATCHDAY COLLECTION</p><h2>BIG NIGHT.<br><span>YOUR XI.</span></h2><div class="popup-discount"><b>30%</b><span>OFF</span></div><div class="popup-description">Choose your club. Build your FC27 squad.<br>Base Gold cards. Limited-time matchday deals.</div><a class="button primary" href="index.html?utm_source=mmoexp&utm_medium=onsite&utm_campaign=fc27_city_paris_20261014&utm_content=popup#bundles">CHOOSE YOUR BUNDLE <span>↗</span></a><p class="popup-basis">*Compared with the combined Market Price on MMOEXP player pages for the same 11 cards. Not a previous selling price.</p><button class="popup-dismiss" type="button">Maybe later</button></div></div><p class="creative-note">预览中的关闭按钮会隐藏弹窗，可刷新恢复；正式触发与频控复用主站现有系统。</p>
+    </section>
+  </main>
+  <script>
+    const mode = new URLSearchParams(location.search).get('mode');
+    if (['banner','popup','artwork'].includes(mode)) document.body.dataset.mode = mode;
+    document.querySelectorAll('.popup-close,.popup-dismiss').forEach(button => button.addEventListener('click', () => document.querySelector('.campaign-popup').hidden = true));
+  </script>
+</body></html>

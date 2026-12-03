@@ -1,0 +1,4 @@
+# Documentation only. Not installable as-is.
+[Service]
+User=mmoexp-tools-ingress
+ExecStart=<VERIFIED_CADDY_EXECUTABLE_AND_ARGUMENTS>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leonida Atlas · GTA VI | MMOEXP</title><base href="/tools/gta6/leonida-atlas/">
+<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="atlas.css">
+<script defer src="leaflet.js"></script><script defer src="atlas.js"></script></head>
+<body><header><a class="back" href="/tools?game=gta6" aria-label="Back to GTA VI tools">‹ <span>Game tools</span></a><span class="divider"></span><strong>Leonida Atlas</strong><small>GTA VI</small><button id="about">Map credits</button></header>
+<main>
+<aside id="sidebar" aria-label="Location explorer"><div id="explorer">
+<div class="panel-head"><h1>Explore Leonida</h1><button class="mobile" id="close-menu" aria-label="Close explorer">×</button></div>
+<label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Search names, types or districts" aria-label="Search locations"></label>
+<div class="filters"><label>Category<select id="category"><option value="">All categories</option></select></label><label>Collection<select id="collection"><option value="">All locations</option><option value="saved">Saved</option><option value="found">Found</option><option value="unfound">Unfound</option><option value="personal">My pins</option></select></label></div>
+<label class="region-label">Jump to a district<select id="district"><option value="">Choose a district</option></select></label>
+<div class="count"><strong id="total" aria-live="polite">Loading locations…</strong><span id="found-total"></span></div>
+<div id="results"></div><button id="more" hidden>Show more locations</button>
+</div></aside>
+<section id="stage" aria-label="Interactive Leonida map"><div id="map" aria-label="Map of Leonida"></div>
+<button class="mobile float" id="open-menu">Explore locations</button>
+<div class="map-buttons"><button id="plus" title="Zoom in" aria-label="Zoom in">+</button><button id="minus" title="Zoom out" aria-label="Zoom out">−</button><button id="fit" title="Fit Leonida" aria-label="Fit Leonida">⛶</button></div>
+<button id="add-pin" class="float">＋ My pin</button>
+<div id="instruction" hidden class="float" role="status">Tap the map to place your pin. <button id="center-pin">Use map center</button> <button id="cancel-pin">Cancel</button></div>
+<article id="detail" hidden aria-label="Location details"><div class="panel-head"><span id="detail-type"></span><button id="close-detail" aria-label="Close location">×</button></div><h2 id="place-name" tabindex="-1"></h2><p id="place-area"></p><p id="description"></p>
+<div class="actions"><button id="found">Mark found</button><button id="save">Save</button><button id="share">Copy link</button></div>
+<label class="note" for="note">Private note</label><textarea id="note" maxlength="1000" rows="2" placeholder="Add a note on this device"></textarea><p id="feedback" role="status"></p></article>
+<div class="attribution">Map data © <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div></section>
+</main>
+<dialog id="drawer" aria-label="Explore locations"></dialog>
+<dialog id="credit-dialog"><h2>Map credits</h2><p>Geography and locations from <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. MMOEXP redrew the cartography and reorganised the location data for this edition. Community positions may vary from the game.</p><p>Map engine: <a href="https://leafletjs.com/">Leaflet</a>. Saved locations, notes and personal pins stay in this browser. Independent fan tool.</p><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="pin-dialog"><form id="pin-form"><h2>Name your pin</h2><label>Pin name<input id="pin-name" required maxlength="80" autocomplete="off"></label><div class="actions"><button type="submit">Add pin</button><button type="button" id="dismiss-pin">Cancel</button></div></form></dialog>
+<noscript>Enable JavaScript to explore the map.</noscript></body></html>
