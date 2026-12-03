@@ -110,20 +110,25 @@ function render(){
  dialog.classList.add('login-drawer');dialog.setAttribute('aria-labelledby','login-title');
  dialog.innerHTML=window.mcMarkup("<div class=\"login-template-head\"><span>MMOEXP · LOG IN</span><button type=\"button\" class=\"login-close\" data-close aria-label=\"Close sign-in\">×</button></div><div class=\"login-content\"><h2 id=\"login-title\">Log in to Match Center</h2><p class=\"login-lead\">Use your MMOEXP account. Your predictions and rewards stay with your account.</p><div class=\"login-socials\"><button type=\"button\" data-main-social=\"google\"><span class=\"login-social-icon login-google\" aria-hidden=\"true\">G</span><span>Continue with Google</span></button><button type=\"button\" data-main-social=\"facebook\"><span class=\"login-social-icon login-facebook\" aria-hidden=\"true\">f</span><span>Continue with Facebook</span></button></div><div class=\"login-divider\" aria-hidden=\"true\">or continue with email</div><form id=\"arena-main-form\"><label for=\"arena-email\">Email</label><div class=\"login-field\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"m4 7 8 6 8-6\"/></svg><input placeholder=\"you@example.com\" id=\"arena-email\" name=\"email\" type=\"email\" required autocomplete=\"username\" maxlength=\"254\"></div><label for=\"arena-password\">Password</label><div class=\"login-field\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"5\" y=\"10\" width=\"14\" height=\"11\" rx=\"3\"/><path d=\"M8 10V7a4 4 0 0 1 8 0v3m-4 5v2\"/></svg><input placeholder=\"Enter your password\" id=\"arena-password\" name=\"password\" type=\"password\" required autocomplete=\"current-password\" maxlength=\"256\"></div><p id=\"arena-error\" role=\"alert\"></p><button class=\"login-submit\" type=\"submit\">Log in and continue</button></form><p class=\"login-signup\">No account yet? <a href=\"https://www.mmoexp.com/#login\" target=\"_blank\" rel=\"noopener\">Create one on MMOEXP</a></p></div>");
  const form=$('#arena-main-form'),error=$('#arena-error'),password=$('#arena-password');
- let loginBusy=false;const loginButtons=[form.querySelector('[type="submit"]'),...dialog.querySelectorAll('[data-main-social]')];
+ const continueButton=document.createElement('button');
+ continueButton.type='button';continueButton.className='login-submit';
+ continueButton.textContent='Continue with MMOEXP';
+ if(MatchMainSite.hasToken()) form.before(continueButton);
+ let loginBusy=false;const loginButtons=[continueButton,form.querySelector('[type="submit"]'),...dialog.querySelectorAll('[data-main-social]')];
  const current=()=>dialog.open&&dialog.querySelector('#arena-main-form')===form;
- async function attempt(social){
+ async function attempt(social,resume=false){
   if(loginBusy||!current())return;
   loginBusy=true;loginButtons.forEach(b=>b.disabled=true);error.textContent='';
   try{
-   if(await MatchMainSite.login({email:$('#arena-email').value,password:password.value,social})){
-    const signedIn=await ArenaAuth.refresh({force:true});
+   if(resume||await MatchMainSite.login({email:$('#arena-email').value,password:password.value,social})){
+    const signedIn=await ArenaAuth.continueSession();
     if(!signedIn)throw Error('Unable to confirm your MMOEXP session.');
     if(dialog.open)close();
    }
   }catch(e){if(current())error.textContent=e.message;}
   finally{password.value='';loginBusy=false;loginButtons.forEach(b=>b.disabled=false);}
  }
+ continueButton.onclick=()=>attempt(undefined,true);
  form.onsubmit=e=>{e.preventDefault();if(form.reportValidity())attempt();};
  dialog.querySelectorAll('[data-main-social]').forEach(button=>button.onclick=()=>attempt(button.dataset.mainSocial));
  if(!dialog.open)openDialog();$('#arena-email').focus({preventScroll:true});dialog.scrollTop=0;
@@ -150,12 +155,11 @@ function render(){
  const action=e.target.closest('[data-arena]');if(action){const a=action.dataset.arena;if(a==='account'){location.href='account.html';return;}
  if(a==='verify')verify();
  if(a==='signout'){
-  if(window.MatchHost&&MatchHost.enabled)return P2.toast('Use the account menu in the MMOEXP header to sign out.');
-  dialog.innerHTML=window.mcMarkup('<div class="arena-eyebrow">EMAIL SETTINGS</div><h2>Sign out of this email?</h2><p>'+esc(state.email)+'</p><p>Your coins, tickets, predictions and check-in history are linked to your account. Signing in again does not award another email bonus.</p><button type="button" id="arena-confirm-signout">Sign out</button><button class="arena-cancel" type="button" data-close>Cancel</button>');
+  dialog.innerHTML=window.mcMarkup('<h2>Sign out of Match Center?</h2><p>'+esc(state.email)+'</p><button type="button" id="arena-confirm-signout">Sign out</button><button class="arena-cancel" type="button" data-close>Cancel</button>');
   openDialog();$('#arena-confirm-signout').onclick=async()=>{try{await ArenaAuth.logout();state=ArenaStore.read()||initial();close();render();P2.toast('Signed out. Your local preview history is kept.');}catch(e){P2.toast('Unable to sign out. Please try again.');}};
  }
  if(a==='matches'){const target=document.querySelector('#hot')||document.querySelector('.feed');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});else location.href='sports.html';}
- if(a==='daily'){state=ArenaStore.read()||initial();if(!state.verified){verify();return;}try{const claim=await ArenaStore.claimDaily(state,Date.now());save();render();P2.toast('Check-in claimed: +'+claim.tickets+' prediction tickets.'+(claim.couponUnavailable?' The check-in coupon is temporarily unavailable.':''));if(claim.couponOrder&&window.CouponView)CouponView.open(claim.couponOrder);}catch(error){P2.toast(({daily_claimed:'Daily reward already claimed.',checkin_coupon_unavailable:'The check-in coupon is unavailable. Please contact support.',checkin_coupon_sold_out:'The check-in coupon is out of stock. No reward was claimed.',invalid_coupon:'The coupon settings need to be checked.',verify_required:'Please verify your email first.'})[error.message]||'Unable to claim daily rewards.');render();}}
+ if(a==='daily'){state=ArenaStore.read()||initial();if(!state.verified){verify();return;}try{const claim=await ArenaStore.claimDaily(state,Date.now());save();render();P2.toast('Check-in claimed: +'+claim.tickets+' prediction tickets.'+(claim.couponUnavailable?' The check-in coupon is temporarily unavailable.':''));if(claim.couponOrder&&window.CouponView)CouponView.open(claim.couponOrder);}catch(error){P2.toast(({coupon_email_unsupported:'Your account email is not supported for automatic coupon delivery. Please contact customer support.',daily_claimed:'Daily reward already claimed.',checkin_coupon_unavailable:'The check-in coupon is unavailable. Please contact support.',checkin_coupon_sold_out:'The check-in coupon is out of stock. No reward was claimed.',invalid_coupon:'The coupon settings need to be checked.',verify_required:'Please verify your email first.'})[error.message]||'Unable to claim daily rewards.');render();}}
  if(a==='rewards'){const shop=document.querySelector('#reward-shop');if(shop)shop.scrollIntoView({behavior:'smooth',block:'start'});else location.href='rewards.html';}
  if(a==='reset'&&confirm('Reset this local points preview?')){state=initial();ArenaStore.log(state,'guest',state.balance,'Preview reset welcome points');save();render();}return;}
  const reward=e.target.closest('[data-legacy-reward]');if(reward){if(!state.verified)return verify();const cost=Number(reward.dataset.reward);if(state.balance<cost)return P2.toast('Keep predicting to reach this reward.');state.balance-=cost;state.redemptions.push({name:reward.dataset.name,cost});ArenaStore.log(state,'redeem',-cost,reward.dataset.name);save();render();P2.toast('Demo redemption recorded. No real reward was issued.');return;}

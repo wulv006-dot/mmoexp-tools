@@ -91,7 +91,8 @@ function createAuth(S, options = {}) {
    let body;try{body=JSON.parse(raw||'{}');}catch{throw error('invalid_json');}
    if(url.pathname==='/api/auth/request-code'){json(200,await request(body.email,H.ip(req)));}
    else if(url.pathname==='/api/auth/verify'){const result=verify(body.challengeId,body.code,token);res.setHeader('Set-Cookie',cookie(result.token,30*86400));json(200,{account:result.account,bonusGranted:result.bonusGranted});}
-   else if(url.pathname==='/api/auth/logout'){logout(token);if(main)S.q.run('DELETE FROM mc_sessions WHERE token_hash=?',hash(token));res.setHeader('Set-Cookie',cookie('',0));json(200,{ok:true});}
+   else if(main&&url.pathname==='/api/auth/sync'){json(200,{account:await main.resolve(req,res,{explicit:true})});}
+   else if(url.pathname==='/api/auth/logout'){if(main)main.logout(req,res);else{logout(token);res.setHeader('Set-Cookie',cookie('',0));}json(200,{ok:true});}
    else throw error('not_found',404);
   }catch(e){if(e.retryAfter)res.setHeader('Retry-After',String(e.retryAfter));json(e.status||500,{error:e.status?e.message:'auth_unavailable',retryAfter:e.retryAfter});}
   return true;

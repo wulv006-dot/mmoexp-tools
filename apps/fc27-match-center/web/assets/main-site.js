@@ -31,7 +31,7 @@
  }
  async function appFetch(route,init={}){
   await exchanged;
-  if(!/^api\/(?:arena\/(?:state|pick|daily|redeem|catalog|membership)|auth\/(?:me|providers|logout))$/.test(route)) throw Error('invalid_identity_route');
+  if(!/^api\/(?:arena\/(?:state|pick|daily|redeem|catalog|membership)|auth\/(?:me|providers|logout|sync))$/.test(route)) throw Error('invalid_identity_route');
   const headers=new Headers(init.headers);
   const value=token();
   if(value&&route!=='api/arena/catalog')headers.set('X-MC-Main-Token',value);
@@ -52,5 +52,5 @@
   }
   return true;
  }
- window.MatchMainSite={appFetch,login};
+ window.MatchMainSite={appFetch,login,hasToken:()=>Boolean(token())};
 })();

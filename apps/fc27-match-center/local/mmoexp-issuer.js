@@ -1,7 +1,8 @@
 'use strict';
 const {rowPolicy,stable,chinaDate}=require('./coupon-templates');
-const {grantResult}=require('./targeted-receipt');
+const {grantResult,receiptJob}=require('./targeted-receipt');
 const {gatewayRows}=require('./gateway-rows');
+const {validJobId}=require('./gateway-policy');
 function createMmoexpIssuer(gateway,now=Date.now){
  async function precheck(order){
   const {row}=await gateway.template(order.templateId);
@@ -28,29 +29,55 @@ function createMmoexpIssuer(gateway,now=Date.now){
   return /^[1-9]\d*$/.test(String(row.id))&&(!id||String(row.id)===id)&&String(row.member_id)===order.recipient_uid&&
     String(row.coupon_id)===String(order.templateId)&&row.grant_batch_no===batch;
  }
- async function lookup(order,batch){
-  const data=await gateway.byBatch(batch), list=gatewayRows(data,'grant_batch_no',batch,20);
-  if(list.length===0&&data.total!==undefined&&Number(data.total)===0) return {state:'absent'};
-  if(list.length===1&&Number(data.total)===1&&match(list[0],order,batch)) return {state:'issued',id:String(list[0].id)};
+ async function lookup(order,batch,{watch=false}={}){
+  const data=await gateway.byBatch(batch);
+  if(watch){
+   const lists=[data?.rows,data?.list].filter(Array.isArray);
+   const exact=lists.flat().find(row=>row?.grant_batch_no===batch&&
+    String(row.member_id)===order.recipient_uid&&String(row.coupon_id)===String(order.templateId));
+   const duplicate=lists.some(rows=>rows.filter(row=>row?.grant_batch_no===batch).length>1);
+   if(exact) return {state:'issued',id:match(exact,order,batch)?String(exact.id):null,duplicate};
+   if(duplicate) return {state:'duplicate_batch'};
+  }
+  const list=gatewayRows(data,'grant_batch_no',batch,20);
+  if(list.length===0&&data.total===0) return {state:'absent'};
+  if(list.length===1&&data.total===1&&match(list[0],order,batch)) return {state:'issued',id:String(list[0].id)};
   return {state:'uncertain'};
  }
  async function resolve(data,order,batch,job){
+  const reported=receiptJob(data);
+  const evidence=reported??job;
+  if((evidence&&!validJobId(evidence))||(job&&reported&&reported!==job)) {
+   return {state:'uncertain',job:evidence,reason:'job_unqueryable'};
+  }
   const receipt=grantResult(data,order.recipientEmail,batch,job);
   if(receipt.state==='confirmed'){
-   const list=gatewayRows(await gateway.byMember(order.recipient_uid),'member_id',order.recipient_uid,20);
-   if(list.filter(row=>row.grant_batch_no===batch).length===1&&list.some(row=>match(row,order,batch,receipt.id))) return {state:'issued',id:receipt.id};
-   return {state:'uncertain'};
+   try{
+    const list=gatewayRows(await gateway.byMember(order.recipient_uid),'member_id',order.recipient_uid,20);
+    if(list.filter(row=>row.grant_batch_no===batch).length===1&&list.some(row=>match(row,order,batch,receipt.id))) {
+     return {state:'issued',id:receipt.id,job:evidence};
+    }
+   }catch{}
+   return {state:'uncertain',job:evidence,reason:'possible_grant'};
   }
   if(receipt.state==='pending') return receipt;
-  if(['pending_register','limit','rejected'].includes(receipt.state)) {
-   return {state:'failed_refundable',reason:receipt.state};
+  if(receipt.state==='pending_register') return {state:'hold_pending_register',job:evidence,reason:receipt.state};
+  if(['limit','rejected'].includes(receipt.state)) {
+   return {state:'failed_refundable',job:evidence,reason:receipt.state};
   }
-  return {state:'uncertain'};
+  return {state:'uncertain',job:evidence,reason:possibleGrant(data)?'possible_grant':undefined};
+ }
+ function possibleGrant(data){
+  return Boolean(data?.mode==='async'||data?.success||data?.pending_register||Array.isArray(data?.rows)&&
+   data.rows.some(row=>row?.member_coupon_id&&!['0',0].includes(row.member_coupon_id)));
  }
  async function issue(order,batch){
-  const {submission,data}=await gateway.grant({templateId:Number(order.templateId),batch,email:order.recipientEmail});
+  const {submission,data,job=receiptJob(data)}=await gateway.grant({templateId:Number(order.templateId),batch,email:order.recipientEmail});
+  if(job&&!validJobId(job)) return {state:'uncertain',job,reason:'job_unqueryable'};
   if(submission==='not_submitted') return {state:'precheck_paused',reason:'gateway_not_submitted'};
-  if(submission!=='submitted') return {state:'uncertain',reason:'submission_unconfirmed'};
+  if(submission!=='submitted'||job&&job!==receiptJob(data)) {
+   return {state:'uncertain',job,reason:possibleGrant(data)?'possible_grant':'submission_unconfirmed'};
+  }
   return resolve(data,order,batch);
  }
  return {precheck,lookup,issue,

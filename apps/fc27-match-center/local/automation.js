@@ -1,6 +1,8 @@
 'use strict';
 const {fail}=require('./http-security');
+const {validGrantEmail,validJobId}=require('./gateway-policy');
 const hour=3600000;
+const watchPeriod=7*24*hour;
 function createAutomation(S,wallet,{now=Date.now,issuer,uidLimit=Number(process.env.MC_UID_DAILY_LIMIT||3),templateLimit=Number(process.env.MC_TEMPLATE_DAILY_LIMIT||20)}={}){
  if(![uidLimit,templateLimit].every(n=>Number.isSafeInteger(n)&&n>0)) throw Error('invalid_coupon_limit');
  S.q.exec(`CREATE TABLE IF NOT EXISTS mc_coupon_control(id INTEGER PRIMARY KEY CHECK(id=1), enabled INTEGER NOT NULL);
@@ -14,9 +16,16 @@ function createAutomation(S,wallet,{now=Date.now,issuer,uidLimit=Number(process.
  CREATE INDEX IF NOT EXISTS mc_coupon_submission_day ON mc_coupon_submissions(template_id,day);`);
  S.tx(()=>{
   const columns=new Set(S.q.all('PRAGMA table_info(arena_coupon_dispatch)').map(column=>column.name));
-  for(const name of ['submitted_at','uncertain_at','first_empty_at','last_empty_at','refunded_at','late_coupon_id']){
-   if(!columns.has(name)) S.q.exec('ALTER TABLE arena_coupon_dispatch ADD COLUMN '+name+(name==='late_coupon_id'?' TEXT':' INTEGER'));
+  for(const name of ['submitted_at','uncertain_at','first_empty_at','last_empty_at','refunded_at','late_coupon_id','watch_alert']){
+   if(!columns.has(name)) S.q.exec('ALTER TABLE arena_coupon_dispatch ADD COLUMN '+name+(['late_coupon_id','watch_alert'].includes(name)?' TEXT':' INTEGER'));
   }
+  for(const {order_id} of S.q.all("SELECT order_id FROM arena_coupon_dispatch WHERE state='failed_refundable' AND reason='pending_register'")){
+   S.q.run("UPDATE arena_coupon_dispatch SET state='hold_pending_register' WHERE order_id=?",order_id);
+   wallet.syncCoupon(order_id,'hold_pending_register');
+  }
+  S.q.run(`UPDATE arena_coupon_dispatch SET state='uncertain',reason='job_unqueryable',next_at=0
+   WHERE state IN ('pending','uncertain') AND
+   ((state='pending' AND job_id IS NULL) OR length(job_id) NOT BETWEEN 1 AND 64 OR job_id GLOB '*[^A-Za-z0-9_-]*')`);
   // Legacy submission reservations have no exact time or qualifying empty reads.
   const migratedAt=now();
   S.q.run(`UPDATE arena_coupon_dispatch SET submitted_at=? WHERE submitted_at IS NULL
@@ -24,10 +33,10 @@ function createAutomation(S,wallet,{now=Date.now,issuer,uidLimit=Number(process.
    AND order_id IN (SELECT order_id FROM mc_coupon_submissions)`,migratedAt);
   S.q.run("UPDATE arena_coupon_dispatch SET uncertain_at=? WHERE state='uncertain' AND uncertain_at IS NULL",migratedAt);
   const priorRefunds=S.q.all(`SELECT d.order_id,o.data FROM arena_coupon_dispatch d JOIN arena_orders o ON o.id=d.order_id
-   WHERE d.state='refunded' AND d.absence_at IS NOT NULL AND d.refunded_at IS NULL`);
+   WHERE d.state='refunded' AND (d.absence_at IS NOT NULL OR d.reason='pending_register') AND d.refunded_at IS NULL`);
   for(const row of priorRefunds){
    const refundedAt=Date.parse(JSON.parse(row.data).cancelledAt);
-   if(Number.isFinite(refundedAt)&&migratedAt-refundedAt<=7*24*hour){
+   if(Number.isFinite(refundedAt)){
     S.q.run('UPDATE arena_coupon_dispatch SET refunded_at=?,next_at=? WHERE order_id=?',refundedAt,refundedAt+6*hour,row.order_id);
    }
   }
@@ -38,7 +47,8 @@ function createAutomation(S,wallet,{now=Date.now,issuer,uidLimit=Number(process.
  const order=id=>{const row=S.q.get('SELECT data FROM arena_orders WHERE id=?',id);return row&&JSON.parse(row.data);};
  const businessDay=()=>new Date(now()+8*3600000).toISOString().slice(0,10);
  function reserve(o){
-  if(!enabled()||!issuer||!o.recipientEmail||!o.recipient_uid||!/^[1-9]\d*$/.test(String(o.templateId||''))||
+  if(!validGrantEmail(o.recipientEmail)) throw fail('coupon_email_unsupported',409);
+  if(!enabled()||!issuer||!o.recipient_uid||!/^[1-9]\d*$/.test(String(o.templateId||''))||
      o.couponAutoIssue!==true||o.couponScene!=='targeted') throw fail('coupon_issuance_paused',409);
   const day=businessDay(), template=String(o.templateId);
   if(S.q.get('SELECT count(*) n FROM mc_coupon_limits WHERE uid=? AND day=?',o.recipient_uid,day).n>=uidLimit||
@@ -66,9 +76,10 @@ function createAutomation(S,wallet,{now=Date.now,issuer,uidLimit=Number(process.
   if(row?.state==='submitting'){write(o,{state:'uncertain',reason:'submission_interrupted'},'submitting');return;}
   if(row?.state==='pending'){
    try{write(o,await issuer.poll(o,batch,row.job_id),'pending');}
-   catch{write(o,{state:'uncertain',reason:'job_read_unconfirmed'},'pending');}
+   catch{write(o,{state:'uncertain',reason:validJobId(row.job_id)?'job_read_unconfirmed':'job_unqueryable'},'pending');}
    return;
   }
+  if(!validGrantEmail(o.recipientEmail)){write(o,{state:'precheck_paused',reason:'coupon_email_unsupported'},null);return;}
   if(!enabled()){write(o,{state:'precheck_paused',reason:'issuance_paused'},null);return;}
   let lookup;
   try{lookup=await issuer.lookup(o,batch);}
@@ -114,36 +125,52 @@ function createAutomation(S,wallet,{now=Date.now,issuer,uidLimit=Number(process.
   }finally{running=false;}
  }
  function refundEligible(row,t=now()){
-  return row?.state==='uncertain'&&!row.job_id&&row.submitted_at!=null&&t-row.submitted_at>=24*hour&&
+  return row?.state==='uncertain'&&!row.job_id&&!['possible_grant','job_unqueryable'].includes(row.reason)&&row.submitted_at!=null&&t-row.submitted_at>=24*hour&&
    row.first_empty_at!=null&&row.last_empty_at-row.first_empty_at>=hour;
  }
  async function monitorRefund(row){
+  const end=row.refunded_at+watchPeriod;
+  const expired=now()>end&&row.next_at<end;
   let result;
-  try{result=await issuer.lookup(order(row.order_id),row.batch);}
+  try{result=expired?{state:'expired'}:await issuer.lookup(order(row.order_id),row.batch,{watch:true});}
   catch{result={state:'unconfirmed'};}
   S.tx(()=>{
    const current=get(row.order_id);
    if(current?.state!=='refunded'||current.next_at!==row.next_at||current.late_coupon_id) return;
-   const end=row.refunded_at+7*24*hour;
-   const next=now()<end?Math.min(now()+6*hour,end):0;
-   S.q.run('UPDATE arena_coupon_dispatch SET next_at=?,late_coupon_id=? WHERE order_id=?',
-    result.state==='issued'?0:next,result.state==='issued'?result.id:null,row.order_id);
-   if(result.state==='issued') S.audit('coupon.issued_after_refund',{orderId:row.order_id,memberCouponId:result.id});
+   const next=row.next_at<end?Math.min(now()+6*hour,end):0;
+   const alert={issued:result.duplicate?'refund_watch_duplicate_batch':'issued_after_refund',
+    duplicate_batch:'refund_watch_duplicate_batch',expired:'refund_watch_expired'}[result.state]||
+    (!next&&result.state!=='absent'?'refund_watch_incomplete':null);
+   S.q.run('UPDATE arena_coupon_dispatch SET next_at=?,late_coupon_id=?,watch_alert=? WHERE order_id=?',
+    alert?0:next,result.id??null,alert,row.order_id);
+   if(alert) S.audit('coupon.'+alert,{orderId:row.order_id,memberCouponId:result.id??null});
+   if(result.duplicate) S.audit('coupon.issued_after_refund',{orderId:row.order_id,memberCouponId:result.id??null});
    if(result.state==='unconfirmed') S.audit('coupon.refund_watch_unconfirmed',{orderId:row.order_id});
   });
  }
  async function reconcile(id,ensureOwner){
   const o=order(id), row=get(id);
   if(!issuer||!o||row?.state!=='uncertain') throw fail('reconciliation_unavailable',409);
+  if(row.job_id&&(!validJobId(row.job_id)||['job_unqueryable','job_read_unconfirmed'].includes(row.reason))&&!ensureOwner) throw fail('owner_required',403);
+  if(row.reason==='job_unqueryable' || row.job_id&&!validJobId(row.job_id)){
+   return {state:'uncertain',reason:'job_unqueryable',refundEligible:false};
+  }
   let result;
   const checkedAt=now();
   try{result=await (row.job_id?issuer.poll(o,row.batch,row.job_id):issuer.lookup(o,row.batch));}
-  catch{throw fail('reconciliation_unavailable',503);}
+  catch{
+   if(row.job_id&&ensureOwner){
+    ensureOwner();
+    write(o,{state:'uncertain',reason:'job_read_unconfirmed'},'uncertain');
+    return {state:'uncertain',reason:'job_read_unconfirmed',refundEligible:false};
+   }
+   throw fail('reconciliation_unavailable',503);
+  }
   if(!ensureOwner){S.audit('coupon.reconciliation_requested',{orderId:id,result:result.state});return {state:result.state,refundEligible:false};}
   return S.tx(()=>{
    ensureOwner();
    if(get(id)?.state!=='uncertain'||order(id).status!=='pending') throw fail('order_changed',409);
-   if(['issued','failed_refundable'].includes(result.state)) write(o,result,'uncertain');
+   if(['issued','failed_refundable','hold_pending_register'].includes(result.state)||result.reason==='job_unqueryable') write(o,result,'uncertain');
    else if(!row.job_id){
     if(result.state==='absent'){
      S.q.run(`UPDATE arena_coupon_dispatch SET first_empty_at=COALESCE(first_empty_at,?),last_empty_at=?
@@ -154,9 +181,13 @@ function createAutomation(S,wallet,{now=Date.now,issuer,uidLimit=Number(process.
    return {state:result.state,refundEligible:refundEligible(get(id))};
   });
  }
- async function refund(id,note,ensureOwner){
+ async function refund(id,note,ensureOwner,cancellationEvidence){
   ensureOwner();
   const before=get(id);
+  const cancelled=before?.state==='hold_pending_register';
+  if(cancelled&&(typeof cancellationEvidence!=='string'||!cancellationEvidence.trim()||cancellationEvidence.length>500)) {
+   throw fail('cancellation_evidence_required',409);
+  }
   const verified=before?.state==='uncertain';
   if(verified){
    if(!issuer||!refundEligible(before)||typeof note!=='string'||!note.trim()) throw fail('refund_not_permitted',409);
@@ -174,15 +205,16 @@ function createAutomation(S,wallet,{now=Date.now,issuer,uidLimit=Number(process.
   return S.tx(()=>{
    ensureOwner();
    const row=get(id);
-   if(!row||row.state!==before.state||(!verified&&!['precheck_paused','failed_refundable'].includes(row.state))||
+   if(!row||row.state!==before.state||(!verified&&!cancelled&&!['precheck_paused','failed_refundable'].includes(row.state))||
     (verified&&(!refundEligible(row)||row.first_empty_at!==before.first_empty_at||row.last_empty_at!==before.last_empty_at))) {
     throw fail('refund_not_permitted',409);
    }
    wallet.refundCoupon(id);
-   const watch=row.uncertain_at!==null;
+   const watch=cancelled||row.uncertain_at!==null;
    S.q.run("UPDATE arena_coupon_dispatch SET state='refunded',refunded_at=?,next_at=? WHERE order_id=?",
     watch?now():null,watch?now()+6*hour:0,id);
-   S.audit('coupon.refunded',{orderId:id,note:String(note||'').slice(0,500)});
+   S.audit('coupon.refunded',{orderId:id,note:String(note||'').slice(0,500),
+    ...(cancelled?{cancellationEvidence:cancellationEvidence.trim()}: {})});
    return {ok:true};
   });
  }
@@ -192,7 +224,7 @@ function createAutomation(S,wallet,{now=Date.now,issuer,uidLimit=Number(process.
   S.audit('coupon.control.changed',{enabled:value});
  }
  function status(){
-  const jobs=S.q.all('SELECT * FROM arena_coupon_dispatch ORDER BY late_coupon_id IS NOT NULL DESC,rowid DESC LIMIT 100')
+  const jobs=S.q.all('SELECT * FROM arena_coupon_dispatch ORDER BY (watch_alert IS NOT NULL OR late_coupon_id IS NOT NULL) DESC,rowid DESC LIMIT 100')
    .map(row=>({...row,refundEligible:refundEligible(row)}));
   return {configured:!!issuer,enabled:enabled(),running,jobs};
  }

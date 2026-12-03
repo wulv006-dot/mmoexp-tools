@@ -65,6 +65,15 @@ async function freePort(){
   await dialog.waitFor({state:'hidden'});
   await page.goto(process.env.APP_ORIGIN+base+'/account.html',{waitUntil:'load'});
   await page.waitForFunction(()=>window.ArenaAuth?.account?.id);
+  await page.locator('#account-center').getByRole('button',{name:'Sign out',exact:true}).click();
+  await page.locator('#arena-confirm-signout').click();
+  await page.locator('.account-gate').waitFor();
+  await page.reload({waitUntil:'load'});
+  await page.evaluate(()=>window.ArenaAuth.ready);
+  assert.equal(await page.evaluate(async()=>(await window.ArenaAuth.api('me')).account),null);
+  await page.locator('.account-gate').getByRole('button',{name:'Sign in'}).click();
+  await page.getByRole('dialog').getByRole('button',{name:'Continue with MMOEXP',exact:true}).click();
+  await page.waitForFunction(()=>window.ArenaAuth?.account?.id);
   await page.evaluate(async()=>{
    history.replaceState(null,'','?fixture=1#return');
    await window.MatchMainSite.login({social:'google'});

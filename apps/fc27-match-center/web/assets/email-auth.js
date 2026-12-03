@@ -28,7 +28,11 @@
   ArenaStore.write(s);global.dispatchEvent(new Event('arena:auth'));
  }
  async function refresh(options){if(options&&options.force){authEpoch++;inflight=null;}if(inflight)return inflight;var epoch=authEpoch,request=(async()=>{try{var d=await api('me');if(epoch===authEpoch)await apply(d.account);return current;}catch(e){if(epoch===authEpoch&&['account_changed','login_required','main_token_mismatch','account_disabled'].includes(e.message)){await apply(null);return null;}global.dispatchEvent(new Event('arena:offline'));return current;}finally{if(inflight===request)inflight=null;}})();inflight=request;return request;}
- global.ArenaAuth={get account(){return current;},providers,api,logout:async function(){
+ global.ArenaAuth={get account(){return current;},providers,api,continueSession:async function(){
+  const {account}=await api('sync',{});
+  authEpoch++;inflight=null;await apply(account);
+  return account;
+ },logout:async function(){
   await api('logout',{});authEpoch++;inflight=null;await apply(null);
  },expire:async function(){authEpoch++;inflight=null;await apply(null).catch(()=>{});},refresh,get ready(){return ready;}};
  global.ArenaRemote?.resetAccount(null);

@@ -10,14 +10,15 @@ Node 24，使用 `npm ci --omit=dev` 安装生产依赖。将配置注入进程�
 
 ## 定向券
 
-发券总开关默认关闭。运营绑定已创建的 scene 4 模板与规则快照，由 owner 启用。邮箱来源用 `MC_EMAIL_SOURCE` 配置为 `account`、`member` 或 `paused`。缺少可信邮箱时保留赛事浏览、预测和签到。网关 caller 密钥来自权限为 0600 的文件。兑换按北京时间计算日额度，扣积分、库存、幂等记录和订单在同一 SQLite 事务中更新。
+发券总开关默认关闭。运营绑定已创建的 scene 4 模板与规则快照，由 owner 启用。邮箱来源用 `MC_EMAIL_SOURCE` 配置为 `account`、`member` 或 `paused`。邮箱须通过网关校验才能领取签到券或兑换券。网关 caller 密钥来自权限为 0600 的文件。兑换按北京时间计算日额度，扣积分、库存、幂等记录和订单在同一 SQLite 事务中更新。
 
-`uncertain` 订单须按原批次核对。已提交的发券请求只按原任务或批次查结果。owner 从后台完成核对和获准的积分退款，相关操作写入追加审计。
+`uncertain` 订单按原任务核对，无任务证据时按原批次核对。任务不可查询时由 owner 人工处理。`hold_pending_register` 表示主站已排队，owner 须确认主站已取消队列并填入取消凭证说明才能退款。退款后的 7 天复查在后台显示迟到券、同批多条记录和期末未确认告警，相关操作写入追加审计。
 
 ## 本地检查和打包
 
 - `npm test` 验证清单、子路径、静态脚本、业务回归和两端口的本地模拟集成。
 - `npm run test:browser` 验证实际页面、CSP 和两端登录。使用已有 Chromium 时设置 `MC_BROWSER_EXECUTABLE`，测试会拦截生产接口并使用测试数据。
+- 取回 PR #5 的分支后运行 `npm run test:gateway`。它用 `git show` 提取 `origin/codex/tools-hmac-gate` 的网关代码，在临时目录打开测试模式并连接回环假上游。可用 `MC_TEST_GATEWAY_REF` 指定对照提交。
 - `npm run release` 重新生成源文件清单。指定空输出目录可生成发布包目录，`npm run verify:release -- <目录>` 检查其中的文件和哈希。
 
 M0 需验证主站 `carnival/user` 的邮箱、持续可用性和服务器出站访问，187 受限网关的精确查询及回执字段，社交回跳和定向券购物车自动选中。上线前确认模板档位、日预算、管理入口及素材权利。

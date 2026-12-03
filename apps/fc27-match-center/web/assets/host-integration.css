@@ -2,5 +2,5 @@
 html[data-main-site-header] .topbar>.wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;height:auto;min-height:54px;padding-block:8px}
 html[data-main-site-header] .topbar .primary-nav{margin:0;display:flex}
 html[data-main-site-header] .topbar .top-actions{display:flex;align-items:center;gap:4px;width:auto;margin-left:auto}
-html[data-main-site-header] [data-arena="signout"]{display:none}
+html[data-main-site-header] :not(.account-actions)>[data-arena="signout"]{display:none}
 @media(max-width:760px){html[data-main-site-header] .topbar>.wrap{justify-content:center}html[data-main-site-header] .topbar .primary-nav{width:100%;justify-content:center}html[data-main-site-header] .topbar .top-actions{margin:0;flex-wrap:wrap;justify-content:center}html[data-main-site-header] .topbar .top-actions>*{width:auto}}

@@ -95,6 +95,7 @@ function createWallet(S,auth,options={}){
     const checkinUid=account.mmoexpUserId||owner;
     if(!S.q.run('INSERT OR IGNORE INTO mc_checkin_days VALUES(?,?)',checkinUid,result.day).changes) throw err('daily_claimed',409);
     if(result.rewardType!=='points'){
+     if(!require('./gateway-policy').validGrantEmail(account.email)) throw err('coupon_email_unsupported',409);
      const reward=result.coupon;
      result.couponUnavailable=true;
      if(reward&&reward.enabled!==false&&reward.couponScene==='targeted'&&reward.couponAutoIssue===true&&
@@ -182,7 +183,7 @@ function createWallet(S,auth,options={}){
      if(body.operation==='reconcile'){
       result=await automation.reconcile(String(body.orderId||''),authorize().role==='owner'?()=>authorize(true):null);
      }else if(body.operation==='refund'){
-      result=await automation.refund(String(body.orderId||''),body.note,()=>authorize(true));
+      result=await automation.refund(String(body.orderId||''),body.note,()=>authorize(true),body.cancellationEvidence);
      }else if(body.operation==='control'){
       authorize(true);automation.setEnabled(body.enabled);result=automation.status();
      }else if(!body.operation||body.operation==='status') result=automation.status();

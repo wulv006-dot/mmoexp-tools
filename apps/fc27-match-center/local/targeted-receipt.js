@@ -1,4 +1,5 @@
 'use strict';
+const {validJobId}=require('./gateway-policy');
 const terminalJobStates=new Set(['completed','finished','done','success','failed']);
 function identifier(value){
  return typeof value==='string'||Number.isSafeInteger(value)?String(value):'';
@@ -13,7 +14,7 @@ function grantResult(data,email,batch,job){
  if(!job&&data.mode==='async'){
   const acceptedJob=identifier(data.job_id);
   if(!hasOutcome&&(data.status===undefined||['running','pending'].includes(data.status))&&
-     /^[a-zA-Z0-9_-]{1,100}$/.test(acceptedJob)) return {state:'pending',job:acceptedJob};
+     validJobId(acceptedJob)) return {state:'pending',job:acceptedJob};
   return unknown;
  }
  if(['running','pending'].includes(data.status)) return job&&!hasOutcome?{state:'pending',job}:unknown;
@@ -31,4 +32,10 @@ function grantResult(data,email,batch,job){
  if(data.skipped_limit===1) return {state:'limit'};
  return {state:'rejected'};
 }
-module.exports={grantResult};
+// Keep evidence even when a contradictory receipt cannot be used as an outcome.
+function receiptJob(data){
+ if(!data||!Object.hasOwn(data,'job_id')) return undefined;
+ const id=identifier(data.job_id);
+ return validJobId(id)?id:'!unqueryable';
+}
+module.exports={grantResult,receiptJob};

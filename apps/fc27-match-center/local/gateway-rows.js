@@ -9,7 +9,7 @@ function gatewayRows(data,field,value,limit){
     records.some(row=>!row||typeof row!=='object'||String(row[field])!==String(value))) {
   throw Error('gateway_lookup_unconfirmed');
  }
- if(total!==undefined&&(!/^\d+$/.test(String(total))||!Number.isSafeInteger(Number(total))||Number(total)<records.length)) {
+ if(total!==undefined&&(!Number.isSafeInteger(total)||total<records.length)) {
   throw Error('gateway_lookup_count_unconfirmed');
  }
  return records;

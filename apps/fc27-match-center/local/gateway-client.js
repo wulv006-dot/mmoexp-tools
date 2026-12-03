@@ -1,6 +1,8 @@
 'use strict';
 const fs=require('node:fs');
 const crypto=require('node:crypto');
+const {validJobId}=require('./gateway-policy');
+const {receiptJob}=require('./targeted-receipt');
 
 function createGateway({secretFile=process.env.MC_GATEWAY_SECRET_FILE,caller=process.env.MC_GATEWAY_CALLER||'match-center',
  origin='http://127.0.0.1:18912',fetcher=fetch,timeout=100000}={}){
@@ -21,13 +23,19 @@ function createGateway({secretFile=process.env.MC_GATEWAY_SECRET_FILE,caller=pro
   const response=await fetcher(url,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,redirect:'error',signal:AbortSignal.timeout(deadline)});
   if(body){
    const submission=response.headers.get('x-gate-submission');
-   if(submission==='not_submitted') return {submission};
-   if(submission!=='submitted'||!response.ok) return {submission:'unknown'};
+   const result=await response.json().catch(()=>null);
+   const outerJob=receiptJob(result), innerJob=receiptJob(result?.data);
+   const job=outerJob&&innerJob&&outerJob!==innerJob?'!unqueryable':innerJob??outerJob;
+   if(submission==='not_submitted'&&!job&&!result?.data) return {submission};
+   if(submission!=='submitted'||!response.ok||result?.code!==1||!result.data||typeof result.data!=='object') {
+    return {submission:'unknown',job,data:result?.data};
+   }
+   return {submission,data:result.data,job};
   }
   if(!response.ok) throw Error('gateway_http_'+response.status);
   const result=await response.json();
   if(result?.code!==1||!result.data||typeof result.data!=='object') throw Error('gateway_unconfirmed');
-  return body?{submission:'submitted',data:result.data}:result.data;
+  return result.data;
  }
  function search(field,value,limit){
   return {limit,'search[0][field]':field,'search[0][val]':value,'search[0][operator]':'='};
@@ -36,7 +44,10 @@ function createGateway({secretFile=process.env.MC_GATEWAY_SECRET_FILE,caller=pro
   template:id=>call('/admin/market.Coupon/edit',{id}),
   catalog:({page=1,limit=20}={})=>call('/admin/market.Coupon/index',{page,limit}),
   grant:({templateId,batch,email})=>call('/admin/market.CouponGrant/import',null,{site_id:266,coupon_id:templateId,grant_batch_no:batch,emails:email},batch),
-  job:job_id=>call('/admin/market.CouponGrant/jobStatus',{job_id}),
+  job:job_id=>{
+   if(!validJobId(job_id)) throw Error('job_unqueryable');
+   return call('/admin/market.CouponGrant/jobStatus',{job_id});
+  },
   byMember:uid=>call('/admin/user.MemberCoupon/index',search('member_id',uid,20)),
   byBatch:batch=>call('/admin/user.MemberCoupon/index',search('grant_batch_no',batch,20)),
   member:uid=>call('/admin/user.Member/index',search('id',uid,1),undefined,undefined,Math.min(timeout,5000))

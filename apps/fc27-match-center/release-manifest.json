@@ -6,7 +6,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "4c2f363273d1abe5afc8b0931302d684552d72e87fdd062edece0918a1b560de"
+      "sha256": "987890488d5a54304c48663b2362c829c8ef3080e80ab7bbdcf618b98abd8fb4"
     },
     {
       "path": "package-lock.json",
@@ -18,7 +18,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "b25f43e200ae16800590580cf4da10b21cacb6bf7820d6bec66337f839ad2840"
+      "sha256": "829f69a972b6f8d50d0f3b83e7f5a633b273837ecf71705fa440cb4024a76f1b"
     },
     {
       "path": "local/admin-session.js",
@@ -34,11 +34,11 @@
     },
     {
       "path": "local/auth.js",
-      "sha256": "8c42478c1c105d456ce887dc5aab55dfec07e9d2e75537459557306d8b409653"
+      "sha256": "335cffd691d8d3feec35dc0de27b38d328955d2b5af4f3e88d0fbdb49d80e328"
     },
     {
       "path": "local/automation.js",
-      "sha256": "0ecbd4ac7b356ab747de1b03a28a820f9ad6eb658d880acd626161ba1bc69166"
+      "sha256": "7d865cfe67584c840135a5062aa8d63d004f72c0ff5bdad11a3488543f67914b"
     },
     {
       "path": "local/backup-worker.js",
@@ -58,11 +58,15 @@
     },
     {
       "path": "local/gateway-client.js",
-      "sha256": "58a856e8622186cf97b8174948ea714a4b16253071a188cf1a3d7af6dcd8b7db"
+      "sha256": "9b6ddfc09466ee9a11be28c6466d88077c231ec479fdb8b6b479ed135483e161"
+    },
+    {
+      "path": "local/gateway-policy.js",
+      "sha256": "9eabc32c5a486353735ed22f939da89d5fe8ce8edbf6d8c5da9d296acb31e492"
     },
     {
       "path": "local/gateway-rows.js",
-      "sha256": "d7766d360e543230b550193907a8015107564bee95758c4a5ac607c2445ad0d9"
+      "sha256": "21bf51e613e397378601ae5d8da86c87e1ba68cb5b2f238f272caffa98151f9f"
     },
     {
       "path": "local/http-security.js",
@@ -74,7 +78,7 @@
     },
     {
       "path": "local/main-identity.js",
-      "sha256": "6980b92ebb10b39d2d12dae40a1482161a166ea467938afb6f7dafa7231c878a"
+      "sha256": "6ff46e35a91fc4a7aba33c9053663227c6704a52b2bd7c3ca1e356e5b296b004"
     },
     {
       "path": "local/membership.js",
@@ -82,7 +86,7 @@
     },
     {
       "path": "local/mmoexp-issuer.js",
-      "sha256": "3c67280e42bf73cee6ba9d45c2ae4f775a0240c9963218097a0d580619a22c3c"
+      "sha256": "84afcf72e7fefad518125deedb519d75cd9935dcc8829118918bec54a72b2709"
     },
     {
       "path": "local/mmoexp-provider.js",
@@ -118,11 +122,11 @@
     },
     {
       "path": "local/targeted-receipt.js",
-      "sha256": "8a0a5f4b8d9739f30d2552f5fe29643c87fe10b88aebf94c38894a59b5655b94"
+      "sha256": "65fca89532772dd3d087eb5d7b0efbdd6dd0b26e3cde908595b85cb0ca0f3d5f"
     },
     {
       "path": "local/wallet.js",
-      "sha256": "82cbf1df5220a8dc865903fb7a183ea6c67c71aa52c7832794c9bbb1ed01036d"
+      "sha256": "9a773093b59ec2fd7f6f2f46877722f939ba86ed0cb829b353d3790083647473"
     },
     {
       "path": "web/account.html",
@@ -214,7 +218,7 @@
     },
     {
       "path": "web/assets/email-auth.js",
-      "sha256": "53abe873178dc7edf316a5155094f03cdc3397370ee3684edd4aca36b67aa2f5"
+      "sha256": "dcdb80e8a5c0fd162d97f697fe88ee4c27f2cc41e18ec268359b072349279b3e"
     },
     {
       "path": "web/assets/experience.css",
@@ -362,7 +366,7 @@
     },
     {
       "path": "web/assets/host-integration.css",
-      "sha256": "c154078d73e6cb37ca286842f291260ce0ef2c520628518230cd1016a6e75644"
+      "sha256": "727d09562d3df67c6468f717cc5e1b722a09408ad2b434ca069a19f28282313e"
     },
     {
       "path": "web/assets/host-integration.js",
@@ -422,7 +426,7 @@
     },
     {
       "path": "web/assets/local-arena.js",
-      "sha256": "0cf0315a91a1c9f7d0341ae59532c74cec857c5e429fd3cf83229285d2eec298"
+      "sha256": "5767b2bf55f9efdca04f6ab6ffd4bd548245db7b8ca363d0b436cde3212e76ea"
     },
     {
       "path": "web/assets/login-drawer.css",
@@ -434,7 +438,7 @@
     },
     {
       "path": "web/assets/main-site.js",
-      "sha256": "dba5c10bde9810db3f1a2d06db61d194354667c207780f1bbb6049d07f5a5abe"
+      "sha256": "018131596d5489b94d79a1d6c349472d93036b94d04e2864e1995d14c9b89217"
     },
     {
       "path": "web/assets/match-inline-1.js",
@@ -522,7 +526,7 @@
     },
     {
       "path": "web/assets/rewards-store.js",
-      "sha256": "257bfb2b8887f92035fbac620f89adb10c55f8240a069e86a3662574e58551c9"
+      "sha256": "3f259f8dcc7fff30f8d853e2479bdd1a1c46ce45bdc527e86c15abc2067ff96f"
     },
     {
       "path": "web/assets/safe-markup.js",
@@ -858,7 +862,7 @@
     },
     {
       "path": "admin/assets/operations.js",
-      "sha256": "04c5d8c579bea65540d16cdea8c271be5665d53cb641e9b4065b34153e2ce282"
+      "sha256": "9a91cdbe6c1a0ba3592e669beebaf18b9843944336c497ed460ab6e6fc50aa86"
     },
     {
       "path": "admin/assets/points-report.js",
@@ -1009,6 +1013,10 @@
       "sha256": "f5f417ad96ccdd23a7580eaf9d4a416596aa4d76641a5ebbbf93561a2dd7f96c"
     },
     {
+      "path": "scripts/test-coupon-receipts.cjs",
+      "sha256": "60f8f3a09630851f3b07d898339efcb8ce2e3f27ab6b262a31d6febebe3ca305"
+    },
+    {
       "path": "scripts/test-disrupted-matches.cjs",
       "sha256": "201652609a5a8056c584ae84457b5b0c7629a9e42f4040abd4ae42ef1f8e2c5c"
     },
@@ -1025,6 +1033,10 @@
       "sha256": "92c3f8b18ef29cf26d21f713a046fa5efddc97dbe2ce017b62a07d095440c5b8"
     },
     {
+      "path": "scripts/test-gateway-contract.cjs",
+      "sha256": "987e6a1bec44a4f80cb9c0967942705cf06410ec027ba80e1d4c759c470f3e1f"
+    },
+    {
       "path": "scripts/test-host-integration.cjs",
       "sha256": "aa0ecf1bcda7c236bf25673be4f8bb8e578bf51924d5f252d72f83d469dc6c15"
     },
@@ -1038,7 +1050,7 @@
     },
     {
       "path": "scripts/test-match-center.cjs",
-      "sha256": "fe385999667f3709890e3c9f8dfc75bda510978bcc6df33f623bc348132b032a"
+      "sha256": "a72100ffaf397d5e126afc44444c745f35b8a86b7f88eb8c54bbb076c8d44241"
     },
     {
       "path": "scripts/test-operations.cjs",
@@ -1090,7 +1102,7 @@
     },
     {
       "path": "scripts/test-subpath-browser.cjs",
-      "sha256": "86dd949c3246aa43c4e815849b75f1382daef0753e7fedb0ff4d796a9a4d5996"
+      "sha256": "c155d99c926b1d0bf78abbc4897b054758afa32d3b1789f9a380aa5fa0919d95"
     },
     {
       "path": "scripts/test-wallet-snapshot-version.cjs",
