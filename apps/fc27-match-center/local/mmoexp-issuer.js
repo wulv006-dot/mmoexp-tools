@@ -8,7 +8,10 @@ function createMmoexpIssuer(gateway,now=Date.now){
  async function precheck(order){
   const {row}=await gateway.template(order.templateId);
   if(!row||Number(row.id)!==Number(order.templateId)||Number(row.status)!==1||
-     !Number.isSafeInteger(Number(row.fetch_qty))||Number(row.fetch_qty)<0||!(Number(row.fetch_qty)<Number(row.limit_qty))) return false;
+     !Number.isSafeInteger(Number(row.fetch_qty))||Number(row.fetch_qty)<0||
+     !Number.isSafeInteger(Number(row.limit_qty))||Number(row.limit_qty)<0||
+     // limit_qty 0 means unlimited on the main site; only a positive limit can be exhausted.
+     Number(row.limit_qty)>0&&Number(row.fetch_qty)>=Number(row.limit_qty)) return false;
   const p=rowPolicy(row), ratio=order.discountRatio??100-Number(order.percentOff);
   const mode={fixed:1,percent:2,percent_fixed:3}[order.couponType||'fixed'];
   const scopes=(order.couponScopes||[]).map(s=>({

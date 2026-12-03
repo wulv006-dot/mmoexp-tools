@@ -86,7 +86,7 @@
     },
     {
       "path": "local/mmoexp-issuer.js",
-      "sha256": "e7ad9b6941b9d8b8cd9f613de46bfd9a429b8d2d4bba9fb4dfb182e00f76bafe"
+      "sha256": "e19456ecea81871e530242022f103713157f4762aab384f45748d30aecdc6ab3"
     },
     {
       "path": "local/mmoexp-provider.js",
@@ -814,7 +814,7 @@
     },
     {
       "path": "admin/assets/coupon-policy-editor.js",
-      "sha256": "ffe84d7e6dd89694d750c04bdbc997354034261f3c9890b6a66dc712fb045374"
+      "sha256": "50e9c510f2eaa203803f2ded0124ef086cf942e8ca01b21f2c390c12d14af4c5"
     },
     {
       "path": "admin/assets/experience.css",
@@ -1014,7 +1014,7 @@
     },
     {
       "path": "scripts/test-coupon-receipts.cjs",
-      "sha256": "1bac489e2d8b73fcd27aafd41f65df3fb846079d9488f23d5faafaead980bcd9"
+      "sha256": "12bf62ac6d580204a9a5513c75e9cb3f651ceb37ca4ad0538aab3a8f2aba3a57"
     },
     {
       "path": "scripts/test-disrupted-matches.cjs",

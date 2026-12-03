@@ -212,3 +212,18 @@ test('historical unqueryable dispatch migration syncs orders and wallet and is i
  run(check);
  run(check);
 });
+
+test('precheck treats limit_qty 0 as unlimited and only exhausts positive limits',async()=>{
+ const base={id:7,status:1,type:1,fetch_scene:4,site_id:266,mode_type:1,attain:10,reduce:2,time_effect:2,days:7,
+  repeat_qty:100,game_id:1327,product_type:0,scope_bindings:'',is_open:0,param_code:'',jump_url:'',goods_id:0};
+ const order=limit=>({templateId:7,couponType:'fixed',couponValue:2,minOrder:10,userClaimLimit:100,claimLimit:limit,
+  validDays:7,gameId:1327});
+ const check=(limit,fetched,orderLimit=limit)=>createMmoexpIssuer({template:async()=>({row:{...base,limit_qty:limit,fetch_qty:fetched}})})
+  .precheck(order(orderLimit));
+ assert.equal(await check(0,0),true);
+ assert.equal(await check(0,999999),true);
+ assert.equal(await check(5,4),true);
+ assert.equal(await check(5,5),false);
+ assert.equal(await check(-1,0,-1),false);
+ assert.equal(await check('x',0,0),false);
+});
