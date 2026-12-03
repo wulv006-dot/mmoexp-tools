@@ -99,6 +99,9 @@ class Guards(unittest.TestCase):
         self.assertTrue(c.classify(["server/service/gateway.go"])["backend"])
         self.assertTrue(c.classify(["web/package-lock.json"])["frontend"])
         self.assertTrue(c.classify(["deploy/start.sh"])["docker"])
+        app = c.classify(["apps/fc27-match-center/serve.js"])
+        self.assertTrue(app.pop("match_center"))
+        self.assertFalse(any(app.values()))
         self.assertTrue(c.classify(["deploy/fc27-match-center/backup-sync.sh"])["match_center_backup"])
         self.assertEqual(
             [key for key, enabled in c.classify([
@@ -198,6 +201,38 @@ class GitIntegration(unittest.TestCase):
         self.assertEqual(staged["accidental.txt"], secret)
         self.assertTrue(c.check_secrets(staged))
         self.assertFalse(c.check_secrets(c.worktree_files(self.root)))
+
+    def test_ci_runs_gateway_contract_for_either_side(self):
+        app = "apps/fc27-match-center"
+        gate = "infra/tools-hmac-gate"
+        self.write({f"{app}/package.json": b"{}", f"{gate}/gate.mjs": b"// fixture"})
+        c.git(self.root, "add", ".")
+        c.git(self.root, "commit", "-m", "Add contract participants")
+        base = c.git(self.root, "rev-parse", "HEAD")
+        real_run = c.run
+        for changed in (app, gate):
+            with self.subTest(changed=changed):
+                self.write({f"{changed}/change.txt": b"changed"})
+                c.git(self.root, "add", ".")
+                c.git(self.root, "commit", "-m", "Change contract participant")
+                head = c.git(self.root, "rev-parse", "HEAD")
+                commands = []
+
+                def run(args, cwd, **kwargs):
+                    if kwargs.get("capture") is not False:
+                        return real_run(args, cwd, **kwargs)
+                    commands.append(tuple(args))
+                    if args == ["npm", "run", "test:gateway"]:
+                        self.assertEqual(cwd.joinpath("package.json").read_bytes(), b"{}")
+                        self.assertEqual((cwd.parents[1] / gate / "gate.mjs").read_bytes(), b"// fixture")
+
+                with patch.object(c, "run", side_effect=run), patch.object(c, "executable", side_effect=lambda name: name):
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        c.ci(self.root, base, head)
+                self.assertEqual(commands.count(("npm", "run", "test:gateway")), 1)
+                self.assertEqual(("npm", "test") in commands, changed == app)
+                self.assertEqual(("node", "--test") in commands, changed == gate)
+                base = head
 
     def test_cli_blocks_main_and_checks_staged_task_content(self):
         original = Path.cwd()

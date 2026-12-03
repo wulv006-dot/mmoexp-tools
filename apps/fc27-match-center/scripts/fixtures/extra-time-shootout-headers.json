@@ -1,0 +1,2473 @@
+[
+  {
+    "league": "fifa-world",
+    "path": "fifa.world",
+    "id": "633850",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/summary?event=633850",
+    "header": {
+      "id": "633850",
+      "uid": "s:600~l:606~e:633850",
+      "season": {
+        "year": 2022,
+        "current": false,
+        "type": 10948,
+        "name": "2022 FIFA World Cup, Final"
+      },
+      "timeValid": true,
+      "competitions": [
+        {
+          "id": "633850",
+          "uid": "s:600~l:606~e:633850~c:633850",
+          "date": "2022-12-18T15:00Z",
+          "neutralSite": false,
+          "conferenceCompetition": false,
+          "boxscoreAvailable": true,
+          "commentaryAvailable": true,
+          "liveAvailable": false,
+          "onWatchESPN": false,
+          "recent": false,
+          "wallclockAvailable": true,
+          "boxscoreSource": "full",
+          "playByPlaySource": "full",
+          "competitors": [
+            {
+              "id": "202",
+              "uid": "s:600~t:202",
+              "order": 0,
+              "homeAway": "home",
+              "winner": true,
+              "team": {
+                "id": "202",
+                "guid": "892f805f-fef9-c22d-8f87-ba08b1b4d256",
+                "uid": "s:600~t:202",
+                "location": "Argentina",
+                "name": "Argentina",
+                "abbreviation": "ARG",
+                "displayName": "Argentina",
+                "shortDisplayName": "Argentina",
+                "color": "74acdf",
+                "alternateColor": "173E69",
+                "logos": [
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500/arg.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "lastUpdated": "2023-10-25T16:19Z"
+                  },
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/arg.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "lastUpdated": "2023-10-25T16:22Z"
+                  }
+                ],
+                "groups": {
+                  "name": "FIFA World Cup"
+                },
+                "links": [
+                  {
+                    "rel": [
+                      "clubhouse",
+                      "desktop",
+                      "team"
+                    ],
+                    "href": "https://www.espn.com/soccer/team/_/id/202/argentina",
+                    "text": "Clubhouse"
+                  }
+                ],
+                "form": "WLWWW"
+              },
+              "score": "3",
+              "linescores": [
+                {
+                  "displayValue": "2"
+                },
+                {
+                  "displayValue": "0"
+                },
+                {
+                  "displayValue": "0"
+                },
+                {
+                  "displayValue": "1"
+                },
+                {
+                  "displayValue": "4"
+                }
+              ],
+              "record": [],
+              "possession": false,
+              "shootoutScore": 4
+            },
+            {
+              "id": "478",
+              "uid": "s:600~t:478",
+              "order": 1,
+              "homeAway": "away",
+              "winner": false,
+              "team": {
+                "id": "478",
+                "guid": "81be996c-0f98-eec4-6284-c6be0d186360",
+                "uid": "s:600~t:478",
+                "location": "France",
+                "name": "France",
+                "abbreviation": "FRA",
+                "displayName": "France",
+                "shortDisplayName": "France",
+                "color": "000080",
+                "alternateColor": "C8E6D8",
+                "logos": [
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "lastUpdated": "2023-10-25T16:19Z"
+                  },
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/fra.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "lastUpdated": "2023-10-25T16:22Z"
+                  }
+                ],
+                "groups": {
+                  "name": "FIFA World Cup"
+                },
+                "links": [
+                  {
+                    "rel": [
+                      "clubhouse",
+                      "desktop",
+                      "team"
+                    ],
+                    "href": "https://www.espn.com/soccer/team/_/id/478/france",
+                    "text": "Clubhouse"
+                  }
+                ],
+                "form": "DLWDW"
+              },
+              "score": "3",
+              "linescores": [
+                {
+                  "displayValue": "0"
+                },
+                {
+                  "displayValue": "2"
+                },
+                {
+                  "displayValue": "0"
+                },
+                {
+                  "displayValue": "1"
+                },
+                {
+                  "displayValue": "2"
+                }
+              ],
+              "record": [],
+              "possession": false,
+              "shootoutScore": 2
+            }
+          ],
+          "notes": [
+            {
+              "type": "event",
+              "headline": "Argentina win 4-2 on penalties"
+            },
+            {
+              "type": "event-ingest-note",
+              "date": "2024-07-05T15:00Z",
+              "text": "Argentina win 4-2 on penalties.",
+              "source": "38"
+            }
+          ],
+          "status": {
+            "type": {
+              "id": "47",
+              "name": "STATUS_FINAL_PEN",
+              "state": "post",
+              "completed": true,
+              "description": "Final Score - After Penalties",
+              "detail": "FT-Pens",
+              "shortDetail": "FT-Pens"
+            }
+          },
+          "broadcasts": [
+            {
+              "type": {
+                "id": "1",
+                "shortName": "TV"
+              },
+              "market": {},
+              "media": {
+                "shortName": "Fox"
+              },
+              "lang": "en",
+              "region": "us",
+              "isNational": false
+            }
+          ],
+          "details": [
+            {
+              "clock": {
+                "value": 1343,
+                "displayValue": "23'"
+              },
+              "scoringPlay": true,
+              "team": {
+                "id": "202",
+                "uid": "s:600~t:202",
+                "location": "Argentina",
+                "name": "Argentina",
+                "abbreviation": "ARG",
+                "displayName": "Argentina"
+              },
+              "participants": [
+                {
+                  "athlete": {
+                    "id": "45843",
+                    "displayName": "Lionel Messi",
+                    "shortName": "L. Messi",
+                    "links": [
+                      {
+                        "language": "en-US",
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/soccer/player/_/id/45843/lionel-messi",
+                        "text": "Player Card",
+                        "shortText": "Player Card"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "addedClock": {
+                "value": 0,
+                "displayValue": ""
+              },
+              "redCard": false,
+              "penaltyKick": true,
+              "ownGoal": false
+            },
+            {
+              "clock": {
+                "value": 2121,
+                "displayValue": "36'"
+              },
+              "scoringPlay": true,
+              "team": {
+                "id": "202",
+                "uid": "s:600~t:202",
+                "location": "Argentina",
+                "name": "Argentina",
+                "abbreviation": "ARG",
+                "displayName": "Argentina"
+              },
+              "participants": [
+                {
+                  "athlete": {
+                    "id": "108223",
+                    "displayName": "Ángel Di María",
+                    "shortName": "Á. Di María",
+                    "links": [
+                      {
+                        "language": "en-US",
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/soccer/player/_/id/108223/angel-di-maria",
+                        "text": "Player Card",
+                        "shortText": "Player Card"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "athlete": {
+                    "id": "249299",
+                    "displayName": "Alexis Mac Allister",
+                    "shortName": "A. Mac Allister",
+                    "links": [
+                      {
+                        "language": "en-US",
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/soccer/player/_/id/249299/alexis-mac-allister",
+                        "text": "Player Card",
+                        "shortText": "Player Card"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "addedClock": {
+                "value": 0,
+                "displayValue": ""
+              },
+              "redCard": false,
+              "penaltyKick": false,
+              "ownGoal": false
+            },
+            {
+              "clock": {
+                "value": 4764,
+                "displayValue": "80'"
+              },
+              "scoringPlay": true,
+              "team": {
+                "id": "478",
+                "uid": "s:600~t:478",
+                "location": "France",
+                "name": "France",
+                "abbreviation": "FRA",
+                "displayName": "France"
+              },
+              "participants": [
+                {
+                  "athlete": {
+                    "id": "231388",
+                    "displayName": "Kylian Mbappé",
+                    "shortName": "K. Mbappé",
+                    "links": [
+                      {
+                        "language": "en-US",
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/soccer/player/_/id/231388/kylian-mbappe",
+                        "text": "Player Card",
+                        "shortText": "Player Card"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "addedClock": {
+                "value": 0,
+                "displayValue": ""
+              },
+              "redCard": false,
+              "penaltyKick": true,
+              "ownGoal": false
+            },
+            {
+              "clock": {
+                "value": 4859,
+                "displayValue": "81'"
+              },
+              "scoringPlay": true,
+              "team": {
+                "id": "478",
+                "uid": "s:600~t:478",
+                "location": "France",
+                "name": "France",
+                "abbreviation": "FRA",
+                "displayName": "France"
+              },
+              "participants": [
+                {
+                  "athlete": {
+                    "id": "231388",
+                    "displayName": "Kylian Mbappé",
+                    "shortName": "K. Mbappé",
+                    "links": [
+                      {
+                        "language": "en-US",
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/soccer/player/_/id/231388/kylian-mbappe",
+                        "text": "Player Card",
+                        "shortText": "Player Card"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "athlete": {
+                    "id": "217331",
+                    "displayName": "Marcus Thuram",
+                    "shortName": "M. Thuram",
+                    "links": [
+                      {
+                        "language": "en-US",
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/soccer/player/_/id/217331/marcus-thuram",
+                        "text": "Player Card",
+                        "shortText": "Player Card"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "addedClock": {
+                "value": 0,
+                "displayValue": ""
+              },
+              "redCard": false,
+              "penaltyKick": false,
+              "ownGoal": false
+            },
+            {
+              "clock": {
+                "value": 6477,
+                "displayValue": "108'"
+              },
+              "scoringPlay": true,
+              "team": {
+                "id": "202",
+                "uid": "s:600~t:202",
+                "location": "Argentina",
+                "name": "Argentina",
+                "abbreviation": "ARG",
+                "displayName": "Argentina"
+              },
+              "participants": [
+                {
+                  "athlete": {
+                    "id": "45843",
+                    "displayName": "Lionel Messi",
+                    "shortName": "L. Messi",
+                    "links": [
+                      {
+                        "language": "en-US",
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/soccer/player/_/id/45843/lionel-messi",
+                        "text": "Player Card",
+                        "shortText": "Player Card"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "addedClock": {
+                "value": 0,
+                "displayValue": ""
+              },
+              "redCard": false,
+              "penaltyKick": false,
+              "ownGoal": false
+            },
+            {
+              "clock": {
+                "value": 7025,
+                "displayValue": "118'"
+              },
+              "scoringPlay": true,
+              "team": {
+                "id": "478",
+                "uid": "s:600~t:478",
+                "location": "France",
+                "name": "France",
+                "abbreviation": "FRA",
+                "displayName": "France"
+              },
+              "participants": [
+                {
+                  "athlete": {
+                    "id": "231388",
+                    "displayName": "Kylian Mbappé",
+                    "shortName": "K. Mbappé",
+                    "links": [
+                      {
+                        "language": "en-US",
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/soccer/player/_/id/231388/kylian-mbappe",
+                        "text": "Player Card",
+                        "shortText": "Player Card"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "addedClock": {
+                "value": 0,
+                "displayValue": ""
+              },
+              "redCard": false,
+              "penaltyKick": true,
+              "ownGoal": false
+            }
+          ],
+          "groups": {
+            "id": "1",
+            "name": "Group 1",
+            "abbreviation": "Group 1"
+          },
+          "isFinal": true,
+          "isThirdPlace": false,
+          "altGameNote": "FIFA World Cup, Final",
+          "boxscoreMinutes": false,
+          "shotMapAvailable": false
+        }
+      ],
+      "links": [
+        {
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/match/_/gameId/633850/france-argentina",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "recap",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/report/_/gameId/633850",
+          "text": "Report",
+          "shortText": "Report",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "commentary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/commentary/_/gameId/633850",
+          "text": "Commentary",
+          "shortText": "Commentary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "videos",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/video/_/gameId/633850",
+          "text": "Videos",
+          "shortText": "Videos",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "bracket",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/bracket/_/season/2022/league/fifa.world",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "league": {
+        "id": "606",
+        "uid": "s:600~l:606",
+        "name": "FIFA World Cup",
+        "abbreviation": "FIFA World Cup",
+        "shortName": "FIFA World Cup",
+        "midsizeName": "FIFA.WORLD",
+        "slug": "fifa.world",
+        "isTournament": true,
+        "links": [
+          {
+            "rel": [
+              "index",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/worldcup/",
+            "text": "Index"
+          },
+          {
+            "rel": [
+              "index",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:606",
+            "text": "Index"
+          },
+          {
+            "rel": [
+              "schedule",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/schedule/_/league/fifa.world",
+            "text": "Schedule"
+          },
+          {
+            "rel": [
+              "schedule",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:606&section=scores",
+            "text": "Schedule"
+          },
+          {
+            "rel": [
+              "standings",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/table/_/league/fifa.world",
+            "text": "Standings"
+          },
+          {
+            "rel": [
+              "standings",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:606&section=standings",
+            "text": "Standings"
+          },
+          {
+            "rel": [
+              "scores",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/scoreboard/_/league/fifa.world",
+            "text": "Scores"
+          },
+          {
+            "rel": [
+              "scores",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:606&section=scores",
+            "text": "Scores"
+          },
+          {
+            "rel": [
+              "stats",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/stats/_/league/fifa.world",
+            "text": "Stats"
+          },
+          {
+            "rel": [
+              "stats",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:606&section=stats",
+            "text": "Stats"
+          },
+          {
+            "rel": [
+              "teams",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/teams/_/league/fifa.world",
+            "text": "Teams"
+          },
+          {
+            "rel": [
+              "playoff-bracket",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/bracket",
+            "text": "Bracket"
+          },
+          {
+            "rel": [
+              "playoff-bracket",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:606&section=bracket",
+            "text": "Bracket"
+          }
+        ],
+        "logos": [
+          {
+            "href": "https://a.espncdn.com/i/leaguelogos/soccer/500/4.png",
+            "rel": [
+              "full",
+              "default"
+            ]
+          },
+          {
+            "href": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/4.png",
+            "rel": [
+              "full",
+              "dark"
+            ]
+          }
+        ]
+      },
+      "linksv4": [
+        {
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/match/_/gameId/633850/france-argentina",
+          "text": "Gamecast",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "recap",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/report/_/gameId/633850",
+          "text": "Recap",
+          "shortText": "Recap",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "commentary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/commentary/_/gameId/633850",
+          "text": "Commentary",
+          "shortText": "Commentary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "videos",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/video/_/gameId/633850",
+          "text": "Videos",
+          "shortText": "Videos",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "bracket",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/bracket/_/season/2022/league/fifa.world",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "gameNote": "Argentina win 4-2 on penalties"
+    }
+  },
+  {
+    "league": "uefa-euro",
+    "path": "uefa.euro",
+    "id": "703939",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.euro/summary?event=703939",
+    "header": {
+      "id": "703939",
+      "uid": "s:600~l:781~e:703939",
+      "season": {
+        "year": 2024,
+        "current": true,
+        "type": 12236,
+        "name": "2024 European Championship, Quarterfinals"
+      },
+      "timeValid": true,
+      "competitions": [
+        {
+          "id": "703939",
+          "uid": "s:600~l:781~e:703939~c:703939",
+          "date": "2024-07-05T16:00Z",
+          "neutralSite": false,
+          "conferenceCompetition": false,
+          "boxscoreAvailable": true,
+          "commentaryAvailable": true,
+          "liveAvailable": false,
+          "onWatchESPN": false,
+          "recent": false,
+          "wallclockAvailable": true,
+          "boxscoreSource": "full",
+          "playByPlaySource": "full",
+          "competitors": [
+            {
+              "id": "164",
+              "uid": "s:600~t:164",
+              "order": 0,
+              "homeAway": "home",
+              "winner": true,
+              "advance": true,
+              "team": {
+                "id": "164",
+                "guid": "99314f68-1c92-218b-b02b-67c50ff9bc3a",
+                "uid": "s:600~t:164",
+                "location": "Spain",
+                "name": "Spain",
+                "abbreviation": "ESP",
+                "displayName": "Spain",
+                "shortDisplayName": "Spain",
+                "color": "c60b1e",
+                "alternateColor": "FFFFFF",
+                "logos": [
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500/esp.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "lastUpdated": "2023-11-13T17:38Z"
+                  },
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/esp.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "lastUpdated": "2023-11-13T17:39Z"
+                  }
+                ],
+                "groups": {
+                  "name": "UEFA European Championship"
+                },
+                "links": [
+                  {
+                    "rel": [
+                      "clubhouse",
+                      "desktop",
+                      "team"
+                    ],
+                    "href": "https://www.espn.com/soccer/team/_/id/164/spain",
+                    "text": "Clubhouse"
+                  }
+                ],
+                "form": "LWWWW"
+              },
+              "score": "2",
+              "linescores": [
+                {
+                  "displayValue": "0"
+                },
+                {
+                  "displayValue": "1"
+                },
+                {
+                  "displayValue": "0"
+                },
+                {
+                  "displayValue": "1"
+                }
+              ],
+              "record": [],
+              "possession": false
+            },
+            {
+              "id": "481",
+              "uid": "s:600~t:481",
+              "order": 1,
+              "homeAway": "away",
+              "winner": false,
+              "advance": false,
+              "team": {
+                "id": "481",
+                "guid": "de751eda-c32e-4714-1774-ff1ead8ca19b",
+                "uid": "s:600~t:481",
+                "location": "Germany",
+                "name": "Germany",
+                "abbreviation": "GER",
+                "displayName": "Germany",
+                "shortDisplayName": "Germany",
+                "color": "FFFFFF",
+                "alternateColor": "00CED1",
+                "logos": [
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500/ger.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "lastUpdated": "2023-10-25T16:19Z"
+                  },
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/ger.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "lastUpdated": "2023-10-25T16:22Z"
+                  }
+                ],
+                "groups": {
+                  "name": "Final"
+                },
+                "links": [
+                  {
+                    "rel": [
+                      "clubhouse",
+                      "desktop",
+                      "team"
+                    ],
+                    "href": "https://www.espn.com/soccer/team/_/id/481/germany",
+                    "text": "Clubhouse"
+                  }
+                ],
+                "form": "WWDWL"
+              },
+              "score": "1",
+              "linescores": [
+                {
+                  "displayValue": "0"
+                },
+                {
+                  "displayValue": "1"
+                },
+                {
+                  "displayValue": "0"
+                },
+                {
+                  "displayValue": "0"
+                }
+              ],
+              "record": [],
+              "possession": false
+            }
+          ],
+          "notes": [
+            {
+              "type": "event-ingest-note",
+              "date": "2024-07-10T23:18Z",
+              "text": "Spain advances.",
+              "source": "38"
+            }
+          ],
+          "status": {
+            "type": {
+              "id": "45",
+              "name": "STATUS_FINAL_AET",
+              "state": "post",
+              "completed": true,
+              "description": "Final Score - After Extra Time",
+              "detail": "AET",
+              "shortDetail": "AET"
+            }
+          },
+          "broadcasts": [
+            {
+              "type": {
+                "id": "1",
+                "shortName": "TV"
+              },
+              "market": {},
+              "media": {
+                "shortName": "Fox"
+              },
+              "lang": "en",
+              "region": "us",
+              "isNational": false
+            }
+          ],
+          "details": [
+            {
+              "clock": {
+                "value": 3060,
+                "displayValue": "51'"
+              },
+              "scoringPlay": true,
+              "team": {
+                "id": "164",
+                "uid": "s:600~t:164",
+                "location": "Spain",
+                "name": "Spain",
+                "abbreviation": "ESP",
+                "displayName": "Spain"
+              },
+              "participants": [
+                {
+                  "athlete": {
+                    "id": "227765",
+                    "displayName": "Dani Olmo",
+                    "shortName": "D. Olmo",
+                    "links": [
+                      {
+                        "language": "en-US",
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/soccer/player/_/id/227765/dani-olmo",
+                        "text": "Player Card",
+                        "shortText": "Player Card"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "athlete": {
+                    "id": "362150",
+                    "displayName": "Lamine Yamal",
+                    "shortName": "L. Yamal",
+                    "links": [
+                      {
+                        "language": "en-US",
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/soccer/player/_/id/362150/lamine-yamal",
+                        "text": "Player Card",
+                        "shortText": "Player Card"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "addedClock": {
+                "value": 0,
+                "displayValue": ""
+              },
+              "redCard": false,
+              "penaltyKick": false,
+              "ownGoal": false
+            },
+            {
+              "clock": {
+                "value": 5301,
+                "displayValue": "89'"
+              },
+              "scoringPlay": true,
+              "team": {
+                "id": "481",
+                "uid": "s:600~t:481",
+                "location": "Germany",
+                "name": "Germany",
+                "abbreviation": "GER",
+                "displayName": "Germany"
+              },
+              "participants": [
+                {
+                  "athlete": {
+                    "id": "303748",
+                    "displayName": "Florian Wirtz",
+                    "shortName": "F. Wirtz",
+                    "links": [
+                      {
+                        "language": "en-US",
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/soccer/player/_/id/303748/florian-wirtz",
+                        "text": "Player Card",
+                        "shortText": "Player Card"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "athlete": {
+                    "id": "190161",
+                    "displayName": "Joshua Kimmich",
+                    "shortName": "J. Kimmich",
+                    "links": [
+                      {
+                        "language": "en-US",
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/soccer/player/_/id/190161/joshua-kimmich",
+                        "text": "Player Card",
+                        "shortText": "Player Card"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "addedClock": {
+                "value": 0,
+                "displayValue": ""
+              },
+              "redCard": false,
+              "penaltyKick": false,
+              "ownGoal": false
+            },
+            {
+              "clock": {
+                "value": 7134,
+                "displayValue": "119'"
+              },
+              "scoringPlay": true,
+              "team": {
+                "id": "164",
+                "uid": "s:600~t:164",
+                "location": "Spain",
+                "name": "Spain",
+                "abbreviation": "ESP",
+                "displayName": "Spain"
+              },
+              "participants": [
+                {
+                  "athlete": {
+                    "id": "209581",
+                    "displayName": "Mikel Merino",
+                    "shortName": "M. Merino",
+                    "links": [
+                      {
+                        "language": "en-US",
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/soccer/player/_/id/209581/mikel-merino",
+                        "text": "Player Card",
+                        "shortText": "Player Card"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "athlete": {
+                    "id": "227765",
+                    "displayName": "Dani Olmo",
+                    "shortName": "D. Olmo",
+                    "links": [
+                      {
+                        "language": "en-US",
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/soccer/player/_/id/227765/dani-olmo",
+                        "text": "Player Card",
+                        "shortText": "Player Card"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "addedClock": {
+                "value": 0,
+                "displayValue": ""
+              },
+              "redCard": false,
+              "penaltyKick": false,
+              "ownGoal": false
+            },
+            {
+              "clock": {
+                "value": 7200,
+                "displayValue": "120'+6'"
+              },
+              "scoringPlay": false,
+              "team": {
+                "id": "164",
+                "uid": "s:600~t:164",
+                "location": "Spain",
+                "name": "Spain",
+                "abbreviation": "ESP",
+                "displayName": "Spain"
+              },
+              "participants": [
+                {
+                  "athlete": {
+                    "id": "168531",
+                    "displayName": "Dani Carvajal",
+                    "shortName": "D. Carvajal",
+                    "links": [
+                      {
+                        "language": "en-US",
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/soccer/player/_/id/168531/dani-carvajal",
+                        "text": "Player Card",
+                        "shortText": "Player Card"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "addedClock": {
+                "value": 305,
+                "displayValue": "6"
+              },
+              "redCard": true,
+              "penaltyKick": false,
+              "ownGoal": false
+            }
+          ],
+          "groups": {
+            "id": "1",
+            "name": "Group A",
+            "abbreviation": "Group A"
+          },
+          "isFinal": false,
+          "isThirdPlace": false,
+          "altGameNote": "EURO, Quarterfinals",
+          "boxscoreMinutes": false,
+          "shotMapAvailable": false
+        }
+      ],
+      "links": [
+        {
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/match/_/gameId/703939/germany-spain",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "recap",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/report/_/gameId/703939",
+          "text": "Report",
+          "shortText": "Report",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "commentary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/commentary/_/gameId/703939",
+          "text": "Commentary",
+          "shortText": "Commentary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "videos",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/video/_/gameId/703939",
+          "text": "Videos",
+          "shortText": "Videos",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "league": {
+        "id": "781",
+        "uid": "s:600~l:781",
+        "name": "UEFA European Championship",
+        "abbreviation": "EURO",
+        "shortName": "EURO",
+        "midsizeName": "UEFA.EURO",
+        "slug": "uefa.euro",
+        "isTournament": true,
+        "links": [
+          {
+            "rel": [
+              "index",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/league/_/name/uefa.euro",
+            "text": "Index"
+          },
+          {
+            "rel": [
+              "index",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:781",
+            "text": "Index"
+          },
+          {
+            "rel": [
+              "schedule",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/schedule/_/league/uefa.euro",
+            "text": "Schedule"
+          },
+          {
+            "rel": [
+              "schedule",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:781&section=scores",
+            "text": "Schedule"
+          },
+          {
+            "rel": [
+              "standings",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/table/_/league/uefa.euro",
+            "text": "Standings"
+          },
+          {
+            "rel": [
+              "standings",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:781&section=standings",
+            "text": "Standings"
+          },
+          {
+            "rel": [
+              "scores",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/scoreboard/_/league/uefa.euro",
+            "text": "Scores"
+          },
+          {
+            "rel": [
+              "scores",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:781&section=scores",
+            "text": "Scores"
+          },
+          {
+            "rel": [
+              "stats",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/stats/_/league/uefa.euro",
+            "text": "Stats"
+          },
+          {
+            "rel": [
+              "stats",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:781&section=stats",
+            "text": "Stats"
+          },
+          {
+            "rel": [
+              "teams",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/teams/_/league/uefa.euro",
+            "text": "Teams"
+          }
+        ],
+        "logos": [
+          {
+            "href": "https://a.espncdn.com/i/leaguelogos/soccer/500/74.png",
+            "rel": [
+              "full",
+              "default"
+            ]
+          },
+          {
+            "href": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/74.png",
+            "rel": [
+              "full",
+              "dark"
+            ]
+          }
+        ]
+      },
+      "linksv4": [
+        {
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/match/_/gameId/703939/germany-spain",
+          "text": "Gamecast",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "recap",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/report/_/gameId/703939",
+          "text": "Recap",
+          "shortText": "Recap",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "commentary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/commentary/_/gameId/703939",
+          "text": "Commentary",
+          "shortText": "Commentary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "videos",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/video/_/gameId/703939",
+          "text": "Videos",
+          "shortText": "Videos",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ]
+    }
+  },
+  {
+    "league": "uefa-euro",
+    "path": "uefa.euro",
+    "id": "703940",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.euro/summary?event=703940",
+    "header": {
+      "id": "703940",
+      "uid": "s:600~l:781~e:703940",
+      "season": {
+        "year": 2024,
+        "current": true,
+        "type": 12236,
+        "name": "2024 European Championship, Quarterfinals"
+      },
+      "timeValid": true,
+      "competitions": [
+        {
+          "id": "703940",
+          "uid": "s:600~l:781~e:703940~c:703940",
+          "date": "2024-07-05T19:00Z",
+          "neutralSite": false,
+          "conferenceCompetition": false,
+          "boxscoreAvailable": true,
+          "commentaryAvailable": true,
+          "liveAvailable": false,
+          "onWatchESPN": false,
+          "recent": false,
+          "wallclockAvailable": true,
+          "boxscoreSource": "full",
+          "playByPlaySource": "full",
+          "competitors": [
+            {
+              "id": "482",
+              "uid": "s:600~t:482",
+              "order": 0,
+              "homeAway": "home",
+              "winner": false,
+              "advance": false,
+              "team": {
+                "id": "482",
+                "guid": "12433baf-649d-7f4f-7233-6db63a5f62f4",
+                "uid": "s:600~t:482",
+                "location": "Portugal",
+                "name": "Portugal",
+                "abbreviation": "POR",
+                "displayName": "Portugal",
+                "shortDisplayName": "Portugal",
+                "color": "da291c",
+                "alternateColor": "0D6938",
+                "logos": [
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500/por.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "lastUpdated": "2023-10-25T16:19Z"
+                  },
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/por.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "lastUpdated": "2023-10-25T16:22Z"
+                  }
+                ],
+                "groups": {
+                  "name": "UEFA European Championship"
+                },
+                "links": [
+                  {
+                    "rel": [
+                      "clubhouse",
+                      "desktop",
+                      "team"
+                    ],
+                    "href": "https://www.espn.com/soccer/team/_/id/482/portugal",
+                    "text": "Clubhouse"
+                  }
+                ],
+                "form": "WLWWW"
+              },
+              "score": "0",
+              "linescores": [
+                {
+                  "displayValue": "0"
+                },
+                {
+                  "displayValue": "0"
+                },
+                {
+                  "displayValue": "0"
+                },
+                {
+                  "displayValue": "0"
+                },
+                {
+                  "displayValue": "3"
+                }
+              ],
+              "record": [],
+              "possession": false,
+              "shootoutScore": 3
+            },
+            {
+              "id": "478",
+              "uid": "s:600~t:478",
+              "order": 1,
+              "homeAway": "away",
+              "winner": true,
+              "advance": true,
+              "team": {
+                "id": "478",
+                "guid": "81be996c-0f98-eec4-6284-c6be0d186360",
+                "uid": "s:600~t:478",
+                "location": "France",
+                "name": "France",
+                "abbreviation": "FRA",
+                "displayName": "France",
+                "shortDisplayName": "France",
+                "color": "000080",
+                "alternateColor": "C8E6D8",
+                "logos": [
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "lastUpdated": "2023-10-25T16:19Z"
+                  },
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/fra.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "lastUpdated": "2023-10-25T16:22Z"
+                  }
+                ],
+                "groups": {
+                  "name": "UEFA European Championship"
+                },
+                "links": [
+                  {
+                    "rel": [
+                      "clubhouse",
+                      "desktop",
+                      "team"
+                    ],
+                    "href": "https://www.espn.com/soccer/team/_/id/478/france",
+                    "text": "Clubhouse"
+                  }
+                ],
+                "form": "DLWDW"
+              },
+              "score": "0",
+              "linescores": [
+                {
+                  "displayValue": "0"
+                },
+                {
+                  "displayValue": "0"
+                },
+                {
+                  "displayValue": "0"
+                },
+                {
+                  "displayValue": "0"
+                },
+                {
+                  "displayValue": "5"
+                }
+              ],
+              "record": [],
+              "possession": false,
+              "shootoutScore": 5
+            }
+          ],
+          "notes": [
+            {
+              "type": "event",
+              "headline": "France advance 5-3 on penalties"
+            },
+            {
+              "type": "event-ingest-note",
+              "date": "2024-07-06T16:24Z",
+              "text": "France advance 5-3 on penalties.",
+              "source": "38"
+            }
+          ],
+          "status": {
+            "type": {
+              "id": "47",
+              "name": "STATUS_FINAL_PEN",
+              "state": "post",
+              "completed": true,
+              "description": "Final Score - After Penalties",
+              "detail": "FT-Pens",
+              "shortDetail": "FT-Pens"
+            }
+          },
+          "broadcasts": [
+            {
+              "type": {
+                "id": "1",
+                "shortName": "TV"
+              },
+              "market": {},
+              "media": {
+                "shortName": "Fox"
+              },
+              "lang": "en",
+              "region": "us",
+              "isNational": false
+            }
+          ],
+          "details": [],
+          "groups": {
+            "id": "1",
+            "name": "Group A",
+            "abbreviation": "Group A"
+          },
+          "isFinal": false,
+          "isThirdPlace": false,
+          "altGameNote": "EURO, Quarterfinals",
+          "boxscoreMinutes": false,
+          "shotMapAvailable": false
+        }
+      ],
+      "links": [
+        {
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/match/_/gameId/703940/france-portugal",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "recap",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/report/_/gameId/703940",
+          "text": "Report",
+          "shortText": "Report",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "commentary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/commentary/_/gameId/703940",
+          "text": "Commentary",
+          "shortText": "Commentary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "videos",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/video/_/gameId/703940",
+          "text": "Videos",
+          "shortText": "Videos",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "league": {
+        "id": "781",
+        "uid": "s:600~l:781",
+        "name": "UEFA European Championship",
+        "abbreviation": "EURO",
+        "shortName": "EURO",
+        "midsizeName": "UEFA.EURO",
+        "slug": "uefa.euro",
+        "isTournament": true,
+        "links": [
+          {
+            "rel": [
+              "index",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/league/_/name/uefa.euro",
+            "text": "Index"
+          },
+          {
+            "rel": [
+              "index",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:781",
+            "text": "Index"
+          },
+          {
+            "rel": [
+              "schedule",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/schedule/_/league/uefa.euro",
+            "text": "Schedule"
+          },
+          {
+            "rel": [
+              "schedule",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:781&section=scores",
+            "text": "Schedule"
+          },
+          {
+            "rel": [
+              "standings",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/table/_/league/uefa.euro",
+            "text": "Standings"
+          },
+          {
+            "rel": [
+              "standings",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:781&section=standings",
+            "text": "Standings"
+          },
+          {
+            "rel": [
+              "scores",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/scoreboard/_/league/uefa.euro",
+            "text": "Scores"
+          },
+          {
+            "rel": [
+              "scores",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:781&section=scores",
+            "text": "Scores"
+          },
+          {
+            "rel": [
+              "stats",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/stats/_/league/uefa.euro",
+            "text": "Stats"
+          },
+          {
+            "rel": [
+              "stats",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:781&section=stats",
+            "text": "Stats"
+          },
+          {
+            "rel": [
+              "teams",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/teams/_/league/uefa.euro",
+            "text": "Teams"
+          }
+        ],
+        "logos": [
+          {
+            "href": "https://a.espncdn.com/i/leaguelogos/soccer/500/74.png",
+            "rel": [
+              "full",
+              "default"
+            ]
+          },
+          {
+            "href": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/74.png",
+            "rel": [
+              "full",
+              "dark"
+            ]
+          }
+        ]
+      },
+      "linksv4": [
+        {
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/match/_/gameId/703940/france-portugal",
+          "text": "Gamecast",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "recap",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/report/_/gameId/703940",
+          "text": "Recap",
+          "shortText": "Recap",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "commentary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/commentary/_/gameId/703940",
+          "text": "Commentary",
+          "shortText": "Commentary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "videos",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/video/_/gameId/703940",
+          "text": "Videos",
+          "shortText": "Videos",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "gameNote": "France advance 5-3 on penalties"
+    }
+  },
+  {
+    "league": "fifa-world",
+    "path": "fifa.world",
+    "id": "633830",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/summary?event=633830",
+    "header": {
+      "id": "633830",
+      "uid": "s:600~l:606~e:633830",
+      "season": {
+        "year": 2022,
+        "current": false,
+        "type": 10953,
+        "name": "2022 FIFA World Cup, Group Stage"
+      },
+      "timeValid": true,
+      "competitions": [
+        {
+          "id": "633830",
+          "uid": "s:600~l:606~e:633830~c:633830",
+          "date": "2022-12-01T15:00Z",
+          "neutralSite": false,
+          "conferenceCompetition": false,
+          "boxscoreAvailable": true,
+          "commentaryAvailable": true,
+          "liveAvailable": false,
+          "onWatchESPN": false,
+          "recent": false,
+          "wallclockAvailable": true,
+          "boxscoreSource": "full",
+          "playByPlaySource": "full",
+          "competitors": [
+            {
+              "id": "477",
+              "uid": "s:600~t:477",
+              "order": 0,
+              "homeAway": "home",
+              "winner": false,
+              "team": {
+                "id": "477",
+                "guid": "9bf5c1f7-c89d-c7c8-3cbb-18e8caa7abb4",
+                "uid": "s:600~t:477",
+                "location": "Croatia",
+                "name": "Croatia",
+                "abbreviation": "CRO",
+                "displayName": "Croatia",
+                "shortDisplayName": "Croatia",
+                "color": "ff0000",
+                "alternateColor": "0c2fff",
+                "logos": [
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500/cro.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "lastUpdated": "2023-10-25T16:20Z"
+                  },
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/cro.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "lastUpdated": "2023-10-25T16:21Z"
+                  }
+                ],
+                "groups": {
+                  "name": "FIFA World Cup"
+                },
+                "links": [
+                  {
+                    "rel": [
+                      "clubhouse",
+                      "desktop",
+                      "team"
+                    ],
+                    "href": "https://www.espn.com/soccer/team/_/id/477/croatia",
+                    "text": "Clubhouse"
+                  }
+                ],
+                "form": "WLLLL"
+              },
+              "score": "0",
+              "linescores": [
+                {
+                  "displayValue": "0"
+                },
+                {
+                  "displayValue": "0"
+                }
+              ],
+              "record": [
+                {
+                  "type": "total",
+                  "summary": "1-2-0",
+                  "displayValue": "1-2-0"
+                },
+                {
+                  "type": "points",
+                  "summary": "5",
+                  "displayValue": "5"
+                }
+              ],
+              "groups": {
+                "abbreviation": "Group F"
+              },
+              "possession": false
+            },
+            {
+              "id": "459",
+              "uid": "s:600~t:459",
+              "order": 1,
+              "homeAway": "away",
+              "winner": false,
+              "team": {
+                "id": "459",
+                "guid": "4084f797-3877-2af0-b70f-570d25a1a141",
+                "uid": "s:600~t:459",
+                "location": "Belgium",
+                "name": "Belgium",
+                "abbreviation": "BEL",
+                "displayName": "Belgium",
+                "shortDisplayName": "Belgium",
+                "color": "E30613",
+                "alternateColor": "6ECFF6",
+                "logos": [
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500/bel.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "default"
+                    ],
+                    "lastUpdated": "2023-10-25T16:19Z"
+                  },
+                  {
+                    "href": "https://a.espncdn.com/i/teamlogos/countries/500-dark/bel.png",
+                    "width": 500,
+                    "height": 500,
+                    "alt": "",
+                    "rel": [
+                      "full",
+                      "dark"
+                    ],
+                    "lastUpdated": "2023-10-25T16:22Z"
+                  }
+                ],
+                "groups": {
+                  "name": "FIFA World Cup"
+                },
+                "links": [
+                  {
+                    "rel": [
+                      "clubhouse",
+                      "desktop",
+                      "team"
+                    ],
+                    "href": "https://www.espn.com/soccer/team/_/id/459/belgium",
+                    "text": "Clubhouse"
+                  }
+                ],
+                "form": "WWLWL"
+              },
+              "score": "0",
+              "linescores": [
+                {
+                  "displayValue": "0"
+                },
+                {
+                  "displayValue": "0"
+                }
+              ],
+              "record": [
+                {
+                  "type": "total",
+                  "summary": "1-1-1",
+                  "displayValue": "1-1-1"
+                },
+                {
+                  "type": "points",
+                  "summary": "4",
+                  "displayValue": "4"
+                }
+              ],
+              "groups": {
+                "abbreviation": "Group F"
+              },
+              "possession": false
+            }
+          ],
+          "notes": [],
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "broadcasts": [
+            {
+              "type": {
+                "id": "1",
+                "shortName": "TV"
+              },
+              "market": {},
+              "media": {
+                "shortName": "Fox"
+              },
+              "lang": "en",
+              "region": "us",
+              "isNational": false
+            }
+          ],
+          "details": [],
+          "groups": {
+            "id": "6",
+            "name": "Group 6",
+            "abbreviation": "Group 6"
+          },
+          "isFinal": false,
+          "isThirdPlace": false,
+          "altGameNote": "FIFA World Cup, FIFA World Cup",
+          "boxscoreMinutes": false,
+          "shotMapAvailable": false
+        }
+      ],
+      "links": [
+        {
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/match/_/gameId/633830/belgium-croatia",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "recap",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/report/_/gameId/633830",
+          "text": "Report",
+          "shortText": "Report",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "commentary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/commentary/_/gameId/633830",
+          "text": "Commentary",
+          "shortText": "Commentary",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "league": {
+        "id": "606",
+        "uid": "s:600~l:606",
+        "name": "FIFA World Cup",
+        "abbreviation": "FIFA World Cup",
+        "shortName": "FIFA World Cup",
+        "midsizeName": "FIFA.WORLD",
+        "slug": "fifa.world",
+        "isTournament": true,
+        "links": [
+          {
+            "rel": [
+              "index",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/worldcup/",
+            "text": "Index"
+          },
+          {
+            "rel": [
+              "index",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:606",
+            "text": "Index"
+          },
+          {
+            "rel": [
+              "schedule",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/schedule/_/league/fifa.world",
+            "text": "Schedule"
+          },
+          {
+            "rel": [
+              "schedule",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:606&section=scores",
+            "text": "Schedule"
+          },
+          {
+            "rel": [
+              "standings",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/table/_/league/fifa.world",
+            "text": "Standings"
+          },
+          {
+            "rel": [
+              "standings",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:606&section=standings",
+            "text": "Standings"
+          },
+          {
+            "rel": [
+              "scores",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/scoreboard/_/league/fifa.world",
+            "text": "Scores"
+          },
+          {
+            "rel": [
+              "scores",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:606&section=scores",
+            "text": "Scores"
+          },
+          {
+            "rel": [
+              "stats",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/stats/_/league/fifa.world",
+            "text": "Stats"
+          },
+          {
+            "rel": [
+              "stats",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:606&section=stats",
+            "text": "Stats"
+          },
+          {
+            "rel": [
+              "teams",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/teams/_/league/fifa.world",
+            "text": "Teams"
+          },
+          {
+            "rel": [
+              "playoff-bracket",
+              "desktop",
+              "league"
+            ],
+            "href": "https://www.espn.com/soccer/bracket",
+            "text": "Bracket"
+          },
+          {
+            "rel": [
+              "playoff-bracket",
+              "sportscenter",
+              "app",
+              "league"
+            ],
+            "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:606&section=bracket",
+            "text": "Bracket"
+          }
+        ],
+        "logos": [
+          {
+            "href": "https://a.espncdn.com/i/leaguelogos/soccer/500/4.png",
+            "rel": [
+              "full",
+              "default"
+            ]
+          },
+          {
+            "href": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/4.png",
+            "rel": [
+              "full",
+              "dark"
+            ]
+          }
+        ]
+      },
+      "linksv4": [
+        {
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/match/_/gameId/633830/belgium-croatia",
+          "text": "Gamecast",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "recap",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/report/_/gameId/633830",
+          "text": "Recap",
+          "shortText": "Recap",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "rel": [
+            "commentary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/soccer/commentary/_/gameId/633830",
+          "text": "Commentary",
+          "shortText": "Commentary",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,82 @@
+/* Shared spacing rhythm for page sections, cards and controls. */
+:root {
+  --space-section: 24px;
+  --space-card: 18px;
+  --space-control: 12px;
+}
+main > .section { margin-block: var(--space-section); }
+.match-grid, .reward-shop-grid { gap: var(--space-card); }
+.fixture-summary { margin-block: 12px 16px; }
+.pager { gap: 12px; margin-block: 18px 0; padding-block: 12px 0; }
+.sec-head { gap: 12px; margin-bottom: 16px; padding-bottom: 0; }
+.mc-sub { margin-top: 8px; margin-bottom: 20px; }
+.home-match-first > #arena-panel { margin-bottom: 20px; }
+.home-match-first > #hot { margin: 0; padding: 0; row-gap: 0; }
+.home-match-first > #hot > .cat-row { padding-block: 0 12px; margin: 0; }
+.home-match-first > #hot > .sec-head { align-self: center; padding-bottom: 12px; margin: 0; }
+.home-match-first > #hot > .fixture-summary { margin-block: 12px 16px; }
+.home-match-first > #hot > #home-matches { margin: 0; }
+.home-match-first #hot .pager { margin-bottom: 0; padding-bottom: 0; }
+.home-match-first > #shop-products.shop-section { margin: 24px 0; padding-top: 0 !important; }
+.home-match-first > #shop-products.shop-section:empty { display: none; }
+.rewards-page .reward-product-body { gap: 10px; }
+.rewards-page .reward-description { margin-block: 0 8px; min-height: 3.2em; }
+.rewards-page .reward-product-body .reward-stock { margin-top: auto; }
+.account-records + .account-records { margin-top: 24px; }
+.site-footer { margin-top: 24px; }
+@media (max-width: 760px) {
+  :root { --space-section: 18px; --space-card: 12px; }
+  .home-match-first > #arena-panel { margin-bottom: 16px; }
+  .home-match-first > #shop-products.shop-section { margin-block: 18px; }
+  .fixture-summary { margin-block: 10px 12px; }
+  .pager { gap: 8px; margin-top: 14px; padding-top: 10px; }
+  .sec-head { margin-bottom: 12px; }
+  .site-footer { margin-top: 18px; }
+}
+
+/* Page-level alignment and empty-state details. */
+.home-match-first > #hot > .sec-head {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.account-page .account-gate { padding: 40px 24px; max-width: 720px; margin: 0 auto; }
+.account-page .account-gate h1 { font-size: 28px; line-height: 1.25; margin: 0 0 12px; }
+.account-page .account-gate p { max-width: 520px; margin: 0 auto 20px; line-height: 1.7; color: var(--txt-2); }
+.account-page .account-gate .account-primary { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 20px; text-decoration: none; }
+.account-message:empty { display: none; }
+.account-record h3 { overflow-wrap: anywhere; }
+.account-record-meta { flex-shrink: 0; }
+.match-grid .match .m-bottom { margin-top: auto; }
+@media (max-width: 760px) {
+  .account-page .account-gate { padding: 28px 18px; }
+  .account-page .account-gate h1 { font-size: 24px; }
+  .account-head { gap: 16px; }
+  .account-actions { gap: 8px; flex-wrap: wrap; }
+  .account-tabs { overflow-x: auto; flex-wrap: nowrap; }
+  .account-tabs > button { white-space: nowrap; flex-shrink: 0; }
+}
+
+@media(max-width:760px){.mc-sub{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.6}.account-page{padding-top:20px}}
+
+/* Consistent keyboard focus and long content handling. */
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid #75aaff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+@media(min-width:1100px){.home-match-first>#arena-panel:has(>.home-banner-carousel){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+
+@media(max-width:760px){
+ .home-match-first>#arena-panel>.home-banner-carousel,.home-match-first>#arena-panel .home-feature-banner{height:clamp(190px,54vw,250px)!important;min-height:190px!important}
+ .home-match-first>#arena-panel .arena-member-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px 12px}
+ .home-match-first>#arena-panel .arena-member-head>.arena-eyebrow{grid-column:1;grid-row:1 / span 2;white-space:normal;line-height:1.6;min-width:0}
+ .home-match-first>#arena-panel .arena-email-bonus{display:block;margin:3px 0 0}
+ .home-match-first>#arena-panel .arena-member-head>.arena-account-status{grid-column:2;grid-row:1;justify-self:end;margin:0;white-space:nowrap}
+ .home-match-first>#arena-panel .arena-member-head>.arena-signout{grid-column:2;grid-row:2;justify-self:end;margin:0;width:auto;min-height:24px;padding:0;line-height:1.5}
+ .home-match-first>#arena-panel .arena-goal-foot{flex-wrap:wrap;gap:4px 8px}
+}
+
+@media(max-width:1659px){.ad-custom.ad-copy-mobile-off .ad-mobile-copy{display:none!important}}
+@media(min-width:1660px){.ad-custom.ad-copy-pc .ad-mobile-copy{display:flex!important;position:absolute;bottom:20px;left:10px;right:10px;flex-direction:column;gap:8px;text-align:center;padding:12px 6px;background:#0b1627e6;color:#fff;border-radius:6px}.ad-copy-pc .ad-mobile-kicker{font-size:9px}.ad-copy-pc .ad-mobile-copy strong{font-size:17px}.ad-copy-pc .ad-mobile-cta{font-size:11px}}
+
+.m-lg[href]{text-decoration:none;color:inherit}.m-lg[href]:hover .m-lg-t,.m-lg[href]:hover{text-decoration:underline;text-underline-offset:3px}.m-lg[href]:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:3px}

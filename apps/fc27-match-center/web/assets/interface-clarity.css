@@ -1,0 +1,70 @@
+/* Calm match-day hierarchy; shared light/dark surfaces. */
+.wrap{min-width:0}
+.topbar .primary-nav>a.btn{font-weight:650;letter-spacing:0}
+.topbar .primary-nav>a.btn:hover{background:#ffffff08}
+.topbar .mypick-btn,.topbar .tz-btn{font-weight:550}
+.sec-head h2{font-size:23px;line-height:1.3;letter-spacing:-.65px}
+.sec-head .sub{line-height:1.6}
+.home-match-first>.arena-panel{margin-bottom:26px}
+.arena-member .arena-score .arena-balance{font-weight:750;letter-spacing:-1.5px}
+.arena-member .arena-secondary-balance{padding:8px 0;margin:0!important}
+.arena-member .arena-featured-rewards{margin-top:10px}
+.arena-featured-rewards .arena-goal-kicker{font-weight:650;line-height:1.5;letter-spacing:.07em}
+.arena-featured-rewards .arena-goal strong{line-height:1.3}
+.arena-goal-footer{padding-top:4px}
+.arena-member .arena-checkin-link{margin-top:12px;align-self:flex-end}
+.match{overflow:visible}
+.match .team .nm{line-height:1.35;overflow-wrap:anywhere}
+.match .score{font-size:27px;line-height:1.15;font-variant-numeric:tabular-nums}
+.match .score.pre{font-size:21px}
+.match .m-top .status{font-size:10px;line-height:1.5}
+.match .vhead{gap:8px;color:var(--txt-3)}
+.match .vote-note{font-size:10px;line-height:1.65}
+.match .m-bottom{display:flex;align-items:center;justify-content:flex-end}
+.match .vbtn{transition:background .15s,border-color .15s}
+.match .vbtn:not(:disabled):hover{filter:brightness(.97)}
+.match .vbtn:disabled{cursor:default}
+.cat-chip:focus-visible,.vbtn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.reward-store-head{gap:16px;align-items:center}
+.reward-store-head .coupon-wallet-link{min-height:38px;padding:8px 14px;font-weight:600}
+.reward-product .reward-visual{background:var(--panel-2)}
+.reward-product .reward-visual>img{object-fit:contain;padding:12px;box-sizing:border-box}
+.reward-product .reward-art-fallback{display:grid;place-items:center;height:100%;font-size:36px}
+.reward-product .coupon-terms{font-size:11px;line-height:1.7}
+.reward-product h3{font-size:14px;line-height:1.5;min-height:0}
+.reward-product .reward-description{font-size:12px;line-height:1.6}
+.reward-product .reward-progress-text{font-variant-numeric:tabular-nums;gap:10px}
+.reward-product .reward-card-action{align-items:center}
+.reward-product .reward-price{line-height:1.3;margin:12px 0}
+.reward-product .reward-card-action>button{min-height:42px;line-height:1.45}
+.reward-product .reward-stock{min-height:28px}
+.reward-filters button{min-height:36px;line-height:1.4}
+.reward-filters button.on{background:#1859bb;color:#fff;border-color:#1859bb}
+.reward-shop-note{padding:28px;border:1px dashed var(--line);border-radius:8px;text-align:center;background:var(--panel)}
+.arena-dialog{box-sizing:border-box;border:1px solid var(--line);color:var(--txt);background:var(--panel)}
+.arena-dialog::backdrop{background:#07121c99;backdrop-filter:blur(3px)}
+.arena-dialog form>label{display:flex;flex-direction:column;gap:7px;font-size:12px;margin:15px 0}
+.arena-dialog form>label>input{width:100%;padding:11px 12px;background:var(--panel-2);color:var(--txt);border:1px solid var(--line);border-radius:6px;min-height:44px}
+.arena-dialog [role=alert]:empty{display:none}
+.arena-dialog [role=alert]{font-size:12px;line-height:1.7;color:#b72e40}
+html[data-theme=dark] .arena-dialog [role=alert]{color:#ff9eab}
+html[data-theme=dark] .reward-filters button.on{background:#2e68ba;border-color:#5e91d6}
+.arena-calendar-grid td{vertical-align:middle}
+.arena-calendar-grid [aria-label]{font-variant-numeric:tabular-nums}
+@media(min-width:1100px){.rewards-page .reward-shop-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.reward-product .reward-visual{height:126px}.reward-product-body{padding:18px}.reward-product .reward-stock{font-size:11px}}
+@media(max-width:760px){
+ .home-match-first .arena-member .arena-secondary-balance{padding:5px 0}
+ .home-match-first .arena-member .arena-checkin-link{margin-top:8px}
+ .match .score{font-size:25px}
+ .match .score.pre{font-size:20px}
+ .match .m-top .m-time{font-size:10px}
+ .reward-store-head{margin-bottom:14px}
+ .reward-store-head h2{font-size:21px}
+ .reward-product .reward-description{font-size:11px}
+ .reward-product .coupon-terms{font-size:10px}
+ .reward-product .reward-price{font-size:23px}
+ .reward-product .reward-stock{min-height:0;line-height:1.7}
+ .reward-filters{gap:6px;margin-bottom:14px}
+ .arena-dialog{width:calc(100vw - 28px);max-width:440px;padding:20px}
+}
+@media(prefers-reduced-motion:reduce){.match .vbtn{transition:none}.arena-dialog::backdrop{backdrop-filter:none}}

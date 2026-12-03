@@ -1,0 +1,1522 @@
+/* ============ P2PAH theme — dark marketplace + match center ============
+   every colour the pages actually paint with lives here; the light block
+   at the bottom of this file only swaps tokens, so no component needs a
+   second set of rules.
+   ==================================================================== */
+:root,
+html[data-theme="dark"]{
+  --bg:#080b10;
+  --bg-2:#0c1118;
+  --panel:#111823;
+  --panel-2:#161f2c;
+  --line:rgba(255,255,255,.075);
+  --line-2:rgba(255,255,255,.14);
+  --txt:#e9edf4;
+  --txt-2:#9aa7ba;
+  --txt-3:#6b788b;
+  --strong:#fff;                    /* emphasis text sitting on a card */
+  --blue:#2f7bff;
+  --blue-2:#5c9bff;
+  --blue-dim:rgba(47,123,255,.14);
+  --green:#22c55e;
+  --red:#e8392f;
+  --gold:#f5b544;
+  --radius:12px;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+  --nav-h:60px;
+  --scheme:dark;
+
+  /* surfaces */
+  --body-bg:radial-gradient(1200px 600px at 50% -220px,rgba(47,123,255,.18),transparent 65%),var(--bg);
+  --topbar-bg:rgba(8,11,16,.92);
+  --nav-bg:linear-gradient(180deg,#0e141d,#0b1017);
+  --mega-bg:#0d131c;
+  --card-bg:linear-gradient(180deg,#121a26,#0e151f);
+  --md-hero-bg:radial-gradient(700px 260px at 50% 0%,rgba(47,123,255,.20),transparent 70%),linear-gradient(180deg,#111926,#0c121a);
+  --home-hero-bg:radial-gradient(800px 320px at 15% 0%,rgba(47,123,255,.28),transparent 70%),radial-gradient(600px 300px at 90% 100%,rgba(123,59,255,.20),transparent 70%),linear-gradient(135deg,#101927,#0a1018);
+  --toast-bg:#1b2431;
+  --tint-1:rgba(255,255,255,.03);
+  --tint-2:rgba(255,255,255,.06);
+  --tint-3:rgba(255,255,255,.16);
+
+  /* status */
+  --live:#ff5a4d;
+  --live-txt:#ff6a5f;
+  --win:#34d27b;
+  --goal:#3ddc84;
+  --goal-shadow:rgba(0,0,0,.85);
+  --warn:#f0b45a;
+
+  /* depth */
+  --card-shadow:0 14px 34px rgba(0,0,0,.45);
+  --logo-sh-color:rgba(0,0,0,.5);
+  --icon-plate:#18222f;
+}
+
+/* ---------- daylight ----------
+   not an inverted dark theme: surfaces go white/near-white, text goes
+   near-black, and the accent set is darkened so it keeps 4.5:1 on white */
+html[data-theme="light"]{
+  --bg:#eef2f8;
+  --bg-2:#e8eef7;
+  --panel:#ffffff;
+  --panel-2:#f7f9fd;
+  --line:rgba(16,24,40,.10);
+  --line-2:rgba(16,24,40,.18);
+  --txt:#0f172a;
+  --txt-2:#46536a;
+  --txt-3:#66738a;
+  --strong:#0b1526;
+  --blue:#2563eb;
+  --blue-2:#1d4ed8;
+  --blue-dim:rgba(37,99,235,.10);
+  --green:#13803d;
+  --red:#d42218;
+  --gold:#9a6208;
+  --shadow:0 10px 26px rgba(16,24,40,.12);
+  --scheme:light;
+
+  --body-bg:radial-gradient(1100px 520px at 50% -240px,rgba(37,99,235,.10),transparent 65%),var(--bg);
+  --topbar-bg:rgba(255,255,255,.94);
+  --nav-bg:linear-gradient(180deg,#ffffff,#f4f7fc);
+  --mega-bg:#ffffff;
+  --card-bg:linear-gradient(180deg,#ffffff,#f4f7fc);
+  --md-hero-bg:radial-gradient(700px 260px at 50% 0%,rgba(37,99,235,.10),transparent 70%),linear-gradient(180deg,#ffffff,#eaf0fa);
+  --home-hero-bg:radial-gradient(800px 320px at 15% 0%,rgba(37,99,235,.13),transparent 70%),radial-gradient(600px 300px at 90% 100%,rgba(123,59,255,.10),transparent 70%),linear-gradient(135deg,#ffffff,#e9eff9);
+  --toast-bg:#152036;
+  --tint-1:rgba(16,24,40,.035);
+  --tint-2:rgba(16,24,40,.065);
+  --tint-3:rgba(16,24,40,.16);
+
+  --live:#e11d48;
+  --live-txt:#cf2b16;
+  --win:#0b7a44;
+  --goal:#0d8a4f;
+  --goal-shadow:rgba(255,255,255,.95);
+  --warn:#8a5a06;
+
+  --card-shadow:0 12px 26px rgba(16,24,40,.10);
+  --logo-sh-color:rgba(16,24,40,.18);
+  --icon-plate:#1e293b;
+}
+
+/* the silver rank badge was picked for a black page; on white it needs to
+   go a step darker so the white number keeps its contrast */
+html[data-theme="light"] .hot-item:nth-child(2) .rk{background:linear-gradient(135deg,#7c8a9e,#51606f)}
+html[data-theme="light"] .hot-item:nth-child(3) .rk{background:linear-gradient(135deg,#a86a25,#7d4a17)}
+*{box-sizing:border-box;margin:0;padding:0}
+/* the account overlay, the time-zone menu and the mobile drawer are opened
+   and closed through the hidden attribute, and every one of them carries an
+   author display rule — without this they could never be closed again */
+[hidden]{display:none!important}
+html,body{height:100%}
+/* native form controls (date picker, scrollbars) follow the active theme */
+html{color-scheme:var(--scheme);scrollbar-color:var(--tint-3) transparent}
+body{
+  background:var(--body-bg);
+  color:var(--txt);
+  font-family:"Inter","Segoe UI","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  font-size:14px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+
+/* owner-written announcement bar (admin console → Site settings).
+   Background is a tint of the accent, text uses --txt, so it stays legible
+   in both themes without a second colour set per level. */
+.announce{background:var(--tint-1);border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--txt)}
+.announce .wrap{display:flex;align-items:center;gap:9px;min-height:36px;padding-top:7px;padding-bottom:7px;line-height:1.45}
+.announce .a-ico{flex:none;font-size:13px;opacity:.9}
+.announce.info{background:rgba(47,123,255,.10);border-bottom-color:rgba(47,123,255,.28)}
+.announce.warn{background:rgba(240,180,90,.13);border-bottom-color:rgba(240,180,90,.34)}
+.announce.promo{background:rgba(34,192,122,.12);border-bottom-color:rgba(34,192,122,.32)}
+@media(max-width:640px){.announce{font-size:11.5px}.announce .wrap{gap:7px}}
+
+/* ---------- top utility bar ---------- */
+.topbar{background:var(--topbar-bg);border-bottom:1px solid var(--line);position:relative;z-index:60}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:56px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.5px;font-size:17px}
+.brand .mark{
+  width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:900;
+  background:linear-gradient(135deg,var(--blue),#7b3bff);color:#fff;box-shadow:0 4px 14px rgba(47,123,255,.4)
+}
+.brand small{color:var(--txt-3);font-weight:600;font-size:10px;letter-spacing:1.6px;text-transform:uppercase}
+.search{flex:1;max-width:520px;position:relative}
+.search input{
+  width:100%;height:36px;border-radius:9px;background:var(--panel);border:1px solid var(--line);
+  color:var(--txt);padding:0 14px 0 38px;font-size:13px;outline:none;transition:.18s
+}
+.search input:focus{border-color:rgba(47,123,255,.6);background:var(--panel-2);box-shadow:0 0 0 3px rgba(47,123,255,.12)}
+.search .ico{position:absolute;left:13px;top:9px;color:var(--txt-3);font-size:14px}
+.top-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+/* timezone picker: kick-off times follow the venue unless the reader picks
+   another zone. A custom listbox instead of a <select> so every row can carry
+   its flag — the PNGs sit in assets/flags/, no external image host. */
+.tz-pick{position:relative;display:inline-flex;align-items:center}
+.tz-btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 10px;
+  border:1px solid var(--line-2);border-radius:8px;background:var(--tint-1);
+  color:var(--txt);font-size:12px;font-weight:600;cursor:pointer;transition:.16s}
+.tz-btn:hover{background:var(--tint-2)}
+.tz-btn[aria-expanded="true"]{border-color:rgba(47,123,255,.6);box-shadow:0 0 0 3px rgba(47,123,255,.12)}
+.tz-cur{max-width:126px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tz-caret{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;
+  border-top:5px solid var(--txt-3);margin-left:1px;flex:none}
+.tz-f{width:18px;height:18px;border-radius:50%;object-fit:cover;flex:none;background:var(--tint-2)}
+.tz-f-globe{display:inline-flex;align-items:center;justify-content:center;font-size:12px;
+  color:var(--txt-2);background:transparent}
+.tz-menu{position:absolute;top:calc(100% + 6px);right:0;width:226px;max-height:322px;overflow-y:auto;
+  padding:6px;background:var(--panel);border:1px solid var(--line-2);border-radius:10px;
+  box-shadow:0 18px 44px rgba(8,11,18,.30);z-index:80}
+.tz-row{display:flex;align-items:center;gap:9px;width:100%;height:32px;padding:0 8px;
+  border-radius:7px;color:var(--txt-2);font-size:12.5px;font-weight:500;text-align:left;cursor:pointer}
+.tz-row:hover{background:var(--tint-2);color:var(--txt)}
+.tz-row.on{background:var(--blue-dim);color:var(--txt);font-weight:700}
+/* the row is a fixed 32px tall, so the label has to stay on one line —
+   untyped spans wrapped onto a second line and overlapped the first
+   ("Match venue (auto)" on a 198px-wide phone menu) */
+.tz-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* "Match venue" pins to the top: the list opens scrolled to the current
+   choice, and without a sticky row the way back to the default would be
+   off-screen for anyone whose zone sits near the bottom. */
+.tz-row-venue{position:sticky;top:-6px;z-index:2;background:var(--panel);
+  border-bottom:1px solid var(--line);border-radius:7px 7px 0 0;margin-bottom:5px}
+@media(max-width:760px){
+  .tz-btn{padding:0 8px;gap:6px}
+  .tz-cur{max-width:88px;font-size:11px}
+  .tz-menu{width:198px;max-height:268px}
+}
+.chip-cur{display:flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;color:var(--txt-2);font-size:12px}
+.btn{height:34px;padding:0 16px;border-radius:8px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:.16s;white-space:nowrap}
+.btn-primary{background:linear-gradient(180deg,var(--blue-2),var(--blue));color:#fff;box-shadow:0 6px 18px rgba(47,123,255,.32)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{border:1px solid var(--line-2);color:var(--txt);background:var(--tint-1)}
+.btn-ghost:hover{background:var(--tint-2)}
+/* "My Predictions" — the reader's own ballot history in a drop-down that
+   lives in the top bar. Rows print the pick, the two teams and either the
+   ✓/✗ verdict (settled) or the kick-off time (still open). */
+.mypick{position:relative;display:inline-flex;align-items:center}
+.mypick-btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 10px;
+  border:1px solid var(--line-2);border-radius:8px;background:var(--tint-1);
+  color:var(--txt);font-size:12px;font-weight:600;cursor:pointer;transition:.16s;white-space:nowrap}
+.mypick-btn:hover{background:var(--tint-2)}
+.mypick-btn[aria-expanded="true"]{border-color:rgba(47,123,255,.6);box-shadow:0 0 0 3px rgba(47,123,255,.12)}
+.mypick-ico{font-size:13px;line-height:1;color:var(--txt-2)}
+/* Three bands: the tally, the ballot, the action. Only the ballot scrolls, so
+   a reader with fifteen picks still finds "4 ✓ / 2 ✗" at the top and "Clear
+   all" at the bottom without scrolling halfway through their own history to
+   look for either. The panel itself is capped against the viewport as well,
+   because a phone in landscape is shorter than a long ballot. */
+.mypick-menu{position:absolute;top:calc(100% + 6px);right:0;width:296px;
+  display:flex;flex-direction:column;max-height:calc(100vh - 96px);
+  padding:8px;background:var(--panel);border:1px solid var(--line-2);border-radius:10px;
+  box-shadow:0 18px 44px rgba(8,11,18,.30);z-index:80;overflow:hidden}
+.mp-rows{flex:1 1 auto;min-height:0;max-height:272px;overflow-y:auto;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;scrollbar-color:var(--tint-3) transparent;
+  margin:0 -2px;padding:0 2px}
+.mypick-row{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:8px;font-size:12.5px}
+.mypick-row + .mypick-row{border-top:1px solid var(--line)}
+/* most rows are links into the detail page — the underline stays off (it
+   would fight the pick badge) and the row lifts on hover instead */
+a.mypick-row{text-decoration:none;color:inherit;cursor:pointer;transition:background .14s}
+a.mypick-row:hover{background:var(--tint-1)}
+a.mypick-row:hover .mp-teams{color:var(--blue-2)}
+a.mypick-row:focus-visible{outline:2px solid var(--blue-2);outline-offset:-2px}
+.mypick-row .mp-go{flex:0 0 auto;font-size:13px;line-height:1;color:var(--txt-3);
+  margin-left:-2px;transition:transform .14s,color .14s}
+a.mypick-row:hover .mp-go{color:var(--blue-2);transform:translateX(2px)}
+.mypick-row .mp-pick{flex:0 0 auto;font-weight:700;font-size:11px;letter-spacing:.3px;
+  padding:2px 7px;border-radius:5px;background:var(--blue-dim);color:var(--blue-2)}
+.mypick-row .mp-teams{flex:1;min-width:0;color:var(--txt);line-height:1.32;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mypick-row .mp-vs{color:var(--txt-3);margin:0 3px}
+.mypick-row .mp-missing{color:var(--txt-3);font-style:italic}
+.mypick-row .mp-when{flex:0 0 auto;font-size:11px;color:var(--txt-3);font-variant-numeric:tabular-nums}
+/* after .mp-when: same specificity, so the lock pill must come last to win */
+.mypick-row .mp-lock{font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+  padding:2px 6px;border-radius:5px;background:var(--tint-2);color:var(--txt-3)}
+.mypick-row .mp-verdict{flex:0 0 auto;width:20px;height:20px;display:inline-flex;align-items:center;
+  justify-content:center;border-radius:50%;font-size:12px;font-weight:800}
+.mypick-row .mp-verdict.mp-win{background:rgba(46,204,113,.16);color:#2ecc71}
+.mypick-row .mp-verdict.mp-lose{background:rgba(255,82,82,.16);color:#ff5252}
+/* a match in play shows its running score where the kick-off time sat */
+.mypick-row .mp-live{font-size:11px;font-weight:800;color:#2ecc71;font-variant-numeric:tabular-nums}
+.mp-stat{display:flex;gap:10px;flex:0 0 auto;padding:2px 9px 8px;font-size:11.5px;color:var(--txt-2);
+  font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line);margin-bottom:6px}
+.mp-stat span{white-space:nowrap}
+.mp-stat .mp-hit{color:#2ecc71;font-weight:700}
+.mp-stat .mp-miss{color:#ff5252;font-weight:700}
+.mp-loading,.mp-empty{padding:14px 10px;text-align:center;font-size:12.5px;color:var(--txt-3)}
+.mp-empty{padding:18px 12px}
+/* the action sits outside the scrollport (see .mp-rows), so it no longer has
+   to be sticky — a long ballot cannot push it out of sight */
+.mp-foot{display:flex;align-items:center;gap:8px;flex:0 0 auto;
+  margin-top:6px;padding:8px 1px 2px;border-top:1px solid var(--line);background:var(--panel)}
+.mp-foot-n{margin-right:auto;font-size:11px;color:var(--txt-3);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.mp-clr{margin-left:auto;height:26px;padding:0 10px;border:1px solid var(--line-2);border-radius:7px;
+  background:var(--tint-1);color:var(--txt-2);font:inherit;font-size:11.5px;font-weight:650;
+  cursor:pointer;white-space:nowrap;transition:.16s}
+.mp-clr:hover:not(:disabled){border-color:var(--red);color:var(--red)}
+.mp-clr:disabled{opacity:.45;cursor:default}
+/* the panel is 330px wide on a phone — trim the row so the fixture, not the
+   timestamp, is what gets the space */
+@media(max-width:420px){
+  /* two team names do not fit in 296px once the pick badge and the kick-off
+     time have theirs — the extra width is worth it on a phone */
+  .mypick-row{gap:6px;padding:8px 7px}
+  .mypick-row .mp-when{font-size:10.5px}
+  .mypick-row .mp-lock{font-size:9px;padding:2px 5px}
+}
+
+/* ---------- primary nav ---------- */
+.mainnav{background:var(--nav-bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.mainnav .wrap{display:flex;align-items:center;gap:6px;height:var(--nav-h);position:relative}
+.nav-item{position:relative}
+.nav-link{
+  display:flex;align-items:center;gap:6px;height:var(--nav-h);padding:0 14px;color:var(--txt-2);
+  font-size:14px;font-weight:600;transition:.16s;border-bottom:2px solid transparent
+}
+.nav-link:hover{color:var(--strong)}
+.nav-item.active .nav-link,.nav-link:hover{color:var(--strong);border-bottom-color:var(--blue)}
+.nav-item.active .nav-link{background:linear-gradient(180deg,transparent,rgba(47,123,255,.10))}
+.caret{font-size:9px;opacity:.65;transform:translateY(1px)}
+.hot{
+  background:var(--red);color:#fff;font-size:9px;font-weight:800;letter-spacing:.4px;
+  padding:1px 5px;border-radius:5px;line-height:1.5;transform:translateY(-6px);
+  box-shadow:0 2px 8px rgba(232,57,47,.5)
+}
+.new-tag{background:linear-gradient(135deg,#22c55e,#12a150);color:#fff;font-size:9px;font-weight:800;padding:1px 5px;border-radius:5px;transform:translateY(-6px)}
+
+/*  mega menu  */
+.mega{
+  position:absolute;top:100%;left:0;min-width:640px;background:var(--mega-bg);border:1px solid var(--line-2);
+  border-radius:0 0 14px 14px;box-shadow:var(--shadow);padding:18px;display:none;z-index:70;
+  grid-template-columns:repeat(3,1fr);gap:10px 22px
+}
+.nav-item:hover .mega{display:grid}
+.mega h5{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--txt-3);margin:0 0 8px 10px;font-weight:700}
+.mega a{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;color:var(--txt-2);font-size:13px;transition:.14s}
+.mega a:hover{background:var(--blue-dim);color:var(--strong)}
+.mega .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);opacity:.85}
+.nav-spacer{flex:1}
+
+/* ---------- shared blocks ---------- */
+.section{padding:34px 0}
+.sec-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:18px}
+.sec-head h2{font-size:20px;font-weight:800;letter-spacing:.3px}
+.sec-head .sub{color:var(--txt-3);font-size:12px;padding-bottom:3px}
+.sec-head .more{margin-left:auto;color:var(--blue-2);font-size:13px;font-weight:600;padding-bottom:3px}
+.sec-head .more:hover{text-decoration:underline}
+/* sport category filter on the home page — basketball first, per the owner */
+.cat-row{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 16px}
+.cat-chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 13px;
+  border:1px solid var(--line-2);border-radius:999px;color:var(--txt-2);font-size:13px;
+  font-weight:600;cursor:pointer;transition:.14s;background:var(--tint-1);white-space:nowrap}
+.cat-chip:hover{border-color:var(--blue-2);color:var(--strong)}
+.cat-chip.active{background:linear-gradient(180deg,var(--blue-2),var(--blue));color:#fff;
+  border-color:transparent;box-shadow:0 4px 12px rgba(47,123,255,.28)}
+.cat-chip .ci{font-size:14px;line-height:1}
+.cat-chip .cc{font-size:11px;font-weight:700;opacity:.72;margin-left:3px}
+/* letter glyph in place of a copyrighted logo — a stylised initial, not the
+   publisher's trademarked mark. Sized to match the emoji beside it so the row
+   reads evenly. LoL = gold "L". */
+.cat-chip .ci-badge{display:inline-flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:900;line-height:1;letter-spacing:.02em;flex:0 0 auto;
+  min-width:18px;text-align:center}
+.cat-chip .ci-lol{color:#e6b23a;
+  text-shadow:0 0 6px rgba(230,178,58,.35)}
+.cat-chip.active .ci-lol{color:#ffd866}
+
+/* ---------- Soccer league drop-down on the home chip row ---------- */
+.cat-drop{position:relative;display:inline-flex;align-items:stretch}
+.cat-drop .cat-chip{border-radius:999px}
+/* the chip and its caret fuse into one pill: the chip keeps the left radius,
+   the caret the right one, with no gap between them */
+.cat-drop .cat-chip{border-top-right-radius:0;border-bottom-right-radius:0;
+  border-right:0;padding-right:9px}
+.cat-drop .cat-caret{display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:30px;border:1px solid var(--line-2);border-left:0;
+  border-radius:0 999px 999px 0;background:var(--tint-1);color:var(--txt-2);
+  font-size:10px;cursor:pointer;transition:.14s;flex:0 0 auto;position:relative}
+/* a 26px arrow is a small target for a thumb — the invisible padding catches
+   the taps that land just outside it (the pill itself opens the same menu) */
+.cat-drop .cat-caret::after{content:'';position:absolute;inset:-7px -8px -7px 0}
+.cat-drop .cat-caret:hover{border-color:var(--blue-2);color:var(--strong)}
+.cat-drop.active .cat-chip{background:linear-gradient(180deg,var(--blue-2),var(--blue));
+  color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(47,123,255,.28)}
+.cat-drop.active .cat-caret{background:linear-gradient(180deg,var(--blue-2),var(--blue));
+  color:#fff;border-color:transparent}
+.cat-drop.active .cat-chip .cc{opacity:.85}
+/* The league menu is a popover appended to <body> and pinned in viewport
+   coordinates by placeDrop(). It cannot live inside the chip row: that row
+   scrolls sideways on a phone and clips absolutely positioned children, which
+   is why the ▾ looked dead on mobile. */
+.cat-menu{position:fixed;z-index:90;min-width:212px;max-width:calc(100vw - 20px);
+  max-height:min(60vh,420px);overflow-y:auto;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 12px 32px rgba(0,0,0,.18);padding:6px;display:flex;flex-direction:column;gap:2px}
+.cat-menu-item{display:flex;align-items:center;gap:9px;width:100%;padding:8px 10px;
+  border:0;background:none;border-radius:8px;cursor:pointer;text-align:left;
+  font-size:13px;color:var(--txt-2);font-family:inherit;transition:.12s;white-space:nowrap}
+.cat-menu-item:hover{background:var(--tint-2);color:var(--txt)}
+.cat-menu-item.on{background:var(--blue-dim);color:var(--blue-2);font-weight:700}
+.cat-menu-item .cat-count{margin-left:auto;font-size:11px;font-weight:700;color:var(--txt-3);
+  font-variant-numeric:tabular-nums}
+.cat-menu-item.is-empty{color:var(--txt-3)}
+.cat-menu-item.is-empty .cat-count{opacity:.7}
+.cat-menu-item .ci{width:20px;text-align:center;font-size:14px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
+.cat-menu-item .ci img{width:16px;height:16px;object-fit:contain;vertical-align:middle;
+  background:var(--icon-plate);padding:2px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.cat-menu-item .cat-check{margin-left:8px;font-size:12px}
+@media(max-width:400px){
+  /* on a narrow phone the panel takes the full width instead of hanging off
+     the caret — the exact left edge is set by placeDrop() anyway */
+  .cat-menu{min-width:0;width:calc(100vw - 20px)}
+  .cat-menu-item{padding:10px 12px;font-size:13.5px}
+}
+.panel{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line);border-radius:var(--radius)}
+
+/* ---------- home hero: what this site is about ---------- */
+.site-hero{
+  padding:44px 0 10px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:6px
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
+  color:var(--blue-2);margin-bottom:14px
+}
+.hero-eyebrow .dot-live{width:6px;height:6px;border-radius:50%;background:var(--live);box-shadow:0 0 0 3px rgba(234,73,64,.18)}
+.hero-title{
+  font-size:clamp(28px,4.4vw,44px);font-weight:900;letter-spacing:-.6px;line-height:1.1;
+  color:var(--strong);margin:0 0 14px
+}
+.hero-lead{
+  font-size:15px;line-height:1.75;color:var(--txt-2);max-width:640px;margin:0 0 20px
+}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.htag{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 13px;border-radius:999px;
+  border:1px solid var(--line-2);background:var(--tint-1);
+  font-size:12px;font-weight:600;color:var(--txt-2)
+}
+.htag .hi{font-size:12px;opacity:.85}
+@media(max-width:640px){
+  .site-hero{padding:30px 0 6px}
+  .hero-title{font-size:clamp(24px,7.4vw,32px)}
+  .hero-lead{font-size:13.5px;line-height:1.7}
+  .hero-tags{gap:8px;margin-bottom:26px}
+  .htag{font-size:11px;padding:6px 11px}
+}
+
+/* ---------- league tabs ---------- */
+.league-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.league-tabs::-webkit-scrollbar{display:none}
+.ltab{
+  display:flex;align-items:center;gap:8px;height:38px;padding:0 15px;border-radius:10px;
+  border:1px solid var(--line);background:var(--tint-1);color:var(--txt-2);font-size:13px;font-weight:600;
+  white-space:nowrap;transition:.16s
+}
+.ltab:hover{color:var(--strong);border-color:var(--line-2)}
+.ltab.on{background:linear-gradient(180deg,rgba(47,123,255,.22),rgba(47,123,255,.10));border-color:rgba(47,123,255,.55);color:var(--strong);box-shadow:0 4px 16px rgba(47,123,255,.18)}
+.ltab .flag{font-size:14px}
+/* real competition badges (emoji from .flag is only the offline fallback) */
+.lg-badge{display:inline-flex;align-items:center;flex:0 0 auto;padding:2px;border-radius:6px;background:var(--icon-plate);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.lg-ico{width:20px;height:20px;object-fit:contain;flex:0 0 auto;border-radius:3px}
+.cov-ico{width:14px;height:14px;object-fit:contain;vertical-align:-2px}
+.mh-ico{width:16px;height:16px;object-fit:contain;vertical-align:-3px}
+.ev-ico{width:30px;height:30px;object-fit:contain}
+a .lg-badge{vertical-align:-3px}
+
+
+/* ---------- match card ---------- */
+/* 320px is the narrowest a card can be without the three-part score row
+   crushing the team names, and it is also the width that lets the Match
+   Center's 664px column hold two cards side by side instead of one
+   very tall single column. The home page stays at three columns. */
+.match-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+/* the pager sits below the cards — it spans the whole grid so the buttons
+   stay centred no matter how many columns the grid has */
+.pager{
+  grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;
+  margin:18px 0 6px;padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap
+}
+.pager.pager-solo{border-top:0;padding-top:4px;margin-top:8px}
+.pg-info{font-size:12px;color:var(--txt-3);font-weight:600;white-space:nowrap}
+.pg-btn{height:32px;padding:0 14px;font-size:12.5px}
+.pg-btn[disabled]{opacity:.4;cursor:not-allowed}
+.match{
+  background:var(--card-bg);border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px 15px;transition:.2s;position:relative;overflow:hidden
+}
+.match:hover{border-color:rgba(47,123,255,.42);transform:translateY(-2px);box-shadow:var(--card-shadow)}
+.match::after{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,rgba(47,123,255,.65),transparent);opacity:0;transition:.2s}
+.match:hover::after{opacity:1}
+.m-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:11px;color:var(--txt-3);margin-bottom:12px}
+.m-state{padding:2px 7px;border-radius:5px;font-weight:700;font-size:10px;letter-spacing:.3px}
+.st-live{background:rgba(232,57,47,.16);color:var(--live-txt);border:1px solid rgba(232,57,47,.35)}
+.st-pre{background:rgba(47,123,255,.14);color:var(--blue-2);border:1px solid rgba(47,123,255,.3)}
+.st-post{background:var(--tint-2);color:var(--txt-2);border:1px solid var(--line)}
+.st-pause{background:rgba(245,166,35,.16);color:#c98a12;border:1px solid rgba(245,166,35,.38)}
+.live-dot{width:5px;height:5px;border-radius:50%;background:var(--live);display:inline-block;margin-right:4px;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+.m-time{margin-left:auto;font-variant-numeric:tabular-nums}
+/* competition name in the card header, with its badge tucked in tight.
+   Long competition names mean the label truncates rather than pushing the kick-off time out
+   of the header row. */
+.m-lg{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:58%}
+.m-lg-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.m-lg .lg-badge{padding:1px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.m-top-ico{width:12px;height:12px;object-fit:contain;display:block;border-radius:2px}
+
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
+.team{display:flex;align-items:center;gap:9px;min-width:0}
+.team>div{min-width:0}
+.team.away{flex-direction:row-reverse;text-align:right}
+.team img{width:30px;height:30px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 2px 6px var(--logo-sh-color))}
+/* The club name is printed in full, and a long one ("Nottingham Forest")
+   used to be cut to "Nottm Fo…" — a truncated name tells the reader
+   nothing. The card has the room for it, so the name wraps onto a second
+   line instead of being cut off.
+   The second line is reserved on every card, wrapped or not: a narrow
+   column turns "Mavericks" or "Timberwolves" into two lines, which used to
+   push that card's probability bar, vote buttons and link a line lower than
+   its neighbour's. Reserving the space keeps every block on the same
+   baseline across a row. */
+.team .nm{
+  font-size:13.5px;font-weight:700;line-height:1.25;white-space:normal;
+  overflow-wrap:anywhere;min-height:2.5em;
+  /* two lines is the ceiling: one more ("Borussia Mönchengladbach" in a
+     narrow column) would push this card's blocks below its neighbour's and
+     the row stops lining up. Anything beyond two lines is ellipsised, which
+     is the only case where a name is shortened. */
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden
+}
+.team{align-items:flex-start}
+.team img{margin-top:1px}
+/* home / away stamp. Left-and-right is how the card is laid out, but a
+   reader should not have to know that: the same fixture can be listed the
+   other way round on another site, and a score read against the wrong side
+   is the one mistake this card must never invite. So each club carries its
+   role in words, right under its own name. */
+.team .rec{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--txt-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.team.away .rec{justify-content:flex-end}
+.ha{display:inline-block;font-style:normal;font-size:9px;font-weight:800;letter-spacing:.07em;
+  line-height:1.5;padding:0 5px;border-radius:4px;text-transform:uppercase;flex-shrink:0}
+.ha.h{color:var(--blue-2);background:var(--blue-dim)}
+.ha.a{color:var(--txt-2);background:var(--tint-2)}
+.tmark{width:30px;height:30px;flex-shrink:0;border-radius:9px;display:flex;align-items:center;
+  justify-content:center;font-size:10px;font-weight:800;letter-spacing:.02em;color:var(--txt-2);
+  background:var(--icon-plate);box-shadow:inset 0 0 0 1px var(--line);margin-top:1px}
+/* the same stamp on the match page hero, under the big club name */
+.mh-team .rec{display:flex;align-items:center;justify-content:center;gap:6px}
+.score{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.5px;white-space:nowrap;min-width:70px;text-align:center}
+.score .sep{color:var(--txt-3);margin:0 3px;font-weight:400}
+.score.pre{font-size:13px;color:var(--txt-2);font-weight:700;min-width:auto}
+/* score + live phase line (Q3 · 6:12 / 67') */
+.sbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}
+.s-meta{
+  font-size:10px;font-weight:800;letter-spacing:.5px;color:var(--live-txt);
+  font-variant-numeric:tabular-nums;white-space:nowrap;text-transform:uppercase
+}
+/* a match on a break reads in amber rather than the live red */
+.s-meta .paused,.mh-time.is-live .paused{color:#c98a12}
+.st-pause{color:#c98a12}
+
+/* ---------- goal / basket effect ---------- */
+.sbox.scored .score, .mh-score.scored{animation:scorePop .9s cubic-bezier(.2,1.6,.4,1)}
+@keyframes scorePop{0%{transform:scale(1)}22%{transform:scale(1.18)}55%{transform:scale(.97)}100%{transform:scale(1)}}
+.score-pop{
+  position:absolute;left:50%;top:-12px;z-index:3;pointer-events:none;
+  font-size:13px;font-weight:900;color:var(--goal);letter-spacing:.5px;
+  text-shadow:0 0 14px rgba(61,220,132,.75),0 1px 3px var(--goal-shadow);
+  animation:scorePopUp 1.45s ease-out forwards
+}
+@keyframes scorePopUp{
+  0%{opacity:0;transform:translate(-50%,8px) scale(.7)}
+  22%{opacity:1;transform:translate(-50%,-4px) scale(1.2)}
+  70%{opacity:1;transform:translate(-50%,-18px) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-32px) scale(.95)}
+}
+.team.scored img{animation:scoreGlow 1.6s ease-out}
+.team.scored .nm{color:var(--strong);text-shadow:0 0 14px rgba(61,220,132,.6)}
+@keyframes scoreGlow{
+  0%{filter:drop-shadow(0 0 0 rgba(61,220,132,0))}
+  28%{filter:drop-shadow(0 0 11px rgba(61,220,132,.9))}
+  100%{filter:drop-shadow(0 0 0 rgba(61,220,132,0))}
+}
+@media(prefers-reduced-motion:reduce){
+  .sbox.scored .score,.mh-score.scored,.team.scored img{animation:none}
+  .score-pop{animation:none;opacity:0}
+}
+.vhead{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--txt-3);margin:12px 0 6px}
+
+/* probability bar */
+.pred{margin-top:13px;padding-top:12px;border-top:1px dashed var(--line-2)}
+.pred-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--txt-3);margin-bottom:6px}
+.pred-top b{color:var(--txt-2);font-weight:700}
+.bar{height:7px;border-radius:99px;background:var(--tint-2);overflow:hidden;display:flex}
+.bar i{display:block;height:100%;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.bar .h{background:linear-gradient(90deg,#2f7bff,#5c9bff)}
+.bar .d{background:var(--tint-3)}
+.bar .a{background:linear-gradient(90deg,#ff8a5c,#e8392f)}
+.pred-nums{display:flex;gap:10px;font-size:11px;color:var(--txt-2);margin-top:6px;font-variant-numeric:tabular-nums}
+.pred-nums span{flex:1}
+.pred-nums span:nth-child(2){text-align:center}
+.pred-nums span:last-child{text-align:right}
+
+/* voting */
+.vote{margin-top:12px;display:flex;gap:6px}
+.vbtn{
+  flex:1;height:32px;border-radius:8px;border:1px solid var(--line-2);background:var(--tint-1);
+  color:var(--txt-2);font-size:12px;font-weight:600;transition:.15s
+}
+.vbtn:hover{background:rgba(47,123,255,.13);color:var(--strong);border-color:rgba(47,123,255,.45)}
+.vbtn.on{background:linear-gradient(180deg,rgba(47,123,255,.32),rgba(47,123,255,.16));border-color:rgba(47,123,255,.7);color:var(--strong);box-shadow:inset 0 0 0 1px rgba(47,123,255,.3)}
+
+.vote-ratio{display:flex;height:5px;border-radius:99px;overflow:hidden;margin-top:7px;background:var(--tint-2)}
+/* the bar slides to its new width instead of jumping — a vote counter that
+   ticks every few seconds reads as live only when the motion is visible */
+.vote-ratio i{display:block;height:100%;transition:width .6s cubic-bezier(.4,0,.2,1)}
+
+/* a value that just arrived from another browser flashes once */
+@keyframes vBump{
+  0%{transform:translateY(0);color:inherit}
+  30%{transform:translateY(-1px);color:var(--blue-2)}
+  100%{transform:translateY(0);color:inherit}
+}
+.v-bump{animation:vBump .55s ease-out;display:inline-block}
+
+/* the countdown under a ballot: amber while picks are open, muted after.
+   No font-size here — the card header and the detail panel differ, so the
+   label inherits whichever one wraps it. */
+.v-clock{color:var(--txt-3);font-weight:600}
+.v-clock.v-open{color:var(--gold)}
+
+/* ---------- event card (tournaments / races) ---------- */
+.ev-icon{font-size:26px;margin:6px 0 10px}
+.ev-name{font-size:15px;font-weight:800;line-height:1.4}
+.ev-meta{font-size:11.5px;color:var(--txt-3);margin-top:6px}
+
+
+/* ---------- view switch / date picker ---------- */
+.seg{display:inline-flex;background:var(--tint-2);border:1px solid var(--line);border-radius:9px;padding:2px}
+.seg button{height:28px;padding:0 12px;border-radius:7px;font-size:12px;font-weight:600;color:var(--txt-3);transition:.15s}
+.seg button:hover{color:var(--txt)}
+.seg button.on{background:linear-gradient(180deg,rgba(47,123,255,.28),rgba(47,123,255,.14));color:var(--strong);box-shadow:inset 0 0 0 1px rgba(47,123,255,.45)}
+.date-input{
+  height:32px;width:146px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--txt);
+  padding:0 9px;font-size:12.5px;font-family:inherit;outline:none;color-scheme:var(--scheme)
+}
+.date-input:focus{border-color:rgba(47,123,255,.55)}
+
+/* ---------- grouped days (week / month) ---------- */
+.day-group{margin-bottom:26px}
+.day-head{display:flex;align-items:center;gap:9px;margin:0 0 11px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:13.5px}
+.dot-live{width:7px;height:7px;border-radius:50%;display:inline-block}
+
+/* ---------- prediction locked note ---------- */
+.vote-lock{
+  display:flex;align-items:center;gap:7px;margin-top:12px;padding:9px 11px;border-radius:8px;
+  background:var(--tint-1);border:1px dashed var(--line-2);
+  font-size:11.5px;color:var(--txt-3)
+}
+.score .win{color:var(--win)}
+.vbtn[disabled]{cursor:not-allowed}
+/* muted but still legible once picks are locked — the user's own pick keeps
+   its highlight so "what I chose" stays readable on a closed match */
+.vbtn[disabled]:not(.on){color:var(--txt-3);background:var(--tint-1);border-color:var(--line)}
+.vbtn[disabled].on{opacity:.88}
+
+/* stage / pick-window chips in the card header */
+.m-stage{
+  padding:2px 7px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:.3px;
+  background:var(--tint-2);border:1px solid var(--line);color:var(--txt-2)
+}
+.m-stage.m-open{
+  background:rgba(245,181,68,.14);border-color:rgba(245,181,68,.42);color:var(--gold)
+}
+.m-stage.m-open::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);
+  display:inline-block;margin-right:5px;vertical-align:1px;animation:pulse 1.4s infinite}
+
+/* pick window is open — countdown under the buttons */
+.vote-clock{
+  display:flex;align-items:center;gap:7px;margin-top:11px;padding:8px 11px;border-radius:8px;
+  background:rgba(245,181,68,.08);border:1px dashed rgba(245,181,68,.4);
+  font-size:11.5px;font-weight:600;color:var(--gold)
+}
+.vote-clock::before{content:"✓ picks open"}
+.vote-clock span{color:var(--gold);opacity:.85;font-weight:500}
+
+/* ---------- sidebar ---------- */
+.sports-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media(max-width:1020px){.sports-layout{grid-template-columns:1fr}
+  /* the rail is a full-width stack down here, so the card can afford a little
+     more of the ballot before it starts scrolling */
+  .side-picks{max-height:282px}}
+.side-card{padding:16px}
+.side-card h4{font-size:13px;font-weight:800;letter-spacing:.3px;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.side-card h4 .ico{font-size:14px}
+/* "Clear all" in the My predictions card — it sits at the end of the flex
+   row so the heading stays left and the action sits against the edge */
+.mp-clear{
+  margin-left:auto;height:24px;padding:0 9px;border-radius:6px;border:1px solid var(--line);
+  background:transparent;color:var(--txt-3);font:inherit;font-size:11px;font-weight:650;
+  cursor:pointer;white-space:nowrap
+}
+.mp-clear:hover:not(:disabled){border-color:var(--red);color:var(--red)}
+.mp-clear:disabled{opacity:.4;cursor:default}
+/* The "My predictions" card in the rail. It used to stop at six rows and print
+   "N more", so a reader with a fortnight of picks got a card taller than the
+   column and a link that only went to the drop-down. Now every pick is in the
+   list and the list scrolls: four rows and a peek of the fifth say there is
+   more, and the count in the line above says exactly how much. */
+.side-picks{max-height:242px;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+  scrollbar-color:var(--tint-3) transparent}
+.hot-list{display:flex;flex-direction:column;gap:2px}
+.hot-item{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:8px;transition:.14s;font-size:12.5px}
+.hot-item:hover{background:var(--tint-2)}
+.hot-item .rk{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;font-size:10.5px;font-weight:800;background:var(--tint-2);color:var(--txt-2);flex-shrink:0}
+.hot-item:nth-child(1) .rk{background:linear-gradient(135deg,#ff8a00,#ff3d00);color:#fff}
+.hot-item:nth-child(2) .rk{background:linear-gradient(135deg,#9aa7ba,#6b788b);color:#fff}
+.hot-item:nth-child(3) .rk{background:linear-gradient(135deg,#c07b32,#8c5620);color:#fff}
+.hot-item .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--txt-2)}
+.hot-item .v{font-size:11px;color:var(--txt-3);font-variant-numeric:tabular-nums}
+
+.streak{display:flex;align-items:flex-start;gap:8px;padding:9px 0;border-bottom:1px dashed var(--tint-2);font-size:12px;color:var(--txt-2)}
+a.streak{text-decoration:none;cursor:pointer;transition:background .14s,color .14s}
+a.streak:hover{color:var(--blue-2);background:var(--tint-1)}
+a.streak:hover .st-teams{color:var(--blue-2)}
+.streak:last-child{border:0}
+.streak .w,.streak .l{width:16px;height:16px;border-radius:4px;display:grid;place-items:center;font-size:9px;font-weight:800;color:#fff}
+.streak .w{background:rgba(34,197,94,.85)}
+.streak .l{background:rgba(232,57,47,.8)}
+/* two lines per pick: the fixture, then the day and the call that was made —
+   the verdict sits on the right so a column of them can be scanned at once */
+.st-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.st-teams{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--txt)}
+.st-vs{color:var(--txt-3);margin:0 3px}
+.st-sub{font-size:11px;color:var(--txt-3)}
+.st-when{flex:0 0 auto;font-size:10.5px;color:var(--txt-3);font-variant-numeric:tabular-nums;padding-top:2px;white-space:nowrap}
+.st-live{flex:0 0 auto;font-size:9px;font-weight:800;letter-spacing:.4px;padding:2px 5px;border-radius:4px;
+  background:rgba(34,197,94,.16);color:#2fb45f}
+.side-hit{color:#2fb45f}
+.side-miss{color:var(--red)}
+
+/* ---------- match detail ---------- */
+/* back button + breadcrumb share one row: the reader who arrived from a card
+   needs a way out that is not the browser's own Back, and on a phone the
+   thumb is already at the top-left of the screen */
+.m-crumb-row{display:flex;align-items:center;gap:10px;margin:18px 0 0;flex-wrap:wrap}
+.m-back{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px 0 7px;
+  border:1px solid var(--line-2);border-radius:8px;background:var(--tint-1);color:var(--txt);
+  font-size:12px;font-weight:600;cursor:pointer;flex:0 0 auto;transition:.16s}
+.m-back:hover{background:var(--tint-2)}
+.m-back:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.m-back-chev{font-size:16px;line-height:1;margin-top:-1px}
+.m-crumb{font-size:12px;color:var(--txt-3);min-width:0}
+.m-crumb a{color:var(--blue-2)}
+.match-hero{
+  border-radius:16px;padding:26px 24px;margin-top:22px;position:relative;overflow:hidden;
+  background:var(--md-hero-bg);
+  border:1px solid var(--line)
+}
+.mh-league{display:flex;justify-content:center;gap:8px;font-size:12px;color:var(--txt-2);margin-bottom:18px}
+.mh-body{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+.mh-team{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;min-width:0}
+.mh-team img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 8px 20px var(--logo-sh-color))}
+.mh-team .nm{font-size:16px;font-weight:800}
+.mh-team .rec{font-size:11.5px;color:var(--txt-3)}
+.mh-mid{text-align:center;min-width:0}
+/* the fixed 150px middle column used to break "127 : 105" into two lines —
+   the score is a nowrap flex row, so digits can never wrap mid-score */
+.mh-score{
+  position:relative;display:flex;flex-wrap:nowrap;align-items:baseline;justify-content:center;
+  gap:.22em;font-size:clamp(26px,5vw,34px);font-weight:900;font-variant-numeric:tabular-nums;
+  letter-spacing:1px;white-space:nowrap;line-height:1.15
+}
+.mh-score .sp{opacity:.5;font-weight:800}
+.mh-vs{font-size:20px;font-weight:800;color:var(--txt-3)}
+.mh-time{font-size:11.5px;color:var(--txt-2);margin-top:6px}
+.mh-time.is-live{font-weight:700;color:var(--live-txt)}
+.hl{color:var(--strong);font-weight:800}
+.mh-state{margin-top:8px;display:inline-block;padding:3px 9px;border-radius:6px;font-size:10.5px;font-weight:700}
+
+.ai-box{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.ai-title{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;margin-bottom:12px}
+.ai-title .tag{background:var(--blue-dim);color:var(--blue-2);border:1px solid rgba(47,123,255,.35);font-size:10px;padding:1px 6px;border-radius:5px;font-weight:800}
+.ai-bar{display:flex;height:34px;border-radius:9px;overflow:hidden;font-size:12px;font-weight:800;color:#fff}
+.ai-bar div{display:flex;align-items:center;justify-content:center;transition:width .7s cubic-bezier(.22,1,.36,1);min-width:0;overflow:hidden}
+.ai-legend{display:flex;justify-content:space-between;font-size:11px;color:var(--txt-3);margin-top:7px}
+.ai-note{font-size:11px;color:var(--txt-3);margin-top:10px;line-height:1.7}
+
+.cmp-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.cmp-table td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--tint-2)}
+.cmp-table td:first-child,.cmp-table td:last-child{font-weight:700;font-variant-numeric:tabular-nums;width:32%}
+.cmp-table td:nth-child(2){color:var(--txt-3);font-size:11.5px;width:36%}
+.cmp-table tr:last-child td{border:0}
+.cmp-table .lead{color:var(--green)}
+.cmp-head td{padding-bottom:11px!important;font-size:11.5px!important;color:var(--txt-2)!important;font-weight:700!important;border-bottom:1px solid var(--line)!important;line-height:1.45}
+
+.comment{display:flex;gap:10px;padding:12px 0;border-bottom:1px dashed var(--tint-2)}
+.avatar{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(135deg,#2f7bff,#7b3bff)}
+.comment .nm{font-size:12px;color:var(--txt-2);font-weight:700}
+.comment .tm{font-size:10.5px;color:var(--txt-3);margin-left:6px;font-weight:400}
+.comment .tx{font-size:13px;color:var(--txt);margin-top:3px;line-height:1.6}
+.cbox{display:flex;gap:8px;margin-top:14px}
+.cbox input{flex:1;height:38px;border-radius:9px;background:var(--panel-2);border:1px solid var(--line);color:var(--txt);padding:0 13px;font-size:13px;outline:none}
+.cbox input:focus{border-color:rgba(47,123,255,.55)}
+
+/* ---------- misc ---------- */
+.loading{display:flex;align-items:center;justify-content:center;gap:10px;padding:44px;color:var(--txt-3);font-size:13px}
+.spin{width:15px;height:15px;border:2px solid var(--tint-3);border-top-color:var(--blue);border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.empty{padding:44px;text-align:center;color:var(--txt-3);font-size:13px}
+.toast{
+  position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);background:var(--toast-bg);color:#fff;
+  border:1px solid var(--line-2);padding:10px 18px;border-radius:10px;font-size:13px;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:.25s;z-index:999
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 40px;color:var(--txt-3);font-size:12px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
+footer .fl{display:flex;gap:16px;flex-wrap:wrap}
+footer .fl a{display:inline-flex;align-items:center;gap:6px;line-height:1}
+footer .fl .lg-badge{padding:2px;border-radius:5px}
+footer .fl .fl-all{color:var(--txt-2);font-weight:600}
+.fl-ico{width:15px;height:15px;object-fit:contain;display:block;border-radius:2px}
+footer a:hover{color:var(--txt-2)}
+.disc{margin-top:10px;font-size:11px;color:var(--txt-3);line-height:1.7;max-width:720px}
+
+/* home hero */
+.hero{position:relative;border-radius:16px;overflow:hidden;margin-top:24px;border:1px solid var(--line);
+  background:var(--home-hero-bg);
+  padding:38px 34px}
+.hero h1{font-size:30px;font-weight:900;letter-spacing:.5px;line-height:1.25;max-width:640px}
+.hero h1 em{font-style:normal;color:var(--blue-2)}
+.hero p{color:var(--txt-2);margin-top:12px;max-width:560px;font-size:13.5px;line-height:1.75}
+.hero .acts{display:flex;gap:10px;margin-top:20px}
+.hero .glow{position:absolute;right:-60px;top:-60px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(47,123,255,.35),transparent 65%);filter:blur(20px)}
+@media(max-width:820px){
+  .hero h1{font-size:23px}
+  .mh-body{grid-template-columns:1fr;gap:18px}.mega{min-width:320px;grid-template-columns:1fr}
+  .topbar .wrap{gap:10px}.search{display:none}
+}
+
+/* ---- season schedule: stage sections ---- */
+.stage-block{margin-bottom:30px}
+.stage-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;
+  padding:9px 14px;border-radius:10px;border:1px solid var(--line-2);
+  background:linear-gradient(90deg,rgba(47,123,255,.16),rgba(123,59,255,.10) 60%,transparent)}
+.stage-head .stage-name{font-size:13.5px;font-weight:900;letter-spacing:.3px;color:var(--strong)}
+.stage-head .stage-when{font-size:11.5px;color:var(--txt-2);font-variant-numeric:tabular-nums}
+.stage-head .stage-days{margin-left:auto;font-size:11px;color:var(--txt-3);
+  border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.stage-block .day-group:last-child{margin-bottom:4px}
+
+/* ---- season schedule: one row per fixture ----
+   The schedule view lists a whole season (the NBA alone is ~1,100 games), so
+   a card per fixture would mean a thousand prediction bars. A row carries what
+   a fixture needs at a glance: tip-off in the match zone, the two sides, and
+   the three pick chips — and it stays one line on a desktop. */
+.sched-month{margin-bottom:28px}
+.sched-mhead{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;padding:7px 12px;
+  border-radius:10px;background:var(--tint-1);border:1px solid var(--line)}
+.sched-mhead b{font-size:13.5px;font-weight:900;letter-spacing:.3px;color:var(--strong)}
+.sched-mhead span{margin-left:auto;font-size:11px;color:var(--txt-3);font-variant-numeric:tabular-nums}
+.srow-day{display:flex;align-items:center;gap:8px;margin:14px 0 4px;padding:0 4px}
+.srow-day b{font-size:11.5px;font-weight:800;letter-spacing:.3px;color:var(--txt-2)}
+.srow-day span{margin-left:auto;font-size:11px;color:var(--txt-3);font-variant-numeric:tabular-nums}
+.srow-stage{font-size:9.5px;font-weight:800;letter-spacing:.3px;padding:2px 7px;border-radius:99px;
+  background:var(--blue-dim);color:var(--blue-2);white-space:nowrap}
+.srow{display:grid;grid-template-columns:58px minmax(0,1fr) auto 18px;align-items:center;
+  gap:12px;padding:7px 10px;border-top:1px solid var(--line);font-size:12.5px;transition:background .15s}
+.srow:hover{background:var(--tint-1)}
+.srow-t{display:flex;flex-direction:column;line-height:1.15;font-variant-numeric:tabular-nums}
+.srow-t b{font-size:12px;font-weight:800;color:var(--strong)}
+.srow-t i{font-style:normal;font-size:9.5px;font-weight:600;color:var(--txt-3)}
+.srow-tm{display:flex;align-items:center;gap:8px;min-width:0}
+.srow-tm .th,.srow-tm .ta{display:flex;align-items:center;gap:6px;min-width:0}
+.srow-tm img{width:16px;height:16px;object-fit:contain;flex:0 0 auto}
+.srow-tm .nmh,.srow-tm .nma{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--txt)}
+.srow-v{font-style:normal;font-size:10px;color:var(--txt-3);flex:0 0 auto}
+.srow .vote{margin-top:0;gap:5px;flex:0 0 auto}
+.srow .vbtn{flex:0 0 auto;height:26px;padding:0 9px;font-size:11px;font-weight:700;white-space:nowrap}
+.srow .vpc{opacity:.8;margin-left:5px}
+.srow-lock{font-size:11px;color:var(--txt-3);white-space:nowrap}
+.srow-res{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.srow-res b{font-size:12.5px;font-weight:800;color:var(--strong)}
+.srow-res i{font-style:normal;color:var(--txt-3);margin:0 3px}
+.srow-res em{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.3px;
+  padding:1px 5px;border-radius:5px;border:1px solid var(--line);color:var(--txt-3)}
+.srow-res.live em{color:var(--blue-2);border-color:rgba(47,123,255,.45);background:var(--blue-dim)}
+.srow-go{font-size:15px;line-height:1;color:var(--txt-3);text-decoration:none;text-align:center}
+.srow-go:hover{color:var(--blue-2)}
+.sched-end{text-align:center;font-size:11.5px;color:var(--txt-3);
+  padding:18px 0 6px;border-top:1px solid var(--line)}
+
+/* ---------- month jump strip above the season schedule ---------- */
+.mstrip{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 10px}
+.mstrip[hidden]{display:none}
+.mchip{height:26px;padding:0 11px;border:1px solid var(--line-2);border-radius:999px;
+  background:var(--tint-1);color:var(--txt-2);font-size:11.5px;font-weight:800;
+  letter-spacing:.3px;cursor:pointer;transition:.14s;font-family:inherit}
+.mchip:hover{border-color:var(--blue-2);color:var(--strong)}
+.mchip.on{background:linear-gradient(180deg,var(--blue-2),var(--blue));color:#fff;
+  border-color:transparent;box-shadow:0 3px 10px rgba(47,123,255,.26)}
+/* a ten-month season does not fit one phone row, and stacking the strip into
+   two lines breaks the rhythm of the page — swipe it sideways instead */
+@media(max-width:600px){
+  .mstrip{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;padding-bottom:9px}
+  .mstrip::-webkit-scrollbar{display:none}
+  .mchip{flex:0 0 auto;height:25px;padding:0 10px}
+}
+
+/* the season schedule already spans every match day, so the date arrows and
+   the calendar step are dead controls there — only the range badge stays */
+.mc-date.sched .nav-arrow,
+.mc-date.sched #d-open,
+.mc-date.sched .cal-wrap{display:none}
+.mc-date.sched .mc-dlabel{min-width:0;padding:0 4px}
+@media(max-width:700px){
+  .srow{grid-template-columns:46px minmax(0,1fr) 16px;row-gap:6px;gap:8px;padding:8px 4px}
+  .srow-t{grid-column:1;grid-row:1}
+  .srow-tm{grid-column:2;grid-row:1}
+  .srow-go{grid-column:3;grid-row:1}
+  .srow-vote{grid-column:2/4;grid-row:2;justify-self:start}
+  .srow-lock{grid-column:2/4;grid-row:2}
+  .srow .vbtn{height:24px;padding:0 8px;font-size:10.5px}
+  .sched-mhead{flex-wrap:wrap;gap:2px}
+  .sched-mhead span{margin-left:0;width:100%}
+}
+
+/* ---- partial load warning ---- */
+.warn-bar{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--warn);
+  background:rgba(240,180,90,.08);border:1px solid rgba(240,180,90,.28);
+  border-radius:9px;padding:8px 12px;margin-bottom:16px}
+
+/* ---------- phones (the link is mostly opened on mobile) ---------- */
+@media(max-width:600px){
+  html,body{max-width:100%;overflow-x:hidden}
+  .wrap{padding:0 12px}
+  /* the nav strip is wider than a phone: let it scroll instead of
+     stretching the whole document and breaking every grid below it */
+  .mainnav .wrap{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .mainnav .wrap::-webkit-scrollbar{display:none}
+  .mainnav .nav-spacer{display:none}
+  .mainnav .nav-item{flex:0 0 auto}
+  .topbar .wrap{height:auto;flex-wrap:wrap;gap:8px;padding-top:8px;padding-bottom:8px}
+  /* Four controls (Home · My Predictions · time zone · Match Center) used to
+     wrap into a ragged four-plus-one, leaving "Match Center" stranded on a
+     second line. They now form a two-column grid: both rows run edge to edge
+     and no button is an orphan. It must never be overflow:auto here — a
+     scrolling ancestor clips the absolutely positioned popovers (.tz-menu /
+     .mypick-menu) inside it, which made those two buttons look dead. */
+  .topbar .top-actions{width:100%;margin-left:0;display:grid;grid-template-columns:1fr 1fr;
+    gap:6px;overflow:visible}
+  .topbar .top-actions > *{min-width:0}
+  /* half a phone row is wider than the 88px the three-across bar allowed, so
+     the zone can spell itself out instead of ending in an ellipsis; the short
+     code takes over again below 400px where the cell really is too narrow */
+  .topbar .tz-cur{max-width:none}
+  .topbar .top-actions .btn,
+  .topbar .top-actions .mypick-btn,
+  .topbar .top-actions .tz-btn{width:100%;height:34px;justify-content:center}
+  /* the two page links go on the first row, the two tools under them */
+  .tn-home{order:1}
+  .tn-mc{order:2}
+  .topbar .top-actions .mypick{order:3}
+  .topbar .top-actions .tz-pick{order:4}
+  .hero{padding:24px 16px;border-radius:14px}
+  .hero h1{font-size:21px;line-height:1.3}
+  .hero p{font-size:12.5px;line-height:1.7}
+  .hero .glow{display:none}
+  .match-grid{grid-template-columns:1fr;gap:11px}
+  .match{padding:12px 11px 13px;border-radius:12px}
+  .row{gap:8px}
+  .score{min-width:54px;font-size:17px}
+  .team{gap:7px}
+  .team img{width:24px;height:24px}
+  .tmark{width:24px;height:24px;border-radius:7px;font-size:9px}
+  .team .nm{font-size:12.5px}
+  .mh-body{grid-template-columns:1fr;gap:14px}
+  .league-tabs{gap:6px}
+  .ltab{height:34px;padding:0 12px;font-size:12.5px}
+  .stage-head{padding:8px 10px}
+
+  /* The pager holds three things — Previous, the page count and Next — and
+     at phone width they did not fit on one line, so Next dropped onto a line
+     of its own while the count stayed up top with Previous. The 14px row gap
+     turned that into a visible break inside the control. The strip now keeps
+     all three on a single row: the count takes the slack in the middle and
+     the two buttons shrink to suit, so the pager reads as one unit. */
+  .pager{gap:8px;flex-wrap:nowrap;justify-content:space-between;margin:14px 0 0;padding-top:12px}
+  .pg-info{flex:1 1 auto;min-width:0;text-align:center;font-size:11.5px}
+  .pg-btn{height:30px;padding:0 11px;font-size:12px}
+
+  /* the page used to end with a lone pager and then a wide band of nothing
+     before the footer — three stacked margins (6 below the pager, the
+     section's 34 bottom padding, the footer's 40 top margin) plus the
+     footer's own 28px padding added up to well over a hundred pixels, which
+     on a single-column phone read as the layout having broken off */
+  .section{padding:22px 0 20px}
+  footer{margin-top:16px;padding:20px 0 26px}
+}
+
+/* =====================================================================
+   Match Center toolbar — rebuilt so it reflows on a phone instead of
+   squeezing four view buttons + date controls into one row
+   ===================================================================== */
+.mc-head{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin:24px 0 14px}
+.mc-head-main{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;min-width:0}
+.mc-h1{font-size:22px;font-weight:900;letter-spacing:.4px;white-space:nowrap}
+.mc-sub{font-size:12px;color:var(--txt-3);min-width:0}
+.mc-tools{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.mc-date{display:flex;align-items:center;gap:6px}
+.mc-dlabel{min-width:150px;text-align:center;font-size:13px;font-weight:700;line-height:1.25}
+.nav-arrow{width:34px;padding:0;justify-content:center;font-size:16px;flex:0 0 auto}
+
+/* ---- day rail (ESPN-style seven-day strip) ----
+   The date control used to be one "Nov 16 – Nov 22" label: it named the range
+   but never said which day the reader was actually looking at. Seven cells put
+   every day of the visible week one click away with the current one lit. It
+   only appears on Day and Week — Month still reads as a month, and the season
+   schedule has no single date to pick. */
+.d-strip{display:none;align-items:stretch;gap:2px;min-width:0}
+.mc-date.strip-mode .d-strip{display:flex}
+.mc-date.strip-mode .mc-dlabel{display:none}
+.mc-date.sched .d-strip{display:none}
+.dcell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-width:56px;padding:4px 7px 5px;border:1px solid transparent;border-radius:9px;
+  background:transparent;font:inherit;line-height:1.15;cursor:pointer;white-space:nowrap;
+  transition:background .13s,border-color .13s,color .13s}
+.dcell .dc-dow{font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--txt-3)}
+.dcell .dc-num{font-size:12px;font-weight:600;color:var(--txt-2);font-variant-numeric:tabular-nums}
+.dcell:hover{background:var(--tint-2)}
+.dcell.today .dc-dow{color:var(--blue-2)}
+.dcell.on{background:var(--tint-2);border-color:var(--line)}
+.dcell.on .dc-dow,.dcell.on .dc-num{color:var(--txt);font-weight:800}
+
+.list-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.list-title{font-size:14px;font-weight:800}
+.list-count{font-size:12px;color:var(--txt-3);min-width:0}
+.mc-refresh{margin-left:auto;height:30px;font-size:12px;flex:0 0 auto}
+.mc-side{display:flex;flex-direction:column;gap:14px}
+
+/* live score stamp — pulses while a match is in play */
+.live-stamp{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--txt-3);
+  border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap;
+  font-variant-numeric:tabular-nums;transition:.2s}
+.live-stamp.on{color:var(--live-txt);border-color:rgba(232,57,47,.35);background:rgba(232,57,47,.09)}
+
+/* comparison table must scroll rather than push the page wide */
+
+/* =====================================================================
+   Phones — the published link is opened on mobile far more often than
+   on a desktop, so the layout is tuned for a 360–430px viewport first
+   ===================================================================== */
+@media(max-width:680px){
+  .mc-head{gap:10px;margin:16px 0 12px}
+  .mc-h1{font-size:19px}
+  .mc-sub{font-size:11.5px;width:100%;order:3}
+  .mc-tools{width:100%;margin-left:0;flex-direction:column;align-items:stretch;gap:8px}
+  .mc-date{width:100%;gap:6px}
+  .mc-date.strip-mode .d-strip{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;
+    -ms-overflow-style:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+  .mc-date.strip-mode .d-strip::-webkit-scrollbar{display:none}
+  .mc-date.strip-mode .dcell{scroll-snap-align:start}
+  /* the strip only shows four or five cells at this width, so the two flanking
+     arrows and the calendar keep their space and the reader scrolls the week */
+  .dcell{flex:0 0 auto;min-width:48px;padding:3px 5px 4px}
+  .dcell .dc-dow{font-size:9px}
+  .dcell .dc-num{font-size:11px}
+  .mc-dlabel{flex:1;min-width:0;font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
+  .date-input{width:126px;height:34px;font-size:16px}   /* 16px stops iOS zooming the page */
+  .nav-arrow{width:36px;height:34px}
+
+  .list-head{gap:8px}
+  .list-title{flex:1 1 auto;font-size:13px}
+  .list-count{order:3;width:100%;font-size:11px;line-height:1.5}
+  .mc-refresh{height:28px;font-size:11.5px;padding:0 10px}
+
+  .sports-layout{gap:16px}
+  .mc-side{margin-top:2px}
+
+  /* nav strip: scroll sideways, and drop the hover mega menus (no hover on touch) */
+  .topbar .top-actions{gap:6px}
+  .chip-cur{display:none}
+  .topbar .top-actions .btn{height:34px;padding:0 10px;font-size:12px;white-space:nowrap;flex:0 0 auto}
+  .tz-btn{flex:0 0 auto;white-space:nowrap}
+  .mypick-btn{flex:0 0 auto;white-space:nowrap;height:34px;padding:0 8px;font-size:11px;gap:5px}
+  /* 264px is what fits between the phone's left edge and the button's right
+     edge; the row wraps the fixture onto a second line instead of widening
+     the panel past the screen. The ballot region is measured in vh so a
+     short landscape screen does not leave the Clear-all bar off the bottom. */
+  .mypick-menu{width:264px}
+  .mp-rows{max-height:min(300px, 42vh)}
+  .brand small{display:none}
+  .mainnav{--nav-h:46px}
+  .mainnav .wrap{height:46px;gap:2px}
+  .nav-link{height:46px;padding:0 10px;font-size:12.5px}
+  .nav-item:hover .mega{display:none}
+
+  /* cards */
+  .match{padding:11px 11px 12px}
+  .m-top{font-size:10.5px;gap:5px 6px;margin-bottom:10px}
+  .m-state{font-size:9.5px;padding:2px 6px}
+  .score{min-width:50px;font-size:17px}
+  .score.pre{font-size:12px}
+  .team img{width:22px;height:22px}
+  .tmark{width:22px;height:22px;border-radius:6px;font-size:8.5px}
+  .team .nm{font-size:12px}
+  .team .rec{font-size:10px}
+  .pred-top{font-size:10.5px}
+  .vhead{font-size:10.5px;flex-wrap:wrap;gap:4px}
+  .vhead span:last-child{margin-left:0!important}
+  .vbtn{height:38px;font-size:12px}          /* comfortable tap target */
+  .vote-lock{font-size:11px;padding:8px 10px}
+  .match a.btn{height:38px!important}
+
+  /* grouped day headers + stage banners */
+  .day-group{margin-bottom:20px}
+  .day-head{font-size:12.5px;gap:7px}
+  .day-head .m-stage{margin-left:0}
+  .stage-head{padding:8px 10px;gap:6px}
+  .stage-head .stage-name{font-size:12.5px}
+  .stage-head .stage-days{margin-left:0;font-size:10px}
+
+  /* detail page */
+  .match-hero{padding:18px 14px;border-radius:14px}
+  .mh-league{font-size:11px;flex-wrap:wrap;margin-bottom:14px}
+  .mh-team img{width:58px;height:58px}
+  .mh-team .nm{font-size:14px}
+  .mh-score{font-size:clamp(24px,6.6vw,30px);gap:.16em;letter-spacing:.5px}
+  .ai-bar{height:30px;font-size:11px}
+  .cmp-table{font-size:11.5px}
+  .cmp-table td{padding:8px 4px}
+  .cbox{flex-wrap:wrap}
+  .cbox input{flex:1 1 100%;font-size:16px}
+  .cbox .btn{width:100%;justify-content:center;height:40px}
+  .panel{padding-left:14px!important;padding-right:14px!important}
+
+  /* home */
+  .hero .acts{flex-wrap:wrap;gap:8px}
+  .hero .acts .btn{flex:1 1 100%;justify-content:center;height:40px}
+  .sec-head{flex-wrap:wrap;gap:6px 12px}
+  .sec-head h2{font-size:17px}
+  .sec-head .more{margin-left:0;font-size:12px}
+  .cat-row{flex-wrap:nowrap;overflow-x:auto;margin:-2px -14px 14px;padding:2px 14px;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .cat-row::-webkit-scrollbar{display:none}
+  .cat-chip{flex-shrink:0}
+  .cat-drop{flex-shrink:0}
+
+  footer .wrap{gap:14px}
+  footer .fl{gap:10px 14px}
+  footer .wrap>div:last-child{text-align:left!important;line-height:1.9!important}
+  .disc{font-size:10.5px}
+}
+
+@media(max-width:400px){
+  .date-input{width:112px}
+  .score{min-width:44px;font-size:16px}
+  /* the top bar is a two-row grid down here, so every control owns half the
+     width and the zone can still spell itself out */
+  .topbar .top-actions{gap:6px}
+  .topbar .top-actions .btn{padding:0 8px;font-size:11.5px}
+  .tz-btn{padding:0 7px;gap:4px}
+  .mypick-btn{padding:0 7px;font-size:11px}
+}
+
+/* below ~360px a half row is genuinely too narrow for "Match venue (auto)", so
+   the zone falls back to the short code core.js writes into data-abbr
+   (EDT / UTC+8 / Venue) — showing the flag alone left a lone ◎ behind */
+@media(max-width:360px){
+  .tz-cur{display:none}
+  /* the zone code is appended to the button, so it lands after the caret by
+     default — reorder the flex children to keep it flag · code · caret */
+  .tz-btn::after{content:attr(data-abbr);font-size:11px;font-weight:700;
+    letter-spacing:.02em;color:var(--txt);white-space:nowrap;order:1}
+  .tz-caret{order:2}
+}
+
+/* 320–340px (iPhone SE, small Android): the two-row grid still holds, so the
+   flag and the zone label both stay — only the padding tightens. */
+@media(max-width:340px){
+  .topbar .top-actions{gap:5px}
+  .topbar .top-actions .btn{padding:0 6px}
+  .tz-btn{padding:0 6px}
+  .mypick-btn{padding:0 6px}
+}
+
+/* the native date field is ~150px of "2026/10/22" chrome; on a phone the
+   date is already spelled out in the label, so swap it for a calendar icon
+   that opens the picker through showPicker() */
+.mc-cal{display:inline-flex;height:34px;width:36px;padding:0;justify-content:center;font-size:14px;flex:0 0 auto}
+/* The native field is a hidden value holder only — the popover below is the
+   control the reader sees. Keeping it in the DOM (rather than deleting it)
+   lets the existing code keep writing the selected yyyy-mm-dd into it. */
+.date-input{position:absolute;width:1px;height:1px;opacity:0;border:0;padding:0;pointer-events:none}
+.date-input::-webkit-calendar-picker-indicator{display:none}
+@media(max-width:680px){
+  .mc-cal{display:inline-flex}
+}
+
+/* ---------- own calendar popover ----------
+   The native <input type="date"> renders its field AND its picker in the
+   browser's own UI language — on a Chinese browser that means 十月 / 星期一 /
+   选择日期 / 今天 sitting right inside an otherwise English page. The only
+   way to guarantee English is to draw the calendar ourselves, so the native
+   input is kept as a value holder (hidden) and this popover does the work. */
+.cal-wrap{position:relative;display:inline-flex}
+.cal-pop{
+  position:absolute;top:calc(100% + 8px);right:0;z-index:60;width:284px;padding:12px;
+  background:var(--panel);border:1px solid var(--line-2);border-radius:12px;
+  box-shadow:var(--shadow);color:var(--txt);
+}
+.cal-pop[hidden]{display:none!important}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:9px}
+.cal-title{font-size:13px;font-weight:800;letter-spacing:.2px}
+.cal-nav{
+  width:28px;height:28px;border-radius:7px;border:1px solid var(--line);
+  background:var(--tint-1);color:var(--txt-2);font-size:15px;line-height:1;cursor:pointer
+}
+.cal-nav:hover{background:var(--tint-2);color:var(--txt)}
+.cal-dow,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-dow{margin-bottom:4px}
+.cal-dow span{text-align:center;font-size:10px;font-weight:700;color:var(--txt-3);padding:2px 0}
+.cal-cell{
+  height:30px;border-radius:7px;border:1px solid transparent;background:transparent;
+  color:var(--txt-2);font-size:12px;cursor:pointer;display:grid;place-items:center;
+  font-family:inherit;padding:0
+}
+.cal-cell:hover{background:var(--tint-2);color:var(--txt)}
+.cal-cell.out{color:var(--txt-3);opacity:.45}
+.cal-cell.today{color:var(--blue-2);font-weight:800;border-color:rgba(47,123,255,.45)}
+.cal-cell.on{background:var(--blue);color:#fff;font-weight:800}
+.cal-foot{margin-top:9px;padding-top:9px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+.cal-today-btn{
+  height:28px;padding:0 11px;border-radius:7px;border:1px solid var(--line);
+  background:var(--tint-1);color:var(--txt-2);font-size:11.5px;cursor:pointer;font-family:inherit
+}
+.cal-today-btn:hover{background:var(--tint-2);color:var(--txt)}
+@media(max-width:680px){
+  .cal-pop{position:fixed;left:50%;top:50%;right:auto;transform:translate(-50%,-50%);width:min(300px,92vw)}
+}
+
+/* honest empty state for the model — a 50/50 bar would read as a real forecast */
+.pred-note{font-size:11px;color:var(--txt-3);line-height:1.65;
+  border:1px dashed var(--line-2);border-radius:8px;padding:8px 10px;background:var(--tint-1)}
+
+/* =====================================================================
+   Match Center — left filter rail
+   The league strip along the top could only ever express one competition
+   at a time. Filters now live in a sticky rail on the left: match status
+   plus a multi-select competition list, so "live in the Premier League
+   and NBA" is one click instead of two page loads.
+   Every colour comes from a token, so both themes work unchanged.
+   ===================================================================== */
+.sports-layout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:20px;align-items:start}
+@media(min-width:1380px){
+  .sports-layout{grid-template-columns:236px minmax(0,1fr) 300px}
+}
+/* the single-match page has no filter rail, so it gets its own two-column
+   grid instead of borrowing the three-column Match Center layout */
+.match-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media(max-width:1020px){.match-layout{grid-template-columns:1fr}}
+/* below the three-column threshold the sidebar panels flow underneath as a
+   row of cards instead of being squeezed into a 300px column */
+@media(max-width:1379px){
+  .sports-layout>.mc-side{grid-column:1/-1;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:2px}
+}
+
+/* The fixture column is cut to the height of the filter rail, so the two
+   columns end on the same line instead of one running far past the other.
+   The rail is as tall as its content rather than a fixed number, so the height
+   is measured in JS and handed over as --rail-h on .sports-layout; when the
+   rail is hidden (phones) the variable is absent and the fallback applies.
+   The list then gets its own scroll box, and the pager is pinned to the bottom
+   edge of that box so Prev/Next never drifts out of reach.
+   The box deliberately does NOT contain overscroll: once it is at its end the
+   wheel has to carry on into the page (that is how a reader reaches the footer
+   and the notes under the list), and containing it made the last flick of the
+   wheel do nothing at all. */
+@media(min-width:1021px){
+  .feed{max-height:var(--rail-h,none);display:flex;flex-direction:column;min-height:0}
+  .feed>#matches{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:auto;
+    scrollbar-width:thin}
+  .feed>#matches>.pager{position:sticky;bottom:0;z-index:2;margin-bottom:0;
+    padding-bottom:8px;background:var(--bg);border-radius:0 0 12px 12px;
+    box-shadow:0 -12px 16px -14px rgba(0,0,0,.55)}
+}
+
+.filters{
+  /* the link bar that used to sit above the page is gone, so the rail only
+     has to clear the viewport edge. The height cap matters once the rail
+     sticks: an 800px-tall panel on a 700px screen would hide the
+     Select all / Clear row below the fold with no way to reach it. */
+  position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;
+  overscroll-behavior:auto;
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:14px 12px;box-shadow:var(--card-shadow)
+}
+.f-head{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px}
+.f-head>span{font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--strong)}
+.f-reset{background:none;border:0;cursor:pointer;font-size:11.5px;color:var(--txt-3);padding:2px 4px;border-radius:5px}
+.f-reset:hover{color:var(--blue-2);background:var(--tint-2)}
+
+.f-group+.f-group{margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}
+.f-title{font-size:10.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;
+  color:var(--txt-3);margin:0 2px 6px}
+
+.f-states{display:flex;flex-direction:column;gap:1px}
+.f-state{display:flex;align-items:center;gap:9px;width:100%;padding:7px 9px;
+  border:0;background:none;border-radius:8px;cursor:pointer;text-align:left;
+  font-size:12.5px;color:var(--txt-2);font-family:inherit;transition:.12s}
+.f-state:hover{background:var(--tint-2);color:var(--txt)}
+.f-state.on{background:var(--blue-dim);color:var(--blue-2);font-weight:700}
+.f-state .fi{width:13px;text-align:center;font-size:11px;opacity:.85;flex:0 0 auto}
+.f-state .fi.live{color:var(--live)}
+.f-state .fc{margin-left:auto;font-size:10.5px;font-variant-numeric:tabular-nums;opacity:.75}
+.f-state.on .fc{opacity:1}
+
+.f-list{display:flex;flex-direction:column;gap:1px;max-height:min(60vh,540px);
+  overflow-y:auto;margin:0 -2px;scrollbar-width:thin}
+/* competition groups inside the rail: one collapsible block per sport,
+   with the sport's icon + name + league count in the header.
+   flex:0 0 auto is load-bearing — without it the groups are flex children of
+   .f-list, so once their combined height passes the max-height above they get
+   SHRUNK (default flex-shrink:1) and overflow:hidden eats the last rows. That
+   is what sliced "Ligue 1" in half instead of letting the rail scroll. */
+.f-sport{border:1px solid var(--line);border-radius:9px;margin:6px 2px;
+  overflow:hidden;flex:0 0 auto}
+.f-sport:first-child{margin-top:0}
+.f-sport-head{display:flex;align-items:center;gap:8px;padding:7px 9px;
+  cursor:pointer;list-style:none;user-select:none;background:var(--tint-1)}
+.f-sport-head::-webkit-details-marker{display:none}
+.f-sport-head:hover{background:var(--tint-2)}
+.f-sport-ico{font-size:14px;line-height:1;flex:0 0 auto}
+.f-sport-nm{font-size:12.5px;font-weight:700;color:var(--txt)}
+.f-sport-cnt{font-size:10.5px;font-weight:700;color:var(--txt-3);
+  background:var(--tint-2);border-radius:999px;padding:1px 8px;font-variant-numeric:tabular-nums;
+  margin-left:auto}
+/* one switch per sport, sitting between the count and the collapse arrow: the
+   whole family on (blue, knob right), all off (grey, knob left), or a mix
+   (blue track, knob centred). It is a real checkbox-role button so a keyboard
+   reaches it, and its click is swallowed in JS so it never collapses the
+   <details> it lives in. */
+.f-sport-all{flex:0 0 auto;position:relative;width:27px;height:15px;padding:0;
+  border-radius:999px;border:1.5px solid var(--line-2);background:var(--tint-2);
+  cursor:pointer;transition:background .15s,border-color .15s;margin-left:0}
+.f-sport-all .f-sw-knob{position:absolute;top:50%;left:2px;width:11px;height:11px;
+  border-radius:50%;background:var(--txt-3);transform:translateY(-50%);
+  transition:left .15s,background .15s}
+.f-sport-all[data-st=all]{background:var(--blue);border-color:var(--blue)}
+.f-sport-all[data-st=all] .f-sw-knob{left:calc(100% - 13px);background:#fff}
+.f-sport-all[data-st=some]{border-color:var(--blue)}
+.f-sport-all[data-st=some] .f-sw-knob{left:calc(50% - 5.5px);background:var(--blue)}
+.f-sport-all:hover{filter:brightness(1.06)}
+.f-sport-all:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* a 27×15 pill is a small thing to hit with a thumb; the transparent pad adds
+   reach without moving anything (it stays clear of the caret, which needs its
+   own 6px so collapsing a group never misses) */
+.f-sport-all::after{content:'';position:absolute;inset:-8px -4px;border-radius:999px}
+.f-sport-head:hover .f-sport-all{filter:brightness(1.06)}
+.f-sport-arrow{margin-left:6px;flex:0 0 auto;width:0;height:0;
+  border-left:4px solid transparent;border-right:4px solid transparent;
+  border-top:5px solid var(--txt-3);transition:transform .15s}
+.f-sport[open] .f-sport-arrow{transform:rotate(180deg)}
+.f-sport-body{display:flex;flex-direction:column;gap:1px;padding:2px 3px 4px}
+/* competition categories inside the rail: a slim label, then its leagues */
+.f-cat{margin:10px 2px 5px;font-size:10.5px;font-weight:800;letter-spacing:.8px;
+  text-transform:uppercase;color:var(--txt-3)}
+.f-cat:first-child{margin-top:0}
+.f-empty{padding:4px 8px 6px;font-size:11.5px;color:var(--txt-3);opacity:.75}
+.f-item{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;
+  border:0;background:none;border-radius:8px;cursor:pointer;text-align:left;
+  font-size:12.5px;color:var(--txt-2);font-family:inherit;transition:.12s}
+.f-item:hover{background:var(--tint-2);color:var(--txt)}
+.f-item .f-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.f-box{width:15px;height:15px;flex:0 0 auto;border-radius:4px;
+  border:1.5px solid var(--line-2);display:grid;place-items:center;
+  font-size:10px;line-height:1;color:transparent;transition:.12s}
+.f-item.on{color:var(--strong);font-weight:650}
+.f-item.on .f-box{background:var(--blue);border-color:var(--blue);color:#fff}
+.f-item .lg-badge{flex:0 0 auto;opacity:.95}
+.f-item:not(.on) .lg-badge{opacity:.55}
+
+.f-actions{display:flex;gap:6px;margin-top:8px}
+.f-actions button{flex:1;height:26px;border:1px solid var(--line);background:var(--tint-1);
+  border-radius:7px;font-size:11px;color:var(--txt-2);cursor:pointer;font-family:inherit;transition:.12s}
+.f-actions button:hover{border-color:var(--line-2);color:var(--strong);background:var(--tint-2)}
+
+/* the rail is a full-width block on phones, opened by the ☰ in the list head.
+   It carries the word "Leagues" so the control says what it opens; the icon
+   alone was ambiguous next to the date and Today controls. */
+.f-open{display:none;align-items:center;justify-content:center;gap:6px;
+  height:30px;padding:0 10px;font-size:12px;font-weight:700;flex:0 0 auto}
+.fo-ico{font-size:14px;line-height:1;display:inline-block}
+@media(max-width:400px){ .f-open{padding:0 8px;gap:5px} .fo-lbl{font-size:11.5px} }
+@media(max-width:900px){
+  .sports-layout{grid-template-columns:minmax(0,1fr)}
+  .filters{display:none;position:static;margin-bottom:2px}
+  .filters.open{display:block}
+  .f-open{display:inline-flex}
+  .f-list{max-height:min(52vh,300px)}
+}
+/* leagueIcon(lg, cls) sizes the <img> through the class it is handed, so the
+   rail needs its own — without this the 500px source renders at full size */
+.f-ico{width:16px;height:16px;object-fit:contain;flex:0 0 auto;border-radius:3px}
+/* the rail opens above the list on phones, so its own header carries the
+   close control — the ☰ in the list head would sit underneath the panel */
+.f-done{display:none;align-items:center;justify-content:center;width:24px;height:24px;
+  border:1px solid var(--line);background:var(--tint-1);border-radius:6px;
+  color:var(--txt-2);font-size:11px;cursor:pointer;padding:0;font-family:inherit}
+.f-done:hover{color:var(--strong);border-color:var(--line-2)}
+@media(max-width:900px){.f-done{display:inline-flex}}
+
+/* identity line under the vote buttons */
+.vote-note{display:flex;align-items:center;gap:6px;margin-top:8px;
+  font-size:11px;color:var(--txt-3);line-height:1.4}
+.vn-dot{width:6px;height:6px;border-radius:50%;background:var(--txt-3);flex:0 0 auto}
+.vn-lock{color:var(--gold)}
+.vn-lock .vn-dot{background:var(--gold)}
+
+/* inline guest email capture (hero) */
+.hero-email{display:flex;align-items:center;gap:10px;max-width:560px;margin:18px 0 22px;
+  flex-wrap:wrap}
+.he-field{position:relative;flex:1 1 260px;min-width:220px;display:flex;align-items:center}
+.he-field .he-icon{position:absolute;left:14px;font-size:14px;color:var(--txt-3);pointer-events:none}
+.he-field input{width:100%;height:46px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);
+  color:var(--txt);padding:0 14px 0 40px;font-size:14px;outline:none;transition:.15s}
+.he-field input::placeholder{color:var(--txt-3)}
+.he-field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,123,255,.14)}
+.he-field.err input{border-color:#e5484d;box-shadow:0 0 0 3px rgba(229,72,77,.14)}
+.he-save{height:46px;padding:0 20px;border-radius:12px;border:0;cursor:pointer;
+  font-size:14px;font-weight:700;color:#fff;background:linear-gradient(180deg,var(--blue-2),var(--blue));
+  box-shadow:0 6px 18px rgba(47,123,255,.3);transition:.15s;white-space:nowrap}
+.he-save:hover{filter:brightness(1.06)}
+.he-save.done{background:linear-gradient(180deg,var(--green-2,var(--green)),var(--green))}
+.he-err{display:none;flex-basis:100%;font-size:11.5px;color:#e5484d;margin:-8px 0 0}
+.hero-email.has-err .he-err{display:block}
+.hero-email.saved .he-field input{border-color:var(--green)}
+.he-note{flex-basis:100%;margin:2px 0 0;font-size:12px;line-height:1.5;color:var(--txt-3)}
+.hero-email.saved .he-note{color:var(--txt-2)}
+@media(max-width:640px){
+  .hero-email{gap:8px;margin-bottom:20px}
+  .he-field{flex:1 1 100%}
+  .he-save{flex:1 1 100%}
+}
+
+
+/* MMOEXP vertical advertising rails; narrow screens keep ads in document flow. */
+.ad-placement{margin:24px 0 28px}.ad-label{font-size:9px;letter-spacing:1.4px;color:var(--txt-3);margin-bottom:7px;font-weight:700}.ad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ad-banner{display:block;position:relative;height:150px;overflow:hidden;background:#101814;border:1px solid rgba(255,255,255,.12);color:white;isolation:isolate;border-radius:3px}.ad-banner:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 58%,rgba(225,193,73,.14) 58.2%,transparent 80%)}.ad-brand{position:absolute;left:18px;top:13px;font-size:14px;font-weight:900;font-style:italic;letter-spacing:1px;z-index:2;color:#fff}.ad-brand>span{display:block;font-size:5px;letter-spacing:1.1px;font-style:normal;opacity:.7;margin-top:1px}.ad-art{position:absolute;inset:0 0 0 50%;z-index:-2;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#56502a,transparent 70%)}.ad-art img{height:122px;width:122px;object-fit:contain;filter:drop-shadow(0 5px 15px rgba(231,193,43,.25))}.ad-message{position:absolute;left:18px;top:55px;display:flex;flex-direction:column;align-items:flex-start;z-index:1}.ad-sport{font-size:8px;letter-spacing:1.8px;color:#eaca65;font-weight:800;margin-bottom:4px}.ad-message strong{font-size:24px;font-weight:900;font-style:italic;letter-spacing:-.8px;line-height:1}.ad-line{display:none}.ad-cta{position:absolute;bottom:14px;left:18px;padding:7px 11px;background:#eacc50;color:#121917;font-size:10px;font-weight:900;letter-spacing:.8px;display:flex;align-items:center;gap:15px;z-index:2}.ad-foot{display:none}.ad-nba{background:#090f1f}.ad-nba .ad-art{inset:0 0 0 32%;background:none}.ad-nba .ad-art img{width:100%;height:100%;object-fit:cover;object-position:54% center;filter:none}.ad-nba:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#090f1f 24%,rgba(9,15,31,.6) 58%,transparent 85%);z-index:-1}.ad-nba .ad-sport{color:#91baff}.ad-nba .ad-cta{background:#4793ff;color:#fff}.ad-banner:hover .ad-cta{filter:brightness(1.16)}.ad-banner:focus-visible{outline:3px solid var(--blue);outline-offset:4px}.shop-compact.ad-placement{margin:0}.shop-compact .ad-grid{grid-template-columns:1fr;gap:12px}.shop-compact .ad-banner{height:160px}.shop-compact .ad-message strong{font-size:23px}
+/* Four product ad slots: paired rails on wide desktops and compact in-flow cards elsewhere. */
+.ad-placement .ad-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ad-placement .ad-banner{height:132px}.ad-ncaaf{background:#13241f}.ad-nfl{background:#111b2c}.ad-ncaaf .ad-cta{background:#65c58a}.ad-nfl .ad-cta{background:#7ba7ff;color:#101827}.ad-custom{background:#101725;display:flex;align-items:center;justify-content:center}.ad-custom-image{width:100%;height:100%;object-fit:contain}.shop-compact .ad-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-compact .ad-banner{height:124px}
+.ad-sport-emblem{display:grid;place-items:center;width:118px;height:72px;border:2px solid rgba(255,255,255,.46);border-radius:9px;color:#fff;font-size:25px;font-weight:1000;font-style:italic;letter-spacing:-1px;transform:rotate(-8deg);text-shadow:0 2px 14px rgba(0,0,0,.45);box-shadow:0 12px 30px rgba(0,0,0,.22)}.ad-ncaaf .ad-sport-emblem{background:linear-gradient(135deg,#17633f,#102c21)}.ad-nfl .ad-sport-emblem{background:linear-gradient(135deg,#234b91,#131b30)}
+@media(min-width:1660px){
+ .ad-placement,.shop-compact.ad-placement{position:fixed;inset:0;margin:0;pointer-events:none;z-index:15}.ad-placement>.ad-label{display:none}.ad-grid,.shop-compact .ad-grid{display:contents}.ad-banner,.shop-compact .ad-banner{position:fixed;top:104px;width:160px;height:min(600px,calc(100vh - 124px));min-height:420px;border-radius:0;pointer-events:auto;left:calc(50% - 820px);box-shadow:0 8px 25px rgba(0,0,0,.12)}.ad-nba,.shop-compact .ad-nba{left:auto;right:calc(50% - 820px)}.ad-brand{top:23px;left:0;width:100%;text-align:center;font-size:21px;letter-spacing:.5px}.ad-brand>span{font-size:6px;letter-spacing:1.7px}.ad-art{inset:70px 0 auto;height:210px;background:radial-gradient(ellipse at center,#82733a,transparent 72%)}.ad-art img{width:145px;height:175px}.ad-message{top:285px;left:10px;right:10px;text-align:center;align-items:center}.ad-sport{font-size:9px;letter-spacing:2px;margin-bottom:12px}.ad-message strong,.shop-compact .ad-message strong{font-size:32px;line-height:1.05;max-width:145px;text-transform:uppercase;letter-spacing:-1px}.ad-line{display:block;margin-top:20px;font-size:15px;font-weight:900;line-height:1.35;letter-spacing:.3px}.ad-cta{left:12px;right:12px;bottom:43px;justify-content:center;padding:13px 5px;font-size:11px;gap:10px}.ad-foot{display:block;position:absolute;bottom:16px;left:0;width:100%;text-align:center;font-size:6px;letter-spacing:.9px;color:#c1c5bb}.ad-nba .ad-art{inset:70px 0 auto;height:245px}.ad-nba .ad-art img{object-position:55% center}.ad-nba:before{background:linear-gradient(180deg,#090f1f 0,transparent 100px,transparent 225px,#090f1f 315px)}.ad-nba .ad-message{top:305px}.ad-nba .ad-message strong{font-size:29px}.ad-nba .ad-line{margin-top:17px}.ad-banner:after{background:linear-gradient(160deg,transparent 74%,rgba(225,193,73,.18) 74.2%,transparent 95%)}
+}
+@media(min-width:1660px) and (max-height:690px){.ad-message{top:235px}.ad-art{height:170px}.ad-nba .ad-art{height:200px}.ad-nba .ad-message{top:255px}.ad-line{margin-top:12px;font-size:12px}.ad-message strong,.shop-compact .ad-message strong{font-size:26px}.ad-cta{bottom:32px;padding:10px 4px}.ad-foot{bottom:12px}}
+@media(max-width:600px){.ad-grid{grid-template-columns:1fr;gap:10px}.ad-banner{height:140px}.ad-placement{margin:18px 0 24px}.ad-message{top:53px}.ad-brand{font-size:13px}.ad-message strong{font-size:24px}.ad-art{inset:0 0 0 50%}.ad-nba .ad-art{inset:0 0 0 30%}}
+@media(max-width:520px){.ad-placement .ad-grid,.shop-compact .ad-grid{grid-template-columns:1fr;gap:9px}.ad-placement .ad-banner,.shop-compact .ad-banner{height:112px}.ad-placement .ad-message strong{font-size:21px}.ad-placement .ad-art{inset:0 0 0 48%}.ad-placement .ad-nba .ad-art{inset:0 0 0 30%}}
+@media(min-width:1660px){.ad-placement .ad-banner,.shop-compact.ad-placement .ad-banner{height:min(270px,calc((100vh - 150px)/2));min-height:180px;top:104px;left:calc(50% - 820px);right:auto}.ad-placement .ad-banner:nth-child(3),.shop-compact.ad-placement .ad-banner:nth-child(3){top:calc(124px + min(270px,calc((100vh - 150px)/2)));left:calc(50% - 820px)}.ad-placement .ad-banner:nth-child(2),.shop-compact.ad-placement .ad-banner:nth-child(2){left:auto;right:calc(50% - 820px)}.ad-placement .ad-banner:nth-child(4),.shop-compact.ad-placement .ad-banner:nth-child(4){left:auto;right:calc(50% - 820px);top:calc(124px + min(270px,calc((100vh - 150px)/2)))}.ad-placement .ad-custom{object-fit:contain}}
+/* Match the ad tile shape to the uploaded portrait banners so the artwork fills its slot. */
+@media(min-width:1660px){.ad-placement .ad-custom-image{object-fit:contain}.ad-placement .ad-fc .ad-custom-image{background:#07101f}.ad-placement .ad-nba .ad-custom-image{background:#090f1f}.ad-placement .ad-ncaaf .ad-custom-image{background:#13241f}.ad-placement .ad-nfl .ad-custom-image{background:#111b2c}}
+@media(min-width:521px) and (max-width:1659px){.ad-placement .ad-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.ad-placement .ad-banner{height:auto;min-height:0;aspect-ratio:2/3}.ad-placement .ad-custom-image{object-fit:cover}.ad-placement .ad-brand{top:13px;left:8px;width:calc(100% - 16px);text-align:center;font-size:13px}.ad-placement .ad-art{inset:58px 0 auto;height:120px}.ad-placement .ad-art img{width:100%;height:100%;object-fit:contain}.ad-placement .ad-nba .ad-art{inset:52px 0 auto;height:150px}.ad-placement .ad-nba .ad-art img{object-fit:cover}.ad-placement .ad-message,.ad-placement .ad-nba .ad-message{top:190px;left:10px;right:10px;align-items:center;text-align:center}.ad-placement .ad-message strong,.ad-placement .ad-nba .ad-message strong{font-size:clamp(17px,2vw,26px);line-height:1.08}.ad-placement .ad-line{display:block;margin-top:12px;font-size:clamp(10px,1.15vw,15px);line-height:1.25}.ad-placement .ad-cta{left:10px;right:10px;bottom:38px;justify-content:center;padding:10px 4px}.ad-placement .ad-foot{display:block;position:absolute;bottom:12px;left:0;width:100%;text-align:center;font-size:6px;letter-spacing:.6px;color:#c1c5bb}.ad-placement .ad-custom .ad-custom-image{position:absolute;inset:0}.ad-placement .ad-sport-emblem{width:82%;height:70px;font-size:20px}}
+@media(max-width:760px){.ad-placement .ad-grid,.shop-compact .ad-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ad-placement .ad-banner,.shop-compact .ad-banner{height:auto;min-height:0;aspect-ratio:2/3}.ad-placement .ad-custom-image{object-fit:cover}.ad-placement .ad-brand{top:10px;left:6px;width:calc(100% - 12px);text-align:center;font-size:11px}.ad-placement .ad-brand>span{font-size:4px}.ad-placement .ad-art{inset:44px 0 auto;height:76px}.ad-placement .ad-art img{width:100%;height:100%;object-fit:contain}.ad-placement .ad-nba .ad-art{inset:42px 0 auto;height:92px}.ad-placement .ad-nba .ad-art img{object-fit:cover}.ad-placement .ad-message,.ad-placement .ad-nba .ad-message{top:124px;left:6px;right:6px;align-items:center;text-align:center}.ad-placement .ad-message strong,.ad-placement .ad-nba .ad-message strong{font-size:clamp(14px,4vw,20px);line-height:1.05}.ad-placement .ad-sport{font-size:7px;letter-spacing:1px;margin-bottom:4px}.ad-placement .ad-line{display:block;margin-top:6px;font-size:9px;line-height:1.1}.ad-placement .ad-cta{left:7px;right:7px;bottom:25px;justify-content:center;padding:7px 3px;font-size:8px;gap:5px}.ad-placement .ad-foot{display:block;position:absolute;bottom:8px;left:0;width:100%;text-align:center;font-size:5px;letter-spacing:.3px;color:#c1c5bb}.ad-placement .ad-custom .ad-custom-image{position:absolute;inset:0}.ad-placement .ad-sport-emblem{height:48px;font-size:15px}.shop-compact.ad-placement{margin:18px 0 24px}}
+@media(max-width:1659px){.ad-placement .ad-custom-image{object-fit:contain}}
+/* On wide screens, two full-height ad panels stack on each page rail. */
+@media(min-width:1660px){.ad-placement{--ad-rail-slot:calc((100vh - 152px)/2)}.ad-placement .ad-banner,.shop-compact.ad-placement .ad-banner{height:var(--ad-rail-slot);min-height:0;top:104px}.ad-placement .ad-banner:nth-child(3),.shop-compact.ad-placement .ad-banner:nth-child(3){top:calc(116px + var(--ad-rail-slot))}.ad-placement .ad-banner:nth-child(4),.shop-compact.ad-placement .ad-banner:nth-child(4){top:calc(116px + var(--ad-rail-slot))}.ad-placement .ad-custom-image{object-fit:cover}}
+
+/* Reward email on the match list, using the same form as the home page. */
+.match-email{max-width:none;margin:0 0 18px;padding:15px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;flex-wrap:wrap}.match-email-label{flex-basis:100%;font-size:12px;font-weight:750;color:var(--txt-2);margin-bottom:2px}.match-email .he-field{min-width:0;flex:1 1 180px}.match-email .he-field input{height:40px;border-radius:7px;font-size:12px}.match-email .he-save{height:40px;border-radius:7px;padding:0 15px;font-size:12px;flex:0 0 auto}.match-email .he-note{font-size:11px;margin:0}.match-email .he-err{margin:0}@media(max-width:600px){.match-email{padding:13px;gap:9px}.match-email .he-field{flex:1 1 100%}.match-email .he-save{flex:1 1 100%}}
+
+/* A custom image replaces the complete creative; links still cover the whole slot. */
+.ad-custom:before,.ad-custom:after{display:none}.ad-custom-image{width:100%;height:100%;object-fit:contain;display:block}.ad-custom{background:#101725}@media(max-width:1659px){.ad-custom,.shop-compact .ad-custom{height:300px}}
+
+/* Keep complete uploaded creatives visible in the tall desktop side rails. */
+@media(min-width:1660px){.ad-placement .ad-banner.ad-fc .ad-custom-image{object-fit:contain;background:#07101f}.ad-placement .ad-banner.ad-nba .ad-custom-image{object-fit:contain;background:#090f1f}.ad-placement .ad-banner.ad-ncaaf .ad-custom-image{object-fit:contain;background:#13241f}.ad-placement .ad-banner.ad-nfl .ad-custom-image{object-fit:contain;background:#111b2c}}
+
+/* Mobile ads: balanced two-column poster cards with the full creative visible. */
+@media(max-width:760px){
+  .ad-placement .ad-grid,.shop-compact .ad-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .ad-placement .ad-banner,.shop-compact .ad-banner{aspect-ratio:2/3;border:1px solid rgba(117,145,190,.22);border-radius:14px;overflow:hidden;box-shadow:0 8px 20px rgba(11,24,46,.14);transition:transform .18s ease,box-shadow .18s ease}
+  .ad-placement .ad-banner.ad-fc{background:#07101f}.ad-placement .ad-banner.ad-nba{background:#090f1f}.ad-placement .ad-banner.ad-ncaaf{background:#13241f}.ad-placement .ad-banner.ad-nfl{background:#111b2c}
+  .ad-placement .ad-custom-image{object-fit:contain!important;object-position:center;background:transparent}
+}
+@media(max-width:380px){.ad-placement .ad-grid,.shop-compact .ad-grid{gap:9px}.ad-placement .ad-banner,.shop-compact .ad-banner{border-radius:11px}}
+@media(hover:hover){.ad-placement .ad-banner:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(11,24,46,.2)}}
+
+/* MMOEXP-inspired phone layout: compact actions, horizontal league strip,
+   compact reward form, and a clean single-column match feed. */
+@media(max-width:600px){
+  .site-hero{padding:24px 0 10px;margin-bottom:4px}
+  .hero-title{font-size:clamp(25px,7vw,30px);line-height:1.08;margin-bottom:9px}
+  .hero-lead{font-size:13px;line-height:1.55;margin-bottom:13px}
+  .hero-tags{gap:7px;margin-bottom:16px}
+  .htag{font-size:10.5px;padding:6px 9px}
+  .hero-email{display:flex;align-items:center;gap:8px;margin:0 0 14px}
+  .hero-email .he-field{flex:1 1 0;min-width:0}
+  .hero-email .he-field input{min-width:0;font-size:14px}
+  .hero-email .he-save{flex:0 0 auto;width:auto;padding:0 13px;white-space:nowrap}
+  .hero-email .he-note,.hero-email .he-err{flex:1 0 100%;font-size:10.5px;line-height:1.45}
+  .ad-placement{margin:14px 0 20px;padding-top:12px}
+  .ad-placement .ad-grid{gap:10px}
+  .ad-placement .ad-banner{aspect-ratio:2/3}
+  #hot .sec-head{align-items:center;gap:8px;margin:18px 0 10px}
+  #cat-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 0 9px;margin-right:-12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  #cat-chips::-webkit-scrollbar{display:none}
+  #cat-chips>*{flex:0 0 auto;scroll-snap-align:start}
+  .home-matches{grid-template-columns:minmax(0,1fr);gap:10px}
+  #home-matches .match{min-width:0}
+}
+@media(max-width:380px){
+  .hero-email{flex-wrap:wrap}
+  .hero-email .he-field,.hero-email .he-save{flex:1 1 100%;width:100%}
+  .hero-email .he-save{height:40px}
+  .ad-placement .ad-grid{gap:8px}
+}
+
+/* Mobile finishing pass: keep the schedule rail and its pick card readable
+   at phone widths, and give the horizontal filters room for a reliable tap. */
+@media(max-width:600px){
+  .cat-chip{height:34px;padding:0 12px}
+  .mchip{height:32px;padding:0 12px}
+  .sports-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .sports-layout>*{min-width:0}
+  .side-card{padding:14px;border-radius:12px}
+  .side-picks{max-height:min(46vh,340px)}
+  .streak{gap:7px;padding:10px 0}
+  .st-when{font-size:11px}
+}
+@media(max-width:380px){
+  .m-top{gap:5px 6px}
+  .m-top .m-time{flex:0 0 100%;margin-left:0;font-size:10.5px}
+  .match{padding:11px 9px 12px}
+  .score{min-width:42px;font-size:15.5px}
+  .team{gap:5px;min-width:0}
+  .team .nm{font-size:11.5px}
+}
+
+/* Soccer and Football filters are one capsule, including the dropdown arrow. */
+.cat-drop{gap:0;border:1px solid var(--line-2);border-radius:999px;background:var(--tint-1);overflow:hidden;transition:.14s}
+.cat-drop:hover{border-color:var(--blue-2)}
+.cat-drop .cat-chip,.cat-drop .cat-chip:hover,.cat-drop.active .cat-chip{height:30px;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;padding-right:11px!important;color:var(--txt-2)}
+.cat-drop .cat-chip::after{content:none}
+.cat-drop .cat-chip{position:relative;padding-right:25px!important}
+.cat-drop .cat-inline-arrow{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;margin:0;font-size:11px;line-height:1;opacity:.8;pointer-events:none}
+.cat-drop .cat-caret{display:none!important}
+.cat-drop.active{border-color:transparent;background:linear-gradient(180deg,var(--blue-2),var(--blue));box-shadow:0 4px 12px rgba(47,123,255,.28)}
+.cat-drop.active .cat-chip{color:#fff}
+/* Keep native modal dialogs centered despite the page-wide margin reset. */
+dialog[open]{position:fixed;inset:0;margin:auto;box-sizing:border-box;height:fit-content;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain}

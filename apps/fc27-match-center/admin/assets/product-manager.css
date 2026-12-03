@@ -1,0 +1,31 @@
+.product-filters{padding:22px;margin-bottom:18px}.product-filters form{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:20px;align-items:end}.product-filters label{font-size:12px;color:var(--txt-2)}.product-filters label .inp{display:block;margin-top:9px;width:100%;max-width:none}.product-list{overflow:hidden}.product-toolbar{display:flex;align-items:center;justify-content:space-between;padding:16px;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.product-toolbar .row{flex-wrap:wrap}.product-toolbar select{width:145px}.product-feedback{font-size:12px;color:var(--blue);padding:0 16px;line-height:2.5}.product-feedback:empty{display:none}.product-table{min-width:1000px}.product-table td{vertical-align:middle}.product-table td:nth-child(3){max-width:280px;min-width:200px}.product-table td:nth-child(3) b{display:block;font-size:12px;margin:4px 0}.product-table td:nth-child(3) .sub{white-space:normal;overflow-wrap:anywhere}.product-thumb{width:88px;height:52px;object-fit:cover;border-radius:5px;display:block}.product-noimage{font-size:11px;color:var(--txt-3)}.product-pagination{display:flex;align-items:center;gap:13px;justify-content:flex-end;padding:17px;flex-wrap:wrap;font-size:12px;border-top:1px solid var(--line)}.product-pagination select{width:105px}.product-modal{border:1px solid var(--line);border-radius:12px;background:var(--panel,#fff);color:var(--txt);padding:0;max-width:min(900px,94vw);width:900px;max-height:90vh;overflow:auto;box-shadow:0 30px 100px #0004}.product-modal::backdrop{background:#101d3480}.product-modal-head{display:flex;align-items:flex-start;justify-content:space-between;padding:22px 26px;border-bottom:1px solid var(--line)}.product-modal-head h3{margin:0 0 7px}.product-modal-head p{margin:0}.product-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:24px 26px 8px}.product-form-grid .inp{width:100%;max-width:none}.product-image-preview{height:150px;display:grid;place-items:center;background:var(--panel-3);border:1px dashed var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px;color:var(--txt-3);font-size:12px}.product-image-preview img{height:100%;width:100%;object-fit:contain}.product-modal-foot{padding:18px 26px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;position:sticky;bottom:0;background:var(--panel,#fff)}.product-error{color:#d74747;font-size:12px;padding:0 26px 14px}.product-error:empty{display:none}@media(max-width:900px){.product-filters form{grid-template-columns:1fr 1fr}.product-form-grid{gap:18px}}@media(max-width:550px){.product-filters form,.product-form-grid{grid-template-columns:1fr}.product-toolbar{align-items:stretch}.product-modal-head,.product-form-grid{padding:18px}.product-pagination{justify-content:center}}
+.product-filters form{grid-template-columns:2fr 1.2fr 1fr 1fr auto}#category-manager .product-form-grid{grid-template-columns:1.2fr 1fr}#category-manager .inp{width:100%;max-width:none}.product-table{min-width:1130px}@media(max-width:1100px){.product-filters form{grid-template-columns:1fr 1fr}}@media(max-width:650px){.product-filters form,#category-manager .product-form-grid{grid-template-columns:1fr}}
+
+/* Product editor: full-width coupon rules, aligned fields */
+#product-modal{width:1100px;max-width:94vw;max-height:92vh}
+#product-modal .product-modal-head{position:sticky;top:0;z-index:3;background:var(--panel,#fff)}
+#product-modal .product-form-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 32px}
+#product-modal .product-form-grid>div{min-width:0}
+#product-modal .lbl{display:block;line-height:1.6;margin-bottom:7px;white-space:normal}
+#product-modal .lbl>.inp{display:block;margin-top:7px}
+#product-modal .inp{min-height:36px;box-sizing:border-box}
+#product-modal .hint{line-height:1.7;margin-top:6px}
+#product-modal #coupon-fields{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;padding:22px!important;background:var(--panel-3,#f6f8fb);border:1px solid var(--line)!important;border-radius:8px}
+#product-modal #coupon-fields[hidden]{display:none}
+#product-modal #coupon-fields>h4,#product-modal #coupon-fields>p,#product-modal #coupon-fields>[data-coupon-scopes],#product-modal #coupon-fields>[data-scope-summary],#product-modal #coupon-fields>datalist{grid-column:1/-1}
+#product-modal #coupon-fields>h4{margin:4px 0 0;font-size:14px}
+#product-modal #coupon-fields>h4:not(:first-child){border-top:1px solid var(--line);padding-top:20px;margin-top:8px}
+#product-modal #coupon-fields>p{margin:0 0 12px}
+#product-modal #coupon-fields>.field{margin:0 0 12px}
+#product-modal #coupon-fields>.field[hidden]{display:none}
+#product-modal #coupon-fields>[data-add-coupon-game]{justify-self:start;margin-bottom:16px}
+#product-modal .coupon-scope-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;background:var(--panel,#fff)}
+#product-modal .coupon-scope-row>button{justify-self:start;align-self:end;margin-bottom:12px}
+#product-modal .product-modal-foot{z-index:4;box-shadow:0 -4px 16px #10203008}
+@media(max-width:650px){#product-modal .product-form-grid,#product-modal #coupon-fields,#product-modal .coupon-scope-row{grid-template-columns:minmax(0,1fr)}#product-modal #coupon-fields{padding:16px!important}#product-modal .product-modal-head{padding:16px 18px}}
+#product-modal [data-scope-directory]{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+#product-modal [data-scope-directory] select{display:block;width:100%;min-width:0;margin-top:7px}
+#product-modal .coupon-scope-row>[data-scope-message]{grid-column:1/-1;overflow-wrap:anywhere}
+#product-modal [data-scope-summary]{overflow-wrap:anywhere}
+#product-modal select[multiple].inp{height:auto;min-height:112px;padding:6px;line-height:1.7}
+@media(max-width:650px){#product-modal [data-scope-directory]{grid-template-columns:minmax(0,1fr)}}

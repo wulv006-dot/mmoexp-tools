@@ -240,13 +240,15 @@ def diff_paths(root, base, head):
 
 def classify(paths):
     result = {"backend": False, "frontend": False, "docker": False, "assets": False,
-              "tools_hmac_gate": False, "match_center_backup": False}
+              "match_center": False, "tools_hmac_gate": False, "match_center_backup": False}
     for path in paths:
         safe_path(path)
         if path.startswith(("server/", "db/")):
             result["backend"] = True
         elif path.startswith("web/"):
             result["frontend"] = True
+        elif path.startswith("apps/fc27-match-center/"):
+            result["match_center"] = True
         elif path.startswith("infra/tools-hmac-gate/"):
             result["tools_hmac_gate"] = True
         elif path.startswith("deploy/fc27-match-center/backup-sync"):
@@ -299,6 +301,19 @@ def ci(root, base, head):
         run([executable("go"), "test", "./..."], root / "server", capture=False)
     if scope["frontend"]:
         frontend_build(root)
+    if scope["match_center"] or scope["tools_hmac_gate"]:
+        npm = executable("npm")
+        with tempfile.TemporaryDirectory(prefix="mmoexp-tools-match-center-") as temp:
+            app = Path("apps") / "fc27-match-center"
+            gate = Path("infra") / "tools-hmac-gate"
+            target = Path(temp) / app
+            shutil.copytree(root / app, target,
+                            ignore=shutil.ignore_patterns("node_modules", "data", "release"))
+            shutil.copytree(root / gate, Path(temp) / gate)
+            run([npm, "ci", "--no-audit", "--no-fund"], target, capture=False)
+            if scope["match_center"]:
+                run([npm, "test"], target, capture=False)
+            run([npm, "run", "test:gateway"], target, capture=False)
     if scope["tools_hmac_gate"]:
         run([executable("node"), "--test"], root / "infra" / "tools-hmac-gate", capture=False)
     if scope["docker"]:

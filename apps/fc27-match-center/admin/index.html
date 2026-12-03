@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8"><script src="assets/mc-base.js"></script><script src="assets/purify.js"></script><script src="assets/safe-markup.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>控制台 · P2 赛事中心</title>
+<meta name="theme-color" content="#f3f5f8">
+<link rel="stylesheet" href="assets/admin.css?v=20261111-light-admin">
+<link rel="stylesheet" href="assets/ad-images.css">
+<link rel="stylesheet" href="assets/checkin-editor.css?v=20261105-checkin-london">
+<link rel="stylesheet" href="assets/layout.css">
+</head>
+<body>
+
+<!-- ---------- login ---------- -->
+<div class="auth" id="auth">
+  <form class="auth-card" id="login-form">
+    <div class="brandline">
+      <span class="mark">M</span>
+      <div>
+        <b>MMOEXP 赛事中心</b><br>
+        <span>管理控制台</span>
+      </div>
+    </div>
+    <h1>管理后台</h1>
+    <div class="field"><label class="lbl" for="username-input">用户名</label><input class="inp" id="username-input" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+    <div class="field"><label class="lbl" for="password-input">密码</label><input class="inp" id="password-input" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn primary" id="login-btn" type="submit">登录</button>
+    <p id="login-msg" role="alert"></p>
+  </form>
+</div>
+
+<!-- ---------- console ---------- -->
+<div class="shell" id="shell" hidden>
+  <aside class="side">
+    <div class="brandline">
+      <span class="mark">M</span>
+      <div><b>MMOEXP</b><br><span>赛事营销管理系统</span></div>
+    </div>
+
+    <nav class="nav" id="nav" aria-label="后台导航"><details class="nav-folder" data-group="0"><summary><span class="folder-icon" aria-hidden="true">◎</span><span class="folder-label">工作台</span><span class="folder-arrow" aria-hidden="true">⌄</span></summary><div class="nav-children">
+<a href="#/overview" data-v="overview" aria-label="总览" title="总览"><span class="ico">◎</span><span class="txt">总览</span></a>
+<a href="#/users" data-v="users" aria-label="用户" title="用户"><span class="ico">👤</span><span class="txt">用户</span></a>
+<a href="#/votes" data-v="votes" aria-label="赛事预测" title="赛事预测"><span class="ico">🗳</span><span class="txt">赛事预测</span></a>
+<a href="#/orders" data-v="orders"><span class="ico">▤</span><span class="txt">兑换订单管理</span></a>
+<a href="#/monitor" data-v="monitor"><span class="ico">◉</span><span class="txt">异常监控</span></a>
+</div></details>
+<details class="nav-folder" data-group="1"><summary><span class="folder-icon" aria-hidden="true">◈</span><span class="folder-label">奖励运营</span><span class="folder-arrow" aria-hidden="true">⌄</span></summary><div class="nav-children">
+<a href="#/points" data-v="points" aria-label="奖励规则" title="奖励规则"><span class="ico">◈</span><span class="txt">奖励规则</span></a>
+<a href="#/products" data-v="products" aria-label="兑换商品管理" title="兑换商品管理"><span class="ico">▦</span><span class="txt">兑换商品管理</span></a>
+</div></details>
+<details class="nav-folder" data-group="2"><summary><span class="folder-icon" aria-hidden="true">▧</span><span class="folder-label">页面内容</span><span class="folder-arrow" aria-hidden="true">⌄</span></summary><div class="nav-children">
+<a href="#/banners" data-v="banners" aria-label="首页 Banner 管理" title="首页 Banner 管理"><span class="ico">▧</span><span class="txt">首页 Banner 管理</span></a>
+<a href="#/featured" data-v="featured" aria-label="首页奖励展示" title="首页奖励展示"><span class="ico">◇</span><span class="txt">首页奖励展示</span></a>
+<a href="#/ads" data-v="ads" aria-label="广告位管理" title="广告位管理"><span class="ico">▧</span><span class="txt">广告位管理</span></a>
+</div></details>
+<details class="nav-folder" data-group="3"><summary><span class="folder-icon" aria-hidden="true">⚙</span><span class="folder-label">系统管理</span><span class="folder-arrow" aria-hidden="true">⌄</span></summary><div class="nav-children">
+<a href="#/settings" data-v="settings" aria-label="站点设置" title="站点设置"><span class="ico">⚙</span><span class="txt">站点设置</span></a>
+<a href="#/admins" data-v="admins" aria-label="管理员" title="管理员"><span class="ico">🛡</span><span class="txt">管理员</span></a>
+<a href="#/log" data-v="log" aria-label="操作日志" title="操作日志"><span class="ico">≡</span><span class="txt">操作日志</span></a>
+</div></details></nav>
+    <div class="side-foot">
+      <div id="me-line" data-layout="margin-bottom-4px">当前管理员 —</div>
+      <div id="cfg-ver">配置版本 —</div>
+      <div data-layout="margin-top-4px"><a href="#" id="logout">退出登录</a></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="btn ghost menu-toggle" id="menu-toggle" type="button" aria-label="展开或收起导航" aria-expanded="true">☰</button>
+      <span class="admin-crumb">赛事营销 /</span><h2 id="view-title">总览</h2>
+      <span class="pill stamp" id="feed-state" title="本页数据的读取时刻">读取于 —</span>
+      <div class="grow"></div>
+      <button class="btn ghost" id="refresh-btn" title="重新读取业务数据与 ESPN 最新赛果">刷新</button>
+    </header>
+    <section class="view" id="view"></section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+  <script src="assets/api.js?v=20261201-admin-mutation-retry"></script>
+<script src="assets/admin-auth.js?v=20261201-admin-mutation-retry"></script>
+<script src="assets/arena-store.js?v=20261130-project-consistency"></script>
+<script src="assets/checkin-editor.js?v=20261110-server-ready"></script>
+<script src="assets/points.js?v=20261110-server-ready"></script>
+<script src="assets/points-report.js?v=20261110-server-ready"></script>
+<script src="assets/reward-editor.js?v=20261130-project-consistency"></script>
+<link rel="stylesheet" href="assets/product-manager.css?v=20261130-coupon-tasks">
+<script src="assets/coupon-policy-editor.js?v=20261130-coupon-tasks"></script>
+<script src="assets/product-manager.js?v=20261130-coupon-tasks"></script>
+<link rel="stylesheet" href="assets/operations.css?v=20261128-review-flow">
+<link rel="stylesheet" href="assets/experience.css?v=20261201-experience">
+<script src="assets/audit-log.js?v=20261201-experience"></script>
+<script src="assets/operations.js?v=20261203-activity-email-removed"></script>
+<script src="assets/result-review.js?v=20261128-review-flow"></script>
+
+
+<script src="assets/redemption-orders.js?v=20261203-activity-email-removed"></script>
+<script src="assets/product-categories.js?v=20261110-server-ready"></script>
+<script src="assets/featured-rewards.js?v=20261118-local-clarity-2"></script>
+<script src="assets/banner-manager.js?v=20261117-bottom-copy"></script>
+<script src="assets/server-arena.js?v=20261201-admin-mutation-retry"></script>
+<script src="assets/server-ledger-views.js?v=20261118-local-clarity-2"></script>
+<script src="assets/ticket-checkin.js?v=20261117-zones"></script>
+<script src="assets/ticket-milestones.js?v=20261117-monthly"></script>
+<script src="assets/reward-rules.js?v=20261118-local-clarity-2"></script>
+<script src="assets/account-browser.js?v=20261118-local-clarity"></script>
+<script src="assets/league-directory.js?v=20261119"></script>
+<script src="assets/ui.js?v=20261203-activity-email-removed"></script>
+<link rel="stylesheet" href="assets/layout-polish.css?v=20261130-coupon-tasks">
+<link rel="stylesheet" href="assets/workspace-clarity.css?v=20261118-clarity-final">
+<link rel="stylesheet" href="assets/nav-folders.css?v=20261118">
+<script src="assets/nav-folders.js?v=20261118"></script>
+<link rel="stylesheet" href="assets/league-directory.css?v=20261119">
+<link rel="stylesheet" href="assets/operations-polish.css?v=20261119"><link rel="stylesheet" href="assets/admin-refresh.css?v=20261121">
+</body>
+</html>

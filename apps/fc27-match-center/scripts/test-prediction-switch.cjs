@@ -1,0 +1,16 @@
+'use strict';
+const {DatabaseSync}=require('node:sqlite'),crypto=require('node:crypto'),assert=require('node:assert/strict'),{createWallet}=require('../local/wallet');
+(async()=>{const db=new DatabaseSync(':memory:');
+const S={q:{exec:s=>db.exec(s),get:(s,...a)=>db.prepare(s).get(...a),all:(s,...a)=>db.prepare(s).all(...a),run:(s,...a)=>db.prepare(s).run(...a)},tx(fn){db.exec('BEGIN');try{const r=fn();db.exec('COMMIT');return r;}catch(e){db.exec('ROLLBACK');throw e;}},audit(){},hashKey:s=>crypto.createHash('sha256').update(s).digest('hex')};
+db.exec('CREATE TABLE site_config(id INTEGER PRIMARY KEY,data TEXT NOT NULL)');
+const toggle=open=>S.q.run('INSERT INTO site_config VALUES(1,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data',JSON.stringify({vote:{open}}));
+let closeInFlight=false,fetches=0;const now=Date.parse('2026-11-27T12:00:00Z');
+const wallet=createWallet(S,{}, {now:()=>now,getMatch:async()=>{fetches++;if(closeInFlight)toggle(false);return {label:'Guard test',hasDraw:true,lockAt:now+60000,completed:false};}});
+const identity={owner:'account:guard-test',account:{id:'guard-test',email:'guard@example.invalid'},A:wallet.engine()};
+const state=()=>wallet.stateFor(identity).state,pick=option=>wallet.act(identity,'pick',{id:'101',league:'eng-1',option});
+try{toggle(false);await wallet.act(identity,'daily',{});const original=state();await assert.rejects(()=>pick('Home win'),/voting_disabled/);assert.equal(fetches,0);assert.deepEqual(state(),original);
+toggle(true);closeInFlight=true;await assert.rejects(()=>pick('Home win'),/voting_disabled/);assert.deepEqual(state(),original);
+closeInFlight=false;toggle(true);await pick('Home win');const saved=state();assert.equal(saved.tickets,original.tickets-1);
+toggle(false);await assert.rejects(()=>pick('Away win'),/voting_disabled/);assert.deepEqual(state(),saved);
+toggle(true);await pick('Away win');assert.equal(state().tickets,saved.tickets);assert.equal(state().picks[0].option,'Away win');
+console.log('PASS: closed predictions reject before provider fetch and inside transaction; close during fetch rejects; saved picks and tickets preserved; reopening allows free edits; daily check-in remains available. Isolated DB only.');}finally{db.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,23 @@
+/* Match Center sidebar: personal picks first, supporting information second. */
+.sports-layout>.mc-side{display:flex;flex-direction:column;gap:14px;align-self:start;min-width:0}
+.mc-side .side-card{padding:18px;border-radius:9px;margin:0;border:1px solid var(--line);box-shadow:none}
+.mc-side .predictions-card{border-top:2px solid var(--blue-2)}
+.mc-side .predictions-card h4{margin:0 0 10px;font-size:14px;line-height:1.4}
+.mc-side #my-record{font-size:11px;line-height:1.7;color:var(--txt-3);padding-bottom:12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.mc-side #my-votes{margin:0;padding:0 4px 0 0;font-size:12px;line-height:1.6;max-height:360px;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.mc-side #my-votes:empty{display:none}
+.mc-side #my-votes a{overflow-wrap:anywhere}
+.prediction-account-link{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;margin-top:4px;border-top:1px solid var(--line);font-size:11px;font-weight:600;color:var(--blue-2);text-decoration:none}
+.prediction-account-link:hover{text-decoration:underline}
+.mc-side .match-guide{border-top:1px solid var(--line)}
+.match-guide summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;font-size:12px;font-weight:650;color:var(--txt-2)}
+.match-guide summary::-webkit-details-marker{display:none}
+.match-guide summary:after{content:'+';font-size:17px;font-weight:400;color:var(--txt-3)}
+.match-guide[open] summary:after{content:'−'}
+.match-guide-body{margin-top:14px;display:grid;gap:12px}
+.match-guide-body>div+div{border-top:1px solid var(--line);padding-top:12px}
+.match-guide-body strong{font-size:11px;color:var(--txt-2);font-weight:600}
+.match-guide-body p{margin:4px 0 0;font-size:11px;line-height:1.7;color:var(--txt-3)}
+.guide-live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#39ba91;margin-right:6px;vertical-align:middle}
+@media(min-width:761px) and (max-width:1199px){.sports-layout>.mc-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+@media(max-width:760px){.mc-side .side-card{padding:15px}.mc-side #my-votes{max-height:300px}.sports-layout>.mc-side{gap:12px}}

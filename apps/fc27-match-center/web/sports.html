@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"><script src="assets/main-site.js"></script><script src="assets/mc-base.js"></script><script src="assets/purify.js"></script><script src="assets/safe-markup.js"></script>
+<link rel="preconnect" href="https://a.espncdn.com" crossorigin>
+
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b10">
+
+<title>Match Center</title>
+<meta name="theme-color" content="#080b10">
+<script src="assets/sports-inline-1.js"></script>
+<script src="assets/sports-inline-2.js"></script>
+
+
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/ad-images.css">
+<link rel="stylesheet" href="assets/local-arena.css?v=20261105-checkin-london">
+<link rel="stylesheet" href="assets/rewards-store.css">
+<link rel="stylesheet" href="assets/editorial-ui.css?v=20261104-nav-equal">
+<link rel="stylesheet" href="assets/checkin-calendar.css?v=20261105-calendar">
+<link rel="stylesheet" href="assets/matchday-design.css?v=20261106-milestone-status">
+<link rel="stylesheet" href="assets/interface-finish.css?v=20261110-footer-actions">
+<link rel="stylesheet" href="assets/ui-refinement.css?v=20261117-no-list-rule"><link rel="stylesheet" href="assets/layout-polish.css?v=20261118-layout-final">
+<link rel="stylesheet" href="assets/interface-clarity.css?v=20261118-clarity-final">
+<link rel="stylesheet" href="assets/league-directory.css?v=20261119">
+<link rel="stylesheet" href="assets/fixture-feedback.css?v=20261119-feedback"><link rel="stylesheet" href="assets/account.css?v=20261120-journey"><link rel="stylesheet" href="assets/header-search.css?v=20261130-auth-layout"><link rel="stylesheet" href="assets/match-sidebar.css?v=20261120">
+<link rel="stylesheet" href="assets/prediction-feedback.css?v=20261120-feedback">
+<link rel="stylesheet" href="assets/matchday-ui.css?v=20261128-layout-review">
+<link rel="stylesheet" href="assets/login-drawer.css?v=20261202-login-polish">
+<link rel="stylesheet" href="assets/login-polish.css?v=20261202-login-scroll">
+<link rel="stylesheet" href="assets/fixture-polish.css?v=20261130"><link rel="stylesheet" href="assets/layout.css">
+</head>
+<body>
+<script src="assets/team-badges.js?v=20261120"></script>
+<script src="assets/core.js?v=20261203-prepackage"></script>
+<script src="assets/public-config.js?v=20261128-poll5"></script>
+
+<script src="assets/sports-inline-3.js"></script>
+
+<main class="wrap">
+  <div class="mc-head">
+    <div class="mc-head-main">
+      <h1 class="mc-h1">Match Center</h1>
+      <span class="mc-sub" id="coverage-line">Results, fixtures and predictions</span>
+    </div>
+    <div class="mc-tools mc-tools-with-promo">
+      <div class="mc-date">
+        <button class="btn btn-ghost nav-arrow" id="d-prev" aria-label="Previous week">‹</button>
+        <div class="mc-dlabel" id="d-label">Today</div>
+        <div class="d-strip" id="d-strip" role="tablist" aria-label="Match days"></div>
+        <button class="btn btn-ghost nav-arrow" id="d-next" aria-label="Next week">›</button>
+        <button class="btn btn-ghost mc-cal" id="d-open" aria-label="Pick a date">📅</button>
+        <span class="cal-wrap" id="cal-wrap">
+          <input type="date" id="d-pick" class="date-input" aria-label="Pick a date" tabindex="-1" aria-hidden="true">
+          <div class="cal-pop" id="cal-pop" hidden role="dialog" aria-label="Choose a date"></div>
+        </span>
+      </div>
+      <div class="match-points-balance" aria-label="Available reward coins"><span>Reward coins</span><strong id="match-points-value">—</strong><small>COINS</small></div>
+    </div>
+  </div>
+
+  <div class="sports-layout" data-layout="margin-top-20px">
+
+    <aside class="filters" id="filters">
+      <div class="f-head">
+        <span>Filters</span>
+        <button class="f-reset" id="f-reset" type="button">Reset</button>
+        <button class="f-done" id="f-done" type="button" aria-label="Close filters">✕</button>
+      </div>
+
+      <div class="f-group">
+        <div class="f-title">Status</div>
+        <div class="f-states" id="f-states">
+          <button type="button" data-state="all" class="f-state on"><span class="fi">◎</span>All<span class="fc" id="c-all"></span></button>
+          <button type="button" data-state="live" class="f-state"><span class="fi live">●</span>Live<span class="fc" id="c-live"></span></button>
+          <button type="button" data-state="pre" class="f-state"><span class="fi">◷</span>Upcoming<span class="fc" id="c-pre"></span></button>
+          <button type="button" data-state="post" class="f-state"><span class="fi">✓</span>Finished<span class="fc" id="c-post"></span></button>
+        </div>
+      </div>
+
+      <div class="f-group">
+        <div class="f-title">Competitions</div>
+        <div class="f-list" id="f-leagues"></div>
+        <div class="f-actions">
+          <button type="button" id="f-all">Select all</button>
+          <button type="button" id="f-none">Clear</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="feed">
+      <div class="list-head">
+        <!-- on phones the rail is hidden, so this is the only door into the
+             competition picker — the bare ☰ read as a menu with no subject,
+             hence the visible "Leagues" hint next to it -->
+        <button class="btn btn-ghost f-open" id="f-open" type="button" aria-label="Choose leagues and status">
+          <span class="fo-ico" aria-hidden="true">☰</span><span class="fo-lbl">Leagues</span>
+        </button>
+        <span id="list-title" class="list-title">Today's fixtures</span>
+        <span id="list-count" class="list-count" hidden></span>
+        <span class="live-stamp" id="live-stamp" hidden></span>
+      </div>
+      <form class="hero-email match-email" id="hero-email" novalidate aria-label="Prediction reward email">
+        <label class="match-email-label" for="he-input">Get your prediction rewards</label>
+        <div class="he-field" id="he-field">
+          <span class="he-icon" aria-hidden="true">✉</span>
+          <input id="he-input" type="email" inputmode="email" autocomplete="email" maxlength="254"
+                 placeholder="you@example.com" aria-label="Email address" aria-describedby="he-note he-err">
+        </div>
+        <button class="he-save" id="he-save" type="submit">Save &amp; predict</button>
+        <div class="he-err" id="he-err" role="alert">Please enter a valid email address.</div>
+        <p class="he-note" id="he-note" role="status">Add your email to receive a discount code if you pick the winner.</p>
+      </form>
+      <!-- month jump strip: the season schedule covers the whole calendar, so
+           the date arrows are useless there; these chips land the reader on a
+           month without walking thirty rows at a time -->
+      <div class="mstrip" id="sched-mstrip" hidden></div>
+      <div id="matches">
+        <div class="loading"><span class="spin"></span>Loading fixtures…</div>
+      </div>
+    </div>
+
+    <aside class="mc-side">
+      <section class="shop-section shop-compact" id="shop-products" aria-label="Shop MMOEXP game currency"></section>
+      <section class="panel side-card predictions-card" aria-labelledby="predictions-heading">
+        <h4 id="predictions-heading">My predictions
+          <button class="mp-clear" id="mp-clear" type="button">Clear all</button>
+        </h4>
+        <div id="my-record"></div>
+        <div id="my-votes" class="side-picks" aria-label="Your predictions">Loading…</div>
+        <a class="prediction-account-link" href="account.html">View my account <span aria-hidden="true">↗</span></a>
+      </section>
+      <details class="panel side-card match-guide" open>
+        <summary>Match guide</summary>
+        <div class="match-guide-body">
+          <div><span class="guide-live-dot" aria-hidden="true"></span><strong>Live scores</strong><p>Scores refresh automatically during play. Updates depend on the match feed.</p></div>
+          <div><strong>Prediction deadline</strong><p>Make or change your pick until 30 minutes before kick-off.</p></div>
+          <div><strong>Final results</strong><p>Finished matches show the final score. Football win/draw/loss includes extra time; penalty shootouts are shown separately and excluded from predictions.</p></div>
+        </div>
+      </details>
+    </aside>
+  </div>
+</main>
+
+<script src="assets/league-directory.js?v=20261130-no-featured"></script>
+<script src="assets/fixture-feedback.js?v=20261119-feedback"></script><script src="assets/sports.js?v=20261201-experience"></script>
+<script src="assets/match-points.js?v=20261114-ticket-ui"></script>
+<script src="assets/commerce.js?v=20261110-server-ready"></script>
+<script src="assets/sports-inline-4.js"></script>
+
+<script src="assets/arena-store.js?v=20261130-project-consistency"></script>
+<script src="assets/coupon-view.js?v=20261203-activity-email-removed"></script>
+<script src="assets/experience.js?v=20261201-experience"></script><script src="assets/arena-remote.js?v=20261201-experience"></script>
+<script src="assets/email-auth.js?v=20261128-login-race-final"></script>
+<script src="assets/local-arena.js?v=20261202-login-scroll"></script><script src="assets/prediction-status.js?v=20261201-experience"></script><script src="assets/account-model.js?v=20261203-prepackage"></script><script src="assets/arena-predictions.js?v=20261114-local-complete"></script>
+
+<script src="assets/rewards-store.js?v=20261203-activity-email-removed"></script>
+
+<link rel="stylesheet" href="assets/frontend-spacing.css?v=20261121-spacing">
+<link rel="stylesheet" href="assets/experience.css?v=20261201-experience"></body>
+</html>

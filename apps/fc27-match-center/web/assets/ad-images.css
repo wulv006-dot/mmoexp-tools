@@ -1,0 +1,19 @@
+.ad-picture{display:block;width:100%;height:100%}
+.ad-mobile-copy{display:none}
+@media(max-width:600px){
+  .ad-placement .ad-grid,.shop-compact.ad-placement .ad-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .ad-placement .ad-banner,.shop-compact.ad-placement .ad-banner{position:relative;width:100%;height:116px;min-height:116px;aspect-ratio:auto;border-radius:13px;overflow:hidden}
+  .ad-placement .ad-custom{display:block}
+  .ad-placement .ad-custom.ad-no-mobile .ad-picture,.ad-placement .ad-custom.ad-has-mobile .ad-picture{position:absolute;left:0;top:0;bottom:0;width:50%;height:100%;overflow:hidden;z-index:0}
+  .ad-placement .ad-custom.ad-has-mobile .ad-picture{inset:0;width:100%}
+  .ad-placement .ad-custom.ad-no-mobile .ad-custom-image,.ad-placement .ad-custom.ad-has-mobile .ad-custom-image{display:block;width:100%;height:100%;object-fit:cover!important;object-position:left center;background:transparent;filter:saturate(1.12)}
+  .ad-placement .ad-custom.ad-has-mobile .ad-custom-image{object-position:center}
+  .ad-placement .ad-custom.ad-no-mobile:before,.ad-placement .ad-custom.ad-has-mobile:before{content:"";display:block;position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(6,12,22,0) 0%,rgba(6,12,22,.03) 38%,rgba(6,12,22,.58) 52%,rgba(6,12,22,.97) 72%,rgba(6,12,22,.99) 100%)}
+  .ad-placement .ad-custom.ad-no-mobile .ad-mobile-copy,.ad-placement .ad-custom.ad-has-mobile .ad-mobile-copy{position:absolute;left:50%;right:12px;top:10px;bottom:10px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:4px;color:#fff;min-width:0;text-align:right}
+  .ad-placement .ad-mobile-kicker{font-size:8px;font-weight:800;letter-spacing:.1em;color:#a9bddc;text-transform:uppercase;white-space:nowrap}
+  .ad-placement .ad-mobile-copy strong{font-size:clamp(14px,4.5vw,18px);line-height:1.08;font-weight:900;color:#fff;overflow-wrap:anywhere}
+  .ad-placement .ad-mobile-cta{display:inline-flex;align-items:center;gap:5px;margin-top:3px;padding:6px 9px;border-radius:6px;background:#2868f0;color:#fff;font-size:9px;font-weight:850;letter-spacing:.03em}
+  .ad-placement .ad-custom:focus-visible{outline:3px solid #3f7bff;outline-offset:2px}
+  .ad-placement .ad-banner.ad-fc{background:#07101f}.ad-placement .ad-banner.ad-nba{background:#090f1f}.ad-placement .ad-banner.ad-ncaaf{background:#13241f}.ad-placement .ad-banner.ad-nfl{background:#111b2c}
+}
+@media(max-width:360px){.ad-placement .ad-grid,.shop-compact.ad-placement .ad-grid{gap:8px}.ad-placement .ad-banner,.shop-compact.ad-placement .ad-banner{height:104px;min-height:104px}.ad-placement .ad-custom.ad-no-mobile .ad-mobile-copy,.ad-placement .ad-custom.ad-has-mobile .ad-mobile-copy{left:50%;right:8px}.ad-placement .ad-mobile-copy strong{font-size:14px}}

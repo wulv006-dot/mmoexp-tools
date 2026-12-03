@@ -1,0 +1,38 @@
+.arena-dialog.login-drawer{width:min(460px,calc(100vw - 32px));padding:28px 32px 26px;border:1px solid #ffffffc7;border-radius:20px;background:linear-gradient(155deg,#f0f6ff 0,#fff 27%,#fff 88%,#f6f9ff 100%);color:#12213b;overscroll-behavior:contain;scrollbar-width:thin;box-shadow:0 32px 100px #020b2670,0 4px 18px #06132b20;font-family:inherit;animation:login-appear .18s ease-out}
+.login-drawer::backdrop{background:#031126a8;backdrop-filter:blur(5px)}
+.arena-dialog.login-drawer[open]{display:flex;flex-direction:column;overflow:hidden}
+.login-drawer .login-template-head{position:static;flex:0 0 auto;gap:12px;margin-bottom:24px;padding-bottom:0;border:0;background:transparent}
+.login-content{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;padding:3px 4px 4px;margin:-3px -4px -4px}
+.login-template-head>span{display:flex;align-items:center;gap:8px;font-size:10px;line-height:16px;font-weight:800;letter-spacing:1.4px;color:#2365b7}
+.login-template-head>span::before{content:'';width:7px;height:7px;border-radius:50%;background:#0c7aff;box-shadow:0 0 0 4px #0c7aff0d}
+.login-drawer .login-close{display:grid;place-items:center;flex-shrink:0;width:34px;height:34px;min-height:34px;border:1px solid #dce6f4;background:#ffffffb3;color:#69809d;font:24px/1 Arial,sans-serif;transition:background .15s,color .15s}
+.login-drawer .login-close:hover{background:#eaf2ff;color:#18395d}
+.login-drawer h2{font-size:28px;line-height:1.2;letter-spacing:-.9px;margin:0 0 12px;color:#101f38;text-wrap:balance}
+.login-drawer .login-lead{color:#6a7b94;font-size:13px;line-height:1.7;margin:0 0 24px;padding:0;background:none}
+.login-socials{gap:10px;margin:0;padding:0;border:0}
+.login-drawer .login-socials button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 12px;border:1px solid #dce5f1;border-radius:10px;background:#fff;color:#283b58;font-family:inherit;font-size:12px;font-weight:650;line-height:1.45;box-shadow:0 2px 3px #193e6e03;transition:border-color .15s,background .15s,box-shadow .15s}
+.login-drawer .login-socials button:hover{border-color:#8cb8f1;background:#f7faff;box-shadow:0 3px 9px #174d940a}
+.login-social-icon{display:inline-grid;place-items:center;flex:0 0 20px;width:20px;height:20px;font:800 20px/1 Arial,sans-serif}
+.login-google{color:#4285f4}.login-facebook{background:#1877f2;color:#fff;border-radius:50%;font-size:20px;padding-top:4px}
+.login-divider{display:flex;align-items:center;gap:12px;margin:22px 0 20px;color:#8b98ac;font-size:10px;line-height:16px;white-space:nowrap}
+.login-divider::before,.login-divider::after{content:'';height:1px;flex:1;background:#e5ebf4}
+.login-drawer label{color:#33445f;font-size:12px;line-height:18px;margin:16px 0 7px}.login-drawer label:first-child{margin-top:0}
+.login-field{position:relative}
+.login-field>svg{position:absolute;top:16px;left:14px;width:18px;height:18px;fill:none;stroke:#8c9cb4;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.login-drawer input{height:50px;padding:0 14px 0 43px;border:1px solid #dce5f1;border-radius:10px;background:#f7f9fc;color:#162743;font-family:inherit;font-size:14px;transition:background .15s,border-color .15s,box-shadow .15s}
+.login-drawer input::placeholder{color:#99a5b8;font-size:12px;opacity:1}
+.login-drawer input:focus{outline:none;border-color:#3988ec;background:#fff;box-shadow:0 0 0 3px #0c7aff14}
+.login-field:focus-within>svg{stroke:#277bdf}
+.login-drawer input:user-invalid{border-color:#de6977;background:#fff9fa}
+.login-drawer .login-submit{display:flex;align-items:center;justify-content:center;min-height:49px;padding:12px 16px;margin:22px 0 0;border:1px solid #1672e7;border-radius:10px;background:linear-gradient(110deg,#167ef8,#0968e4);font-family:inherit;font-size:13px;line-height:20px;box-shadow:0 5px 13px #0d71ed24;transition:filter .15s,box-shadow .15s}
+.login-drawer .login-submit:hover{filter:brightness(1.045);box-shadow:0 7px 18px #0d71ed32}
+.login-drawer #arena-error{color:#b43c50;background:#fff3f4;border:1px solid #f1d8dd;padding:10px 12px;border-radius:8px;margin:12px 0 0;overflow-wrap:anywhere}
+.login-drawer .login-signup{color:#8090a8;font-size:11px;line-height:1.7;margin:22px 0 0}
+.login-signup a{color:#1670da;text-decoration:none;text-underline-offset:3px}.login-signup a:hover{text-decoration:underline}
+.login-drawer button:disabled{opacity:.55;box-shadow:none}
+.login-drawer button:focus-visible,.login-drawer a:focus-visible{outline:3px solid #79aff5;outline-offset:3px}
+@keyframes login-appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){.arena-dialog.login-drawer{width:calc(100vw - 24px);padding:22px;border-radius:16px}.login-template-head{margin-bottom:20px}.login-drawer h2{font-size:26px}.login-drawer .login-lead{font-size:12px;margin-bottom:20px}.login-drawer .login-socials button{padding-inline:9px;font-size:11px}.login-divider{margin:18px 0}.login-drawer .login-signup{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.arena-dialog.login-drawer{animation:none}.login-drawer button,.login-drawer input{transition:none}}
+@media(max-width:360px){.login-drawer .login-socials button{font-size:10px;gap:6px;padding:9px 7px;min-height:56px}.login-social-icon{flex-basis:18px;width:18px;height:18px;font-size:18px}}
+@media(max-width:520px){.login-drawer input{font-size:16px}}
