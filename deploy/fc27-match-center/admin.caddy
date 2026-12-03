@@ -1,0 +1,13 @@
+@mcAllowed {
+    path /mc-admin /mc-admin/*
+    import /etc/caddy/fc27-match-center/admin-allow.caddy
+}
+handle @mcAllowed {
+    reverse_proxy 127.0.0.1:18788 {
+        header_up X-MC-Client-IP {http.request.remote.host}
+    }
+}
+@mcAdmin path /mc-admin /mc-admin/*
+handle @mcAdmin {
+    respond 404
+}

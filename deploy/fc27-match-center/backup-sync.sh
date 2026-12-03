@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-: "${BACKUP_TARGET:?Set the offsite rsync target}"
+: "${BACKUP_TARGET:=/srv/mmoexp-backups/fc27-match-center}"
 exec python3 - "${BACKUP_BASE:-/var/lib/mmoexp-match-center/backups}" "$BACKUP_TARGET" <<'PY'
 import hashlib
 import json
@@ -48,9 +48,35 @@ def verify(bundle):
 
 
 def sync(base, target):
-    command = ["rsync", "-rlt", "--checksum", "--delay-updates", "--protect-args",
-               "-e", "/usr/bin/ssh -F /etc/mmoexp-match-center/backup-ssh.conf"
-               " -o BatchMode=yes -o StrictHostKeyChecking=yes", "--"]
+    command = ["rsync", "-rlt", "--chmod=Du=rwx,Dgo=,Fu=rw,Fgo=", "--checksum", "--delay-updates", "--protect-args"]
+    if not target.startswith("/"):
+        command += ["-e", "/usr/bin/ssh -F /etc/mmoexp-match-center/backup-ssh.conf"
+                    " -o BatchMode=yes -o StrictHostKeyChecking=yes"]
+    command += ["--"]
+    local = Path(target) if target.startswith("/") else None
+    if local is not None:
+        local = local.resolve(strict=True)
+        if local == base or base in local.parents or local in base.parents:
+            raise ValueError("backup source and destination must be separate")
+        if os.geteuid() == 0 and (local.stat().st_uid != 0 or local.stat().st_mode & 0o077):
+            raise ValueError("local backup destination must be owned by root and private")
+        target = str(local)
+
+    def copy(bundle, expected):
+        if local is None:
+            subprocess.run([*command, str(bundle), target + "/"], check=True)
+            return
+        stored = local / bundle.name
+        if not os.path.lexists(stored):
+            with tempfile.TemporaryDirectory(prefix=".incoming-", dir=local) as staging:
+                candidate = Path(staging) / bundle.name
+                subprocess.run([*command, str(bundle), staging + "/"], check=True)
+                if verify(candidate)[1] != expected:
+                    raise ValueError("copied manifest differs from source manifest")
+                candidate.rename(stored)
+        if verify(stored)[1] != expected:
+            raise ValueError("stored bundle differs from source bundle")
+
     verified, problems = {}, []
     for bundle in sorted(base.iterdir()):
         if (bundle.is_dir() and not bundle.is_symlink()
@@ -63,9 +89,9 @@ def sync(base, target):
     if not verified:
         raise ValueError("; ".join(problems) or "no verified completed backup bundle available")
 
-    # The newest verified bundle goes offsite first, independent of older bundles.
+    # Copy the newest verified bundle before processing older bundles.
     newest = max(verified, key=lambda bundle: (verified[bundle][0], bundle.name))
-    subprocess.run([*command, str(newest), target + "/"], check=True)
+    copy(newest, verified[newest][1])
 
     cutoff = time.time() - 14 * 86400
     prune = []
@@ -73,14 +99,14 @@ def sync(base, target):
         if bundle == newest:
             continue
         try:
-            subprocess.run([*command, str(bundle), target + "/"], check=True)
+            copy(bundle, manifest)
             if bundle.stat().st_mtime >= cutoff:
                 continue
             # Independently read the stored copy back from the destination.
             with tempfile.TemporaryDirectory(prefix="match-backup-readback-") as staging:
                 subprocess.run([*command, target + "/" + bundle.name, staging + "/"], check=True)
                 if verify(Path(staging) / bundle.name)[1] != manifest:
-                    raise ValueError("offsite manifest differs from local manifest")
+                    raise ValueError("destination manifest differs from local manifest")
             prune.append(bundle)
         except (OSError, ValueError, KeyError, TypeError, AttributeError,
                 subprocess.CalledProcessError) as error:
@@ -90,6 +116,8 @@ def sync(base, target):
     if problems:
         raise ValueError("cleanup skipped; " + "; ".join(problems))
     for bundle in prune:
+        if verify(bundle)[1] != verified[bundle][1]:
+            raise ValueError("source changed after readback")
         shutil.rmtree(bundle)
 
 try:

@@ -1,19 +1,22 @@
 [Unit]
 Description=MMOEXP FC27 Match Center
 After=network.target
+Requires=mmoexp-match-center-egress.service
+After=mmoexp-match-center-egress.service
 
 [Service]
 User=mmoexp-match-center
 Group=mmoexp-match-center
 WorkingDirectory=/opt/mmoexp-match-center/current
 EnvironmentFile=/etc/mmoexp-match-center/env
-ExecStart=/usr/bin/node /opt/mmoexp-match-center/current/serve.js
+ExecStart=/opt/mmoexp-node24/bin/node /opt/mmoexp-match-center/current/serve.js
 StateDirectory=mmoexp-match-center
 StateDirectoryMode=0700
-UMask=0077
+UMask=0027
 Restart=on-failure
 NoNewPrivileges=yes
 ProtectSystem=strict
+ReadWritePaths=/srv/mmoexp-sports-library
 ProtectHome=yes
 ProtectKernelTunables=yes
 ProtectKernelModules=yes

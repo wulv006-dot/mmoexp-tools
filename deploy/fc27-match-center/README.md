@@ -16,7 +16,7 @@ PR、合并 commit、构建产物 hash：
 
 1. 183 匿名 GET https://www.mmoexp.com/ajax/carnival/user，使用短超时，拒绝跳转。记录 HTTP 状态、Cloudflare 拦截和业务响应形状。登录态由用户在自己浏览器核对 account 是否为完整邮箱，只记录结论。
 2. 以 M0 获批的只读调用方，经网关或等效受限预检环境对 **187 上既有 HMAC 代理（备用线）** 读回下表。记录时间、路由、HTTP 状态、Admin code、权限结论和空结果含义，避免输出响应个人数据。
-3. 核对 183→187 授权 SSH 端口可达性；需要时核对 187→183。确认方向、固定 host key、接收端限制及 18912 占用。确认 183 实际 ingress 和管理 TLS 域名。
+3. 核对 187→183 授权 SSH 端口可达性。确认方向、固定 host key、接收端限制及 18912 占用。确认 183 实际 ingress 和管理 TLS 域名。
 
 | 路由 | 必要参数 |
 | --- | --- |
@@ -28,37 +28,61 @@ PR、合并 commit、构建产物 hash：
 
 4. 对 MemberCoupon 分别按 member_id 和 grant_batch_no、对 Member 按 id，使用各自已知匹配样本及已知不匹配样本（例如已确认没有记录的 ID 或批次）。匹配样本逐条比对字段，确认目标记录出现且所有返回记录都属于请求范围。不匹配样本应返回空列表。另用已知有多条记录的会员或批次查询 MemberCoupon，设 limit=1 并确认只返回一条。记录样本类型、预期与实际条数、匹配结论及网关的 502 拒绝情况。真实回执结构、精确过滤和条数限制验证通过后，才给正式 caller 启用相应路由。
 
-## M3 网关与 SSH
+## M3 187 网关和反向 SSH
 
-按 [网关说明](../../infra/tools-hmac-gate/README.md) 和 [SSH 说明](../../infra/tools-hmac-tunnel/README.md) 安装。读回两端监听、经隧道健康、只读白名单、未认证及未登记请求被拒绝、审计脱敏。记录相关 RPG 服务发布前后的健康状态。
+1. 在 187 按 [网关说明](../../infra/tools-hmac-gate/README.md) 安装网关。两台主机各自安装独立的 Node 24 到 `/opt/mmoexp-node24`。保留 187 原有系统 Node。部署前从 Node.js 官方发布目录取经批准的 24.x 完整版本、对应架构的 Linux 压缩包与同目录 `SHASUMS256.txt`，再校验和解包。183 按 M4 使用同样方式安装。
+
+~~~sh
+# NODE_VERSION 格式为 v24.x.y，NODE_ARCH 为 x64 或 arm64。
+archive="node-${NODE_VERSION}-linux-${NODE_ARCH}.tar.xz"
+release="https://nodejs.org/dist/${NODE_VERSION}"
+curl -fSLO "$release/$archive"
+curl -fSLO "$release/SHASUMS256.txt"
+awk -v archive="$archive" '$2 == archive { print; n++ } END { if (n != 1) exit 1 }' SHASUMS256.txt > node.sha256
+sha256sum -c node.sha256
+# 校验通过后再安装到一个新版本目录，并将 /opt/mmoexp-node24 指向它。
+/opt/mmoexp-node24/bin/node --version
+~~~
+
+2. 只部署 [187 主动连 183 的 reverse 隧道](../../infra/tools-hmac-tunnel/README.md)。187 的 unit 转发 `-R 127.0.0.1:18912:127.0.0.1:18912`。183 对专用 SSH 用户设置 `MaxSessions 0`、`AllowTcpForwarding remote`、`PermitListen 127.0.0.1:18912`、`GatewayPorts no`，公钥行也限定 `permitlisten`。固定 SSH host key。校验 `sshd -t` 和 `sshd -T -C` 后按宿主机既有方式 reload。
+3. 读回 187 网关与反向 SSH unit、两端 `ss -ltnp`、183 经隧道的网关健康、授权只读调用与未认证请求拒绝。对照 M0 读回白名单、响应边界和审计脱敏，记录相关 RPG 服务前后健康。
+4. 将 [logrotate 配置](../../infra/tools-hmac-gate/logrotate.conf) 安装到 187。网关按 UTC 日写 JSONL，轮转只压缩已过至少一天的文件。网关清理 90 天前的原始与轮转审计文件。用 `logrotate -d` 检查规则，读回当天文件仍可追加、旧文件可解压。
 
 ## M4 183 灰度
 
-1. 核对 PR A 的 release manifest 和产物 SHA-256。保存旧 current 指向、nginx 配置及可恢复备份。由 root 将 release 安装到 /opt/mmoexp-match-center/releases/<tag>，原子切换 current。保持单副本，首次生产建立新库。
-2. 创建 mmoexp-match-center 系统用户。创建 /var/lib/mmoexp-match-center 下的 data、uploads、backups 并授予服务用户读写。用 root 所有的 0600 文件 /etc/mmoexp-match-center/env 提供环境变量。核对 PR A 最终版本的生产预检与管理员引导要求。应用所读的网关密钥文件归应用用户，权限 0600，内容为 64 字符十六进制。
-3. 安装 unit，执行 systemd-analyze verify、systemctl daemon-reload 并启动。核对以下环境变量，替换管理域名占位符。
+1. 核对 release manifest 与产物 SHA-256。保存旧 current 指向、实际生效的 Caddyfile / imports 和可恢复备份。使用独立 Node 24，以 root 安装到 `/opt/mmoexp-match-center/releases/<tag>`，原子切换 current。保持单副本。首次生产建立新库。
+2. 建立专用系统用户 `mmoexp-match-center`，给它 `/var/lib/mmoexp-match-center/{data,uploads,backups}` 写权限，父目录与应用状态限制为 0700。建立资料库目录并将所属组设为专门用于资料共享的组，模式 2750，目录所有者为服务用户。其他服务需要读取时按 [体育资料库 schema](../../docs/ops/FC27-SPORTS-LIBRARY.md) 授权。创建 root 所有、0700 的 `/srv/mmoexp-backups/fc27-match-center`。
+3. 配置 root 所有、0600 的 `/etc/mmoexp-match-center/env`。应用所读的网关密钥文件归应用用户、0600。按生产预检设置至少 32 字符的随机 `MC_SESSION_PEPPER`。首次引导可在本机终端用以下方式生成哈希并保存到受限环境文件。用户名使用本次批准的配置，`example-owner` 为示例。在应用成功初始化后清除引导哈希。已有账号沿用现有本机改密命令。
+
+~~~bash
+read -rs -p 'Initial owner password: ' mc_owner_password; printf '\n'
+printf '%s' "$mc_owner_password" | /opt/mmoexp-node24/bin/node scripts/admin-password.cjs hash
+unset mc_owner_password
+~~~
 
 ~~~text
-HOST=127.0.0.1
-PORT=18787
-MC_ADMIN_PORT=18788
 P2_PRODUCTION=1
 P2_LOGIN_MODE=mmoexp
-P2_TRUST_PROXY=1
 P2_DATA_DIR=/var/lib/mmoexp-match-center/data
 P2_UPLOAD_DIR=/var/lib/mmoexp-match-center/uploads
 P2_BACKUP_DIR=/var/lib/mmoexp-match-center/backups
 P2_AUTO_BACKUP_HOURS=24
+P2_SPORTS_LIBRARY_DIR=/srv/mmoexp-sports-library
+P2_ESPN_CACHE_FILE=/var/lib/mmoexp-match-center/espn-cache.gz
 APP_BASE_PATH=/tools/fc27/match-center
 APP_ORIGIN=https://www.mmoexp.com
 MC_ADMIN_ORIGIN=https://mc-admin.example.invalid
 MC_GATEWAY_CALLER=match-center
 MC_GATEWAY_SECRET_FILE=/etc/mmoexp-match-center/gate-token
+MC_BOOTSTRAP_ADMIN_USERNAME=example-owner
 ~~~
 
-4. 在公共 ingress server 加载 public.locations.conf，放在原 /tools/ 通配入口之前。根据实际链路配置 nginx real_ip 信任源，确认应用取得可信客户端地址，X-Forwarded-Proto 与用户侧 HTTPS 一致。管理入口在 nginx http 层单独加载 admin.server.conf，替换专用 DNS、证书；如启用 IP 白名单，先核对可信客户端地址和允许网段。执行 nginx -t 后 reload。
-5. 先读回本机两个监听、公开 health、后台登录页；再验证 183 ingress 和主站。核对无尾斜杠入口返回 308、尾斜杠页面和静态资源可用、/api/board 逐段读取、主站登录 Cookie 或同源令牌交接有效、公共前缀的管理路径和 /mc-admin/ 均返回 404。验证管理专用证书、HSTS、登录及锁定，复核 /tools 现役卡片。获批后执行测试账号端到端和备份恢复，记录订单、批次、到账及重复操作结果。
-6. 安装 backup-sync unit、timer 和 /opt/mmoexp-match-center/ops/backup-sync.sh。在 root 所有的 0600 backup-sync.env 配置 BACKUP_TARGET，示例目标为 backup@backup.example.invalid:/srv/backup/fc27-match-center。在 backup-ssh.conf 配置专用 identity、固定 known_hosts 和非交互登录。异地目标权限限于本任务所需。timer 每日同步经 manifest 校验的完整 bundle，主机需有 Python 3.11+ 与 rsync。每次保留按 manifest 创建时间最新的一份已验证本地包。其余超过 14 天的旧包须从异地独立读回，逐文件核验大小和 SHA-256，再比较两端 manifest 原始字节。可用空间需容纳一份临时读回包。核验失败时保留待清理包并使服务非零退出。首次验收检查同步退出码、异地 manifest 和哈希，再用应用工具还原到隔离目录。同步失败或未完成的备份留本地排查。
+4. 安装 `egress.nft` 和专用 egress unit，先执行 `nft -c -f /etc/mmoexp-match-center/egress.nft`。用 `systemd-analyze verify` 校验服务与 timers，daemon-reload 后由应用 unit 拉起 egress unit。用 `nft list table inet mmoexp_match_center` 读回。用服务 UID 检查网关 18912、DNS、公开 HTTPS 可达及其他回环 TCP 被拒，再用原使用者读回既有服务。本机若使用仅支持回环 TCP 的 DNS resolver，先按运维授权提供 53/UDP DNS 或非回环 resolver。回滚时先停赛事中心与维护任务，再停 egress unit，读回专用表已移除。宿主机其他 nftables 表沿用原配置。
+5. 在已有 Caddy **公共 HTTP 主机**的站点块内，用一个 `route` 保持顺序。先 `import /etc/caddy/fc27-match-center/public.caddy`，再放原 `@tools` 及其 handler 和余下默认分支。保留原公共站点绑定。管理 HTTPS 主机在其 `route` 内先加载 `admin.caddy`，再放原 `@tools` 及其 handler 和余下默认分支。管理主机沿用现有 TLS，现场安装独立的 `admin-allow.caddy`，把示例网段替换成获准来源。Caddy 动态用户需可读片段。用实际 unit 的二进制和配置路径执行 `caddy validate --config … --adapter caddyfile` 后 reload。
+6. 在受控灰度窗口临时启用 Caddy 访问日志。用两个不同来源访问，确认管理侧 `remote_ip` 与实际来源一致，主站侧确认 Caddy 的 TCP peer 是否是边缘代理。默认应用不信任任何转发头。只有核对 Caddy 覆盖 `X-MC-Client-IP` 且它承载实际客户端后，将 `P2_TRUSTED_PROXIES=127.0.0.1/32` 与 `P2_CLIENT_IP_HEADER=X-MC-Client-IP` 写入 env。若公共 TCP peer 是上游代理，先批准并限定其来源，再按该代理的可信头配置 Caddy，覆盖发给应用的专用头，复验伪造头不能改变结果。清除临时日志配置。
+7. 读回两个回环监听、公开健康、管理 TLS 与登录、公共前缀无尾斜杠 308、静态资源、`/api/board` 分段返回、公共管理路径 404 和管理白名单内外访问。复核 Go 的原 `/tools` 卡片与现役工具。真实客户登录和领券分别用获准样本核对。先绑定预建模板，确认 mode 2、折后比例、强制封顶、scene 4、site 266、14 天相对有效、不可叠加及模板总额度。月库存按 UTC+8，独立于模板总量。签到模板在第 20 次累计签到配置中单独绑定。
+8. 装 backup-sync unit、timer 与脚本到约定位置。默认 root 本机 rsync，无需 SSH 文件。改本地目标时同时设置 `BACKUP_TARGET` 和 unit 的 `ReadWritePaths`。Python 3.11+ 与 rsync 必须可用。先送清单时间最新的有效包，坏包保留并报警；同名已验证本机副本保持原样。待清理旧包须超过 14 天且从目标读回校验文件大小、SHA-256 和原始 manifest。任何读回或校验问题保留旧包供检查。验收检查目标权限、manifest、哈希，并还原到隔离目录读回。两份放在同一机器同一磁盘，无法抵御磁盘和整机故障；可独立将受保护副本复制到异地。将本机目标的空间和保留需求纳入运维计划。
+9. 启用 `mmoexp-match-center-maintenance@archive.timer` 和 `mmoexp-match-center-maintenance@cleanup.timer`。先以应用用户与同一环境运行 `scripts/maintenance.cjs dry-run`。读回归档日桶、队徽哈希、清理计数与 gzip 审计文件，再查 timers 实际触发与 journal 退出码。清理审计同步记录计数。归档审计保留在数据目录 `audit-archive/`，需要时与资料库一并单独纳入备份。
 
 ## M5 上架
 
@@ -67,6 +91,6 @@ MC_GATEWAY_SECRET_FILE=/etc/mmoexp-match-center/gate-token
 ## 回滚
 
 1. 暂停新发券、下架运行态卡片。记录在途批次与状态；确认未提交的订单可等待恢复，可能已提交的进入对账。
-2. 恢复公共 ingress 和管理站点配置，nginx -t 后 reload。恢复旧 current 软链并重启。版本与数据结构不兼容时，先停应用，按已验备份和恢复流程评估缺失的增量账本，再执行计划内恢复。首次部署回退可停新 unit 并移除新 nginx include。
+2. 恢复公共和管理 Caddy 配置，validate 后 reload。恢复旧 current 软链并重启。版本与数据结构不兼容时，先停应用，按已验备份和恢复流程评估缺失的增量账本，再执行计划内恢复。首次部署回退可停新 unit 与 timers 并移除新 Caddy import。
 3. 网关或隧道问题按对应说明停止新服务及撤销专用 SSH 授权。保留数据库、上传、备份和审计。
 4. 读回本机、183 ingress、主站 /tools、受影响入口和订单状态，登记故障、版本及回滚结果。

@@ -1,0 +1,9 @@
+[Unit]
+Description=FC27 Match Center outbound network rules
+Before=mmoexp-match-center.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/mmoexp-match-center/egress.nft
+ExecStop=/usr/sbin/nft delete table inet mmoexp_match_center

@@ -1,0 +1,20 @@
+[Unit]
+Description=FC27 Match Center %i
+Requires=mmoexp-match-center-egress.service
+After=mmoexp-match-center-egress.service
+
+[Service]
+Type=oneshot
+User=mmoexp-match-center
+Group=mmoexp-match-center
+WorkingDirectory=/opt/mmoexp-match-center/current
+EnvironmentFile=/etc/mmoexp-match-center/env
+ExecStart=/opt/mmoexp-node24/bin/node /opt/mmoexp-match-center/current/scripts/maintenance.cjs %i
+StateDirectory=mmoexp-match-center
+StateDirectoryMode=0700
+ReadWritePaths=/srv/mmoexp-sports-library
+UMask=0027
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+PrivateTmp=yes

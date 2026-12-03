@@ -4,6 +4,7 @@ const {passwordHash,username}=require('../local/admin-session');
 async function main(){
  const [operation,name]=process.argv.slice(2);
  if(!['hash','set'].includes(operation)||operation==='set'&&!username(name)) throw Error('usage: admin-password.cjs hash | set <username> (password via stdin)');
+ if(process.stdin.isTTY)throw Error('Pipe the password from a no-echo prompt via stdin');
  const hash=await passwordHash(fs.readFileSync(0,'utf8').replace(/\r?\n$/,''));
  if(operation==='hash'){console.log(hash);return;}
  if(!process.env.P2_DATA_DIR)throw Error('P2_DATA_DIR required');

@@ -7,7 +7,7 @@
   },
   "scripts": {
     "start": "node serve.js",
-    "test": "node scripts/build-release.cjs --check && node scripts/check-subpaths.cjs && node scripts/test-regression.cjs && node --test scripts/test-match-center.cjs scripts/test-coupon-receipts.cjs",
+    "test": "node scripts/build-release.cjs --check && node scripts/check-subpaths.cjs && node scripts/test-regression.cjs && node --test scripts/test-match-center.cjs scripts/test-coupon-receipts.cjs scripts/test-ops.cjs",
     "test:gateway": "node --test scripts/test-gateway-contract.cjs",
     "release": "node scripts/build-release.cjs",
     "verify:release": "node scripts/verify-release.cjs",
