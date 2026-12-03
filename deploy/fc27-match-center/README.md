@@ -84,9 +84,18 @@ MC_BOOTSTRAP_ADMIN_USERNAME=example-owner
 8. 装 backup-sync unit、timer 与脚本到约定位置。默认 root 本机 rsync，无需 SSH 文件。改本地目标时同时设置 `BACKUP_TARGET` 和 unit 的 `ReadWritePaths`。Python 3.11+ 与 rsync 必须可用。先送清单时间最新的有效包，坏包保留并报警；同名已验证本机副本保持原样。待清理旧包须超过 14 天且从目标读回校验文件大小、SHA-256 和原始 manifest。任何读回或校验问题保留旧包供检查。验收检查目标权限、manifest、哈希，并还原到隔离目录读回。两份放在同一机器同一磁盘，无法抵御磁盘和整机故障；可独立将受保护副本复制到异地。将本机目标的空间和保留需求纳入运维计划。
 9. 启用 `mmoexp-match-center-maintenance@archive.timer` 和 `mmoexp-match-center-maintenance@cleanup.timer`。先以应用用户与同一环境运行 `scripts/maintenance.cjs dry-run`。读回归档日桶、队徽哈希与清理计数，再查 timers 实际触发与 journal 退出码。清理结果写入审计。审计行长期保存在 SQLite，随应用标准备份保留。
 
+### 183/187 实测差异（2026-12-03 首次部署）
+
+- 主站流量由 Cloudflare 直连 183:80，TCP 对端是 Cloudflare 地址。`public.caddy` 仅对 `edge-ranges.caddy`（Cloudflare 官方 IPv4/IPv6 段）内的对端采用 `CF-Connecting-IP`，其他对端用 TCP 地址；env 设 `P2_TRUSTED_PROXIES=127.0.0.1/32`、`P2_CLIENT_IP_HEADER=X-MC-Client-IP`。Cloudflare 发布新网段时更新该片段。
+- 经 Cloudflare 访问时，源站对无尾斜杠入口的 308 会变成空 200。无尾斜杠入口改为返回 200 页面，用 meta refresh 跳到带尾斜杠入口，并附可点击链接。
+- 183 无法访问 `site.web.api.espn.com`（403），服务端统一改写为 `site.api.espn.com`。
+- 187 为 CentOS 7（glibc 2.17、systemd 219、OpenSSH 7.4、logrotate 3.8）。Node 24 使用 unofficial-builds.nodejs.org 的 `linux-x64-glibc-217` 构建，同样核对 SHASUMS256。unit 去掉 systemd 219 不支持的指令（LogsDirectory、ProtectSystem=strict 改 full、ProtectKernel*、IPAddressDeny/Allow、UnsetEnvironment），审计目录手工创建为 `tools-hmac-gate` 所有、0700。logrotate 3.8 不支持 `minage`，187 不安装该配置；网关自身清理 90 天前的审计。
+- 网关 unit 用 `--preserve-symlinks-main` 从 `current` 软链启动，否则入口判断不成立，进程以 0 退出。
+- 183 原 Caddyfile 的 `redir /tools 302` 会被解析成“匹配 /tools 时跳到 302”，根路径实际不跳转。已改为 `redir * /tools 302`。
+
 ## M5 上架
 
-灰度验收后，把 routes.card.json 的 tool 对象加到实际配置的 FC-27 tools 列表。目录用无尾斜杠 path 生成同源 href /tools/fc27/match-center，由 ingress 返回 308 到带尾斜杠入口。Go 校验支持 external 并要求有效的 HTTP(S) target；落到 Go dispatcher 的请求收到 302 到主站带尾斜杠页。该前缀由 ingress 直通，因此上架前先读回这条规则。上架后读回有效目录、真实卡片和入口；正式启用前核对模板与额度，首日按批次对账。
+灰度验收后，把 routes.card.json 的 tool 对象加到实际配置的 FC-27 tools 列表。目录用无尾斜杠 path 生成同源 href /tools/fc27/match-center，由 ingress 返回 200 跳转页再进入带尾斜杠入口（见上节，边缘会吞掉该路径的 3xx）。Go 校验支持 external 并要求有效的 HTTP(S) target；落到 Go dispatcher 的请求收到 302 到主站带尾斜杠页。该前缀由 ingress 直通，因此上架前先读回这条规则。上架后读回有效目录、真实卡片和入口；正式启用前核对模板与额度，首日按批次对账。
 
 ## 回滚
 
