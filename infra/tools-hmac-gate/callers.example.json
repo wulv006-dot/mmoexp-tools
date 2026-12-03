@@ -1,0 +1,29 @@
+{
+  "callers": [
+    {
+      "id": "match-center",
+      "keySha256": "REPLACE_WITH_SHA256_OF_RAW_32_BYTE_KEY",
+      "routes": [
+        "GET /__health",
+        "GET /admin/market.Coupon/edit",
+        "GET /admin/market.Coupon/index",
+        "GET /admin/market.CouponGrant/jobStatus",
+        "GET /admin/user.MemberCoupon/index",
+        "POST /admin/market.CouponGrant/import"
+      ],
+      "couponIds": [],
+      "quotas": {
+        "read": {
+          "perMinute": 60,
+          "burst": 60,
+          "perDay": 5000
+        },
+        "import": {
+          "perMinute": 10,
+          "burst": 20,
+          "perDay": 200
+        }
+      }
+    }
+  ]
+}

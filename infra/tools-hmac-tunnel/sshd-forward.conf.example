@@ -1,0 +1,11 @@
+# Apply on the gateway host for its dedicated receiver account.
+Match User tools-hmac-forward
+    AuthenticationMethods publickey
+    AllowTcpForwarding local
+    AllowStreamLocalForwarding no
+    PermitOpen 127.0.0.1:18912
+    PermitListen none
+    GatewayPorts no
+    MaxSessions 0
+    PermitTunnel no
+Match all

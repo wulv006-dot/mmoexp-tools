@@ -1,0 +1,4 @@
+# Forward, SSH receiver on gateway host
+restrict,port-forwarding,permitopen="127.0.0.1:18912",command="/bin/false" ssh-ed25519 REPLACE_WITH_FORWARD_PUBLIC_KEY
+# Reverse, SSH receiver on application host
+restrict,port-forwarding,permitlisten="127.0.0.1:18912",command="/bin/false" ssh-ed25519 REPLACE_WITH_REVERSE_PUBLIC_KEY

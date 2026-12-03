@@ -1,0 +1,14 @@
+# Apply on the application host for its dedicated receiver account.
+# Trust the gateway host (187) to initiate -R and pin the destination in its unit.
+# PermitListen limits only the listener on 183. The pinned unit exposes only the
+# gateway loopback port on 187 to a compromised 183 via this tunnel.
+Match User tools-hmac-forward
+    AuthenticationMethods publickey
+    AllowTcpForwarding remote
+    AllowStreamLocalForwarding no
+    PermitOpen none
+    PermitListen 127.0.0.1:18912
+    GatewayPorts no
+    MaxSessions 0
+    PermitTunnel no
+Match all

@@ -239,13 +239,21 @@ def diff_paths(root, base, head):
     return paths
 
 def classify(paths):
-    result = {"backend": False, "frontend": False, "docker": False, "assets": False}
+    result = {"backend": False, "frontend": False, "docker": False, "assets": False,
+              "tools_hmac_gate": False, "match_center_backup": False}
     for path in paths:
         safe_path(path)
         if path.startswith(("server/", "db/")):
             result["backend"] = True
         elif path.startswith("web/"):
             result["frontend"] = True
+        elif path.startswith("infra/tools-hmac-gate/"):
+            result["tools_hmac_gate"] = True
+        elif path.startswith("deploy/fc27-match-center/backup-sync"):
+            result["match_center_backup"] = True
+        elif path.startswith(("infra/tools-hmac-tunnel/", "deploy/fc27-match-center/")):
+            # Standalone host templates are not inputs of the Docker image.
+            pass
         elif path == "Dockerfile" or path == ".dockerignore" or path.startswith("deploy/"):
             result["docker"] = True
         elif path.startswith(("runtime/", "static/")):
@@ -291,6 +299,8 @@ def ci(root, base, head):
         run([executable("go"), "test", "./..."], root / "server", capture=False)
     if scope["frontend"]:
         frontend_build(root)
+    if scope["tools_hmac_gate"]:
+        run([executable("node"), "--test"], root / "infra" / "tools-hmac-gate", capture=False)
     if scope["docker"]:
         docker = executable("docker")
         run([docker, "info"], root)

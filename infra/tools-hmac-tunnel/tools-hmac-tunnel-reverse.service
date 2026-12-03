@@ -1,0 +1,18 @@
+[Unit]
+Description=Tools Admin SSH tunnel (reverse)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=tools-hmac-tunnel
+ExecStart=/usr/bin/ssh -F /dev/null -NT -o BatchMode=yes -o IdentitiesOnly=yes -o IdentityAgent=none -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/etc/tools-hmac-tunnel/known_hosts -o GlobalKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -i /etc/tools-hmac-tunnel/id_ed25519 -R 127.0.0.1:18912:127.0.0.1:18912 tools-hmac-forward@ssh-peer.example.invalid
+Restart=always
+RestartSec=5s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+
+[Install]
+WantedBy=multi-user.target
