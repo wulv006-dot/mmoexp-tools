@@ -168,6 +168,11 @@ function withSlot(fn, low) {
 }
 
 function upstream(rawUrl, opts) {
+  /* site.web.api.espn.com answers 403 to some datacenter ranges (seen from the
+     production host) while site.api.espn.com serves the identical v2 feed.
+     Server-side fetches always use the latter, and so do proxied browser calls,
+     which also keeps one cache key per payload. */
+  rawUrl = String(rawUrl).replace(/^https:\/\/site\.web\.api\.espn\.com\//, 'https://site.api.espn.com/');
   const low = !!(opts && opts.low);
   /* The client stamps `_nc=<ms>` on every retry and on every live poll to
      force a fresh answer. That parameter must not split the cache: keyed on

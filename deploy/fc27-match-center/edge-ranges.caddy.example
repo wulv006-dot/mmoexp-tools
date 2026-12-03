@@ -1,0 +1,2 @@
+# Cloudflare edge ranges: https://www.cloudflare.com/ips-v4 and ips-v6. Refresh when Cloudflare publishes changes.
+remote_ip 192.0.2.0/24 2001:db8::/32

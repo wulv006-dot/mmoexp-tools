@@ -1,9 +1,28 @@
 @mcPublicRoot path /tools/fc27/match-center
-redir @mcPublicRoot /tools/fc27/match-center/ 308
+# The edge in front of this origin drops 3xx responses on this path (seen as an
+# empty 200), so the bare prefix answers 200 with a refresh to the canonical URL.
+handle @mcPublicRoot {
+    header Content-Type "text/html; charset=utf-8"
+    header Cache-Control "no-store"
+    respond `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/tools/fc27/match-center/"><link rel="canonical" href="https://www.mmoexp.com/tools/fc27/match-center/"><title>FC27 Match Center</title></head><body><a href="/tools/fc27/match-center/">Open FC27 Match Center</a></body></html>` 200
+}
 
 @mcPublicAdmin path /mc-admin /mc-admin/* /tools/fc27/match-center/admin /tools/fc27/match-center/admin/* /tools/fc27/match-center/api/admin /tools/fc27/match-center/api/admin/* /tools/fc27/match-center/mc-admin /tools/fc27/match-center/mc-admin/* /tools/fc27/match-center/ops-4f81c2 /tools/fc27/match-center/ops-4f81c2/* /tools/fc27/match-center/api/arena/admin /tools/fc27/match-center/api/arena/admin/* /tools/fc27/match-center/api/rpc/admin_* /tools/fc27/match-center/api/mail /tools/fc27/match-center/api/mail/*
 respond @mcPublicAdmin 404
 
+# Cloudflare connects to this origin directly. Only for peers inside the edge
+# ranges is CF-Connecting-IP trusted; it is set by the edge and cannot be supplied
+# by the client through it. All other peers use the TCP address.
+@mcViaEdge {
+    path /tools/fc27/match-center/*
+    import /etc/caddy/fc27-match-center/edge-ranges.caddy
+}
+handle @mcViaEdge {
+    reverse_proxy 127.0.0.1:18787 {
+        header_up X-MC-Client-IP {http.request.header.CF-Connecting-IP}
+        flush_interval -1
+    }
+}
 handle /tools/fc27/match-center/* {
     reverse_proxy 127.0.0.1:18787 {
         header_up X-MC-Client-IP {http.request.remote.host}
