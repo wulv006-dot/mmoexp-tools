@@ -1421,17 +1421,17 @@
       const id=account.id||'new';
       form.innerHTML=window.mcMarkup('<label for="admin-name-'+id+'">Username</label><input class="inp" id="admin-name-'+id+'" name="username" required spellcheck="false" autocomplete="username">'+
        '<label for="admin-password-'+id+'">New password</label><input class="inp" id="admin-password-'+id+'" name="password" type="password" minlength="12" autocomplete="new-password" '+(!account.id?'required':'')+'>'+
-       '<label>Role <select name="role"><option value="operator">Operator</option><option value="owner">Owner</option></select></label>'+
+       '<label>Role <select name="adminRole"><option value="operator">Operator</option><option value="owner">Owner</option></select></label>'+
        '<label><input type="checkbox" name="active"> Active</label><button type="submit" class="btn">Save</button><p role="status"></p>');
       form.elements.username.value=account.username||'';
-      form.elements.role.value=account.role||'operator';
+      form.elements.adminRole.value=account.role||'operator';
       form.elements.active.checked=account.active??true;
       form.onsubmit=async(event)=>{
        event.preventDefault();const button=form.querySelector('button'),status=form.querySelector('[role=status]');
        button.disabled=true;
        try{
         const fields=form.elements;
-        await A.saveAdmin({id:account.id,expectedVersion:account.authVersion,username:fields.username.value,role:fields.role.value,
+        await A.saveAdmin({id:account.id,expectedVersion:account.authVersion,username:fields.username.value,role:fields.adminRole.value,
           active:fields.active.checked,password:fields.password.value||undefined});
         if(account.id===me.id){await AdminAuth.verify();}else await vAdmins(box);
        }catch(error){status.textContent=error.message;}
