@@ -2,6 +2,7 @@
 const {fail}=require('./http-security');
 const {validGrantEmail,validJobId}=require('./gateway-policy');
 const hour=3600000;
+const reviewInterval=6*hour;
 const watchPeriod=7*24*hour;
 function createAutomation(S,wallet,{now=Date.now,issuer,uidLimit=Number(process.env.MC_UID_DAILY_LIMIT||3),templateLimit=Number(process.env.MC_TEMPLATE_DAILY_LIMIT||20)}={}){
  if(![uidLimit,templateLimit].every(n=>Number.isSafeInteger(n)&&n>0)) throw Error('invalid_coupon_limit');
@@ -75,7 +76,8 @@ function createAutomation(S,wallet,{now=Date.now,issuer,uidLimit=Number(process.
     S.q.run('UPDATE arena_coupon_dispatch SET next_at=? WHERE order_id=?',now()+30000,o.orderId);
     return false;
    }
-   const next=state==='pending'||issue?now()+30000:state==='submitting'?now()+105000:0;
+   const next=state==='hold_pending_register'?now()+reviewInterval:
+    state==='pending'||issue&&job?now()+30000:state==='submitting'?now()+105000:0;
    S.q.run(`INSERT INTO arena_coupon_dispatch(order_id,batch,state,job_id,coupon_id,reason,next_at,uncertain_at,job_receipt_issue)
     VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(order_id) DO UPDATE SET state=excluded.state,
     job_id=COALESCE(job_id,excluded.job_id),coupon_id=excluded.coupon_id,reason=excluded.reason,next_at=excluded.next_at,
@@ -128,15 +130,26 @@ function createAutomation(S,wallet,{now=Date.now,issuer,uidLimit=Number(process.
   }
   catch{write(o,{state:'uncertain',reason:'submission_unconfirmed'},'submitting');}
  }
+ async function reviewPendingRegistration(o,row){
+  let result;
+  try{result=await issuer.lookup(o,row.batch);}catch{}
+  if(result?.state==='issued') write(o,result,row.state);
+  else S.q.run("UPDATE arena_coupon_dispatch SET next_at=? WHERE order_id=? AND state='hold_pending_register'",
+   now()+reviewInterval,row.order_id);
+ }
  async function run(){
   if(running||!issuer) return;
   running=true;
   try{
    const list=S.q.all(`SELECT o.id FROM arena_orders o JOIN mc_coupon_limits l ON l.order_id=o.id
     LEFT JOIN arena_coupon_dispatch d ON d.order_id=o.id WHERE o.status='pending'
-    AND (d.state IS NULL OR ((d.state IN ('pending','submitting') OR (d.state='uncertain' AND d.job_receipt_issue IS NOT NULL))
+    AND (d.state IS NULL OR ((d.state IN ('pending','submitting') OR
+     (d.state='uncertain' AND d.job_receipt_issue IS NOT NULL AND d.job_id IS NOT NULL))
     AND d.next_at<=?)) ORDER BY o.created_at LIMIT 10`,now());
    for(const {id} of list) await process(order(id),get(id));
+   const held=S.q.all(`SELECT d.* FROM arena_coupon_dispatch d JOIN arena_orders o ON o.id=d.order_id
+    WHERE o.status='pending' AND d.state='hold_pending_register' AND d.next_at<=? ORDER BY d.next_at LIMIT 10`,now());
+   for(const row of held) await reviewPendingRegistration(order(row.order_id),row);
    const watches=S.q.all(`SELECT * FROM arena_coupon_dispatch WHERE state='refunded'
     AND refunded_at IS NOT NULL AND late_coupon_id IS NULL AND next_at>0 AND next_at<=?
     ORDER BY next_at LIMIT 10`,now());
@@ -201,13 +214,15 @@ function createAutomation(S,wallet,{now=Date.now,issuer,uidLimit=Number(process.
    return {state:current.job_receipt_issue?'uncertain':result.state,refundEligible:refundEligible(current)};
   });
  }
- async function refund(id,note,ensureOwner,cancellationEvidence){
+ function notePendingRegistration(id,note){
+  if(get(id)?.state!=='hold_pending_register') throw fail('order_changed',409);
+  if(typeof note!=='string'||!note.trim()||note.length>500) throw fail('invalid_note',400);
+  S.audit('coupon.pending_register_note',{orderId:id,note:note.trim()});
+  return {ok:true};
+ }
+ async function refund(id,note,ensureOwner){
   ensureOwner();
   const before=get(id);
-  const cancelled=before?.state==='hold_pending_register';
-  if(cancelled&&(typeof cancellationEvidence!=='string'||!cancellationEvidence.trim()||cancellationEvidence.length>500)) {
-   throw fail('cancellation_evidence_required',409);
-  }
   const verified=before?.state==='uncertain';
   if(verified){
    if(!issuer||!refundEligible(before)||typeof note!=='string'||!note.trim()) throw fail('refund_not_permitted',409);
@@ -225,16 +240,15 @@ function createAutomation(S,wallet,{now=Date.now,issuer,uidLimit=Number(process.
   return S.tx(()=>{
    ensureOwner();
    const row=get(id);
-   if(!row||row.state!==before.state||row.job_receipt_issue||(!verified&&!cancelled&&!['precheck_paused','failed_refundable'].includes(row.state))||
+   if(!row||row.state!==before.state||row.job_receipt_issue||(!verified&&!['precheck_paused','failed_refundable'].includes(row.state))||
     (verified&&(!refundEligible(row)||row.first_empty_at!==before.first_empty_at||row.last_empty_at!==before.last_empty_at))) {
     throw fail('refund_not_permitted',409);
    }
    wallet.refundCoupon(id);
-   const watch=cancelled||row.uncertain_at!==null;
+   const watch=row.uncertain_at!==null;
    S.q.run("UPDATE arena_coupon_dispatch SET state='refunded',refunded_at=?,next_at=? WHERE order_id=?",
     watch?now():null,watch?now()+6*hour:0,id);
-   S.audit('coupon.refunded',{orderId:id,note:String(note||'').slice(0,500),
-    ...(cancelled?{cancellationEvidence:cancellationEvidence.trim()}: {})});
+   S.audit('coupon.refunded',{orderId:id,note:String(note||'').slice(0,500)});
    return {ok:true};
   });
  }
@@ -248,6 +262,6 @@ function createAutomation(S,wallet,{now=Date.now,issuer,uidLimit=Number(process.
    .map(row=>({...row,refundEligible:refundEligible(row)}));
   return {configured:!!issuer,enabled:enabled(),running,jobs};
  }
- return {run,reserve,reconcile,refund,setEnabled,status};
+ return {run,reserve,reconcile,refund,notePendingRegistration,setEnabled,status};
 }
 module.exports={createAutomation};

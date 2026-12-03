@@ -27,11 +27,11 @@ function createGateway({secretFile=process.env.MC_GATEWAY_SECRET_FILE,caller=pro
    const result=await response.json().catch(()=>null);
    const outerJob=receiptJob(result), innerJob=receiptJob(result?.data);
    const job=outerJob&&innerJob&&outerJob!==innerJob?'!unqueryable':innerJob??outerJob;
-   if(submission==='not_submitted'&&!job&&!result?.data) return {submission};
+   if(submission==='not_submitted'&&!job&&!result?.data) return {submission,envelope:result};
    if(submission!=='submitted'||!response.ok||result?.code!==1||!result.data||typeof result.data!=='object') {
-    return {submission:'unknown',job,data:result?.data};
+    return {submission:'unknown',job,data:result?.data,envelope:result};
    }
-   return {submission,data:result.data,job};
+   return {submission,data:result.data,job,envelope:result};
   }
   if(path===jobPath) return {envelope:await response.json(),httpOk:response.ok};
   if(!response.ok) throw Error('gateway_http_'+response.status);

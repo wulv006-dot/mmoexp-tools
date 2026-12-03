@@ -41,21 +41,21 @@ section.insertAdjacentHTML('beforeend',window.mcMarkup(queue(d)));bindLinks(sect
    host.innerHTML=window.mcMarkup(cards(d)+queue(d)+'<h3>服务与备份</h3><p><span class="ops-badge '+(b.lastError||b.stale?'is-danger':b.enabled?'is-ok':'is-warning')+'">'+(b.lastError?'备份失败':b.stale?'备份未按期完成':b.enabled?'备份正常':'自动备份未启用')+'</span> '+(b.running?'正在备份 · ':'')+'最近成功：'+esc(time(b.lastSuccess))+'</p><p class="ops-muted">备份周期 '+esc(b.intervalHours||'—')+' 小时。失败时检查磁盘空间、目录权限和服务日志；此处不会覆盖或恢复数据。</p><h3>赛事结算</h3><p>最近完成：'+esc(time(w.lastFinishedAt))+' · '+(w.running?'正在检查':'等待下一轮')+'</p>'+(w.lastError?'<p class="ops-badge is-danger">'+esc(w.lastError)+'</p>':'')+'<p>异常 '+d.settlement.total+' 条（最多展示 200 条）；延期或赛果不可用时继续等待，不自动猜定结果。</p>'+table(['账户','比赛','原因','失败次数','最后核对','操作'],d.settlement.anomalies.map(p=>[p.email,p.label||p.id,p.reason,p.failures,time(p.checkedAt),{html:p.review?'<button class="btn sm" data-review-owner="'+esc(p.owner)+'" data-review-match="'+esc(p.id)+'">核对处理</button>':'—'}]))+'<h3>最近核对处理</h3>'+table(['账户','比赛 / 版本','实际调整','豁免差额','处理人','原因','处理时间'],(d.settlement.recentReviews||[]).map(r=>[r.email,(r.label||r.id)+' / #'+r.revision,r.appliedCoins+' 币 / '+r.appliedTickets+' 券',r.waivedCoins+' 币 / '+r.waivedTickets+' 券',r.actorName||r.actor||'—',r.reason,time(r.at)]))+'<h3>优惠券发放</h3><p>'+ (d.automation.enabled?'发券已启用':'发券已暂停') +'</p>'+
    (g.Api.session?.admin.role==='owner'?'<button class="btn" data-control="'+(!d.automation.enabled)+'">'+(d.automation.enabled?'暂停发券':'启用发券')+'</button>':'')+
    table(['订单','状态','原因','操作'],d.automation.jobs.map(j=>[j.order_id,j.state,['job_unqueryable','job_read_unconfirmed'].includes(j.reason)?'任务不可查询 · 请站长人工处理':j.reason||'—',{html:
-    (j.job_receipt_issue?'<span class="ops-badge is-danger" role="alert">无法确认发券任务回执 · 请站长核对原任务</span> ':'')+
+    (j.job_receipt_issue?'<span class="ops-badge is-danger" role="alert">无法确认发券任务回执 · 请站长核对'+(j.job_id?'原任务':'原批次')+'</span> ':'')+
     (j.late_coupon_id?'<span class="ops-badge is-danger" role="alert">退款后到账 · 请站长处理</span> ':'')+
     (j.watch_alert&&j.watch_alert!=='issued_after_refund'?'<span class="ops-badge is-danger" role="alert">'+esc(({refund_watch_duplicate_batch:'退款后同批次出现多条记录',refund_watch_expired:'7 天复查期满未完成',refund_watch_incomplete:'7 天复查最终核查未确认'})[j.watch_alert]||'退款后到账')+' · 请站长处理</span> ':'')+
     (j.state==='uncertain'&&j.reason!=='job_unqueryable'&&(!['job_read_unconfirmed','job_receipt_unbound'].includes(j.reason)||g.Api.session?.admin.role==='owner')?'<button class="btn sm" data-reconcile="'+esc(j.order_id)+'">核对</button> ':'')+
-    (j.state==='hold_pending_register'&&g.Api.session?.admin.role==='owner'?'<button class="btn sm" data-refund="'+esc(j.order_id)+'" data-cancelled-queue>凭取消凭证退款</button> ':'')+
+    (j.state==='hold_pending_register'?'<span class="ops-badge is-warning">主站等待注册，系统继续复查。此状态不可退款。</span> '+
+     (g.Api.session?.admin.role==='owner'?'<button class="btn sm" data-note="'+esc(j.order_id)+'">追加备注</button> ':''):'')+
     (g.Api.session?.admin.role==='owner'&&(['precheck_paused','failed_refundable'].includes(j.state)||j.state==='uncertain'&&j.refundEligible)?'<button class="btn sm" data-refund="'+esc(j.order_id)+'">'+(j.state==='uncertain'?'核对后退款':'退回积分')+'</button>':j.state==='uncertain'?'<button class="btn sm" disabled>核对后退款</button>':'')
    }])));bindLinks(host);message.textContent='更新于 '+time(d.checkedAt)+' · 订单超时提醒阈值 '+d.orders.overdueHours+' 小时';
   }catch(e){message.textContent='监控读取失败：'+e.message+'。以上为上次成功读取的数据，请稍后刷新。';}finally{loading=false;}}
-  box.querySelector('[data-monitor-refresh]').onclick=load;host.onclick=async e=>{const review=e.target.closest('[data-review-owner]');if(review){await g.ResultReview.open(review.dataset.reviewOwner,review.dataset.reviewMatch,{onResolved:load});return;}const b=e.target.closest('[data-control],[data-reconcile],[data-refund]');if(!b)return;
-   const operation=b.dataset.control!==undefined?'control':b.dataset.refund?'refund':'reconcile';
-   const cancelledQueue=b.hasAttribute('data-cancelled-queue');
-   const note=operation==='refund'?prompt(cancelledQueue?'请填写主站已取消该排队的凭证说明':'请填写退款核查说明'):'';
-   if(operation==='refund'&&note===null)return;
+  box.querySelector('[data-monitor-refresh]').onclick=load;host.onclick=async e=>{const review=e.target.closest('[data-review-owner]');if(review){await g.ResultReview.open(review.dataset.reviewOwner,review.dataset.reviewMatch,{onResolved:load});return;}const b=e.target.closest('[data-control],[data-reconcile],[data-refund],[data-note]');if(!b)return;
+   const operation=b.dataset.control!==undefined?'control':b.dataset.refund?'refund':b.dataset.note?'note':'reconcile';
+   const note=operation==='refund'?prompt('请填写退款核查说明'):operation==='note'?prompt('请填写审计备注'):'';
+   if(note===null)return;
    b.disabled=true;
-   try{const result=await g.ServerArenaAdmin.api('automation',{operation,enabled:b.dataset.control==='true',orderId:b.dataset.refund||b.dataset.reconcile,note,cancellationEvidence:cancelledQueue?note:undefined});await load();if(result.state)message.textContent=result.state;}
+   try{const result=await g.ServerArenaAdmin.api('automation',{operation,enabled:b.dataset.control==='true',orderId:b.dataset.refund||b.dataset.reconcile||b.dataset.note,note});await load();if(result.state)message.textContent=result.state;else if(operation==='note')message.textContent='备注已记录。';}
    catch(error){message.textContent=error.message;b.disabled=false;}
   };
   await load();const timer=setInterval(()=>{if(!host.isConnected){clearInterval(timer);return;}if(!document.hidden)load();},30000);

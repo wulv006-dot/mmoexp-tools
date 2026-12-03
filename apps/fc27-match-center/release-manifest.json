@@ -18,7 +18,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "4e067473fed10c265a7534fe5d0cff47b2539a57f41c6a06c835a03d9d910857"
+      "sha256": "b5b9938c85ab84c6d328e7299399dc106b0eafd58c35bf982755e9bfe3786da1"
     },
     {
       "path": "local/admin-session.js",
@@ -38,7 +38,7 @@
     },
     {
       "path": "local/automation.js",
-      "sha256": "e396e96eb693dddff4b78500d5d046d101b8e67d6b17f2b868c0b09cf012f0bc"
+      "sha256": "db5ef08ebbb12cfc72c493c8909af59ef79bfd9f1f2af7b587b25678c12b5a20"
     },
     {
       "path": "local/backup-worker.js",
@@ -58,7 +58,7 @@
     },
     {
       "path": "local/gateway-client.js",
-      "sha256": "3f9e46bc71953e3145ab2d86844c3e7fb884091ce1f0670a5f2ae3d7c16c22dc"
+      "sha256": "5312314fdad4fe0a0a7a132eef893961299b9fa52328e32f274d4eb9e52c3e7c"
     },
     {
       "path": "local/gateway-policy.js",
@@ -86,7 +86,7 @@
     },
     {
       "path": "local/mmoexp-issuer.js",
-      "sha256": "f12ea0fefe08d4f5d4331b3a1825613f9c207400e38f2d3c2abea16422793b6b"
+      "sha256": "e7ad9b6941b9d8b8cd9f613de46bfd9a429b8d2d4bba9fb4dfb182e00f76bafe"
     },
     {
       "path": "local/mmoexp-provider.js",
@@ -126,7 +126,7 @@
     },
     {
       "path": "local/wallet.js",
-      "sha256": "9a773093b59ec2fd7f6f2f46877722f939ba86ed0cb829b353d3790083647473"
+      "sha256": "f0111fad90e186c0e2a493ec7df26af00108c8a97d32c167d60a220e9436815e"
     },
     {
       "path": "web/account.html",
@@ -862,7 +862,7 @@
     },
     {
       "path": "admin/assets/operations.js",
-      "sha256": "c49fca29fd2a18a06ef00f89c985a45299d6f98fa2b3822bec20f17667b4ff71"
+      "sha256": "bcf2b4c3399482da9c6d9259a7f95bd39953e6f181289ac8de6db79986715003"
     },
     {
       "path": "admin/assets/points-report.js",
@@ -1014,7 +1014,7 @@
     },
     {
       "path": "scripts/test-coupon-receipts.cjs",
-      "sha256": "e765378118539b1e5eb213e4bfca01793e3367e1321e59d99f70648b2b2eb0c8"
+      "sha256": "1bac489e2d8b73fcd27aafd41f65df3fb846079d9488f23d5faafaead980bcd9"
     },
     {
       "path": "scripts/test-disrupted-matches.cjs",
@@ -1050,7 +1050,7 @@
     },
     {
       "path": "scripts/test-match-center.cjs",
-      "sha256": "6e59a64dd551a4e2bdd16a567b4e83564d89b944d719db4c7d71da259bb6537a"
+      "sha256": "6bf4e3e0b1b63001a8b1a17f5a45833e525fcea15b545e373d7696030891a8c7"
     },
     {
       "path": "scripts/test-operations.cjs",

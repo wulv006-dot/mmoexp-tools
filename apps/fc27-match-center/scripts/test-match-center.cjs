@@ -267,10 +267,14 @@ test('public and admin listeners with simulated MMOEXP and gateway',async t=>{
   assert.equal(posts,prior+(mode==='drift'?0:1));
   if(mode==='pending_register'){
    heldOrder=lastOrder;
+   const heldBalance=(await publicApi('arena/state')).data.state.balance;
    assert.equal((await adminApi('arena/admin/automation',{operation:'refund',orderId:lastOrder,note:'Generic refund note'})).status,409);
    assert.equal((await adminApi('arena/admin/automation',{operation:'reconcile',orderId:lastOrder})).status,409);
-   assert.equal((await adminApi('arena/admin/automation',{operation:'refund',orderId:lastOrder,cancellationEvidence:'Fixture main-site queue cancellation #1'})).status,200);
-   await settled(lastOrder,'refunded');
+   assert.equal((await adminApi('arena/admin/automation',{operation:'refund',orderId:lastOrder,cancellationEvidence:'Fixture main-site queue cancellation #1'})).status,409);
+   assert.equal((await adminApi('arena/admin/automation',{operation:'note',orderId:lastOrder,note:'Waiting for registration'})).status,200);
+   assert.equal(S.q.get("SELECT count(*) n FROM admin_audit WHERE action='coupon.pending_register_note'").n,1);
+   assert.equal((await publicApi('arena/state')).data.state.balance,heldBalance);
+   await settled(lastOrder,'hold_pending_register');
    assert.ok(S.q.get('SELECT next_at FROM arena_coupon_dispatch WHERE order_id=?',lastOrder).next_at>time);
   }
   if(mode==='job-conflict'||mode==='job-too-long'){
@@ -376,7 +380,8 @@ test('public and admin listeners with simulated MMOEXP and gateway',async t=>{
  await app.wallet.automation.run();
  assert.equal(S.q.get('SELECT late_coupon_id FROM arena_coupon_dispatch WHERE order_id=?',lastOrder).late_coupon_id,'41');
  assert.equal(S.q.get("SELECT count(*) n FROM admin_audit WHERE action='coupon.issued_after_refund'").n,1);
- const finalBalance=1000-(cases.length+1-3)*reward.cost;
+ const refundedOrder=lastOrder;
+ const finalBalance=1000-(cases.length+1-2)*reward.cost;
  assert.equal((await publicApi('arena/state')).data.state.balance,finalBalance);
  lastOrder=immediateCheckOrder;
  lookupShape='list';
@@ -397,7 +402,11 @@ test('public and admin listeners with simulated MMOEXP and gateway',async t=>{
   headers:{Origin:H.adminOrigin,'X-Admin-CSRF':operator.data.csrf}
  });
  assert.equal(forbidden.status,403);
- const heldWatch=S.q.get('SELECT refunded_at FROM arena_coupon_dispatch WHERE order_id=?',heldOrder);
+ const forbiddenNote=await request(adminBase+'/api/arena/admin/automation',{
+  body:{operation:'note',orderId:heldOrder,note:'Operator attempted note'},cookie:getCookie(operator),
+  headers:{Origin:H.adminOrigin,'X-Admin-CSRF':operator.data.csrf}
+ });
+ assert.equal(forbiddenNote.status,403);
  visibility='issued';
  assert.equal((await refund('The original batch was empty twice')).status,409);
  await settled(lastOrder,'issued');
@@ -435,13 +444,25 @@ test('public and admin listeners with simulated MMOEXP and gateway',async t=>{
  await settled(nextDay.orderId,'issued');
  assert.equal(S.q.get("SELECT count(*) n FROM mc_checkin_days WHERE uid='101'").n,3);
  assert.equal((await publicApi('arena/state')).data.state.balance,finalBalance);
- const watchEnd=heldWatch.refunded_at+7*24*hour;
- S.q.run('UPDATE arena_coupon_dispatch SET next_at=? WHERE order_id=?',watchEnd,heldOrder);
+ const {refunded_at}=S.q.get('SELECT refunded_at FROM arena_coupon_dispatch WHERE order_id=?',refundedOrder);
+ const watchEnd=refunded_at+7*24*hour;
+ // Exercise the final scheduled check when no late coupon was found earlier.
+ S.q.run('UPDATE arena_coupon_dispatch SET next_at=?,late_coupon_id=NULL,watch_alert=NULL WHERE order_id=?',watchEnd,refundedOrder);
  time=watchEnd;lookupShape='bad-total';
  await app.wallet.automation.run();
- assert.equal(S.q.get('SELECT watch_alert FROM arena_coupon_dispatch WHERE order_id=?',heldOrder).watch_alert,'refund_watch_incomplete');
+ assert.equal(S.q.get('SELECT watch_alert FROM arena_coupon_dispatch WHERE order_id=?',refundedOrder).watch_alert,'refund_watch_incomplete');
  assert.equal(S.q.get("SELECT count(*) n FROM admin_audit WHERE action='coupon.refund_watch_incomplete'").n,1);
+ const held=S.q.get('SELECT state,next_at FROM arena_coupon_dispatch WHERE order_id=?',heldOrder);
+ assert.equal(held.state,'hold_pending_register');
+ assert.equal(held.next_at,time+6*hour);
  lookupShape='list';
+ currentBatch='MC_'+heldOrder;visibility='issued';
+ time=held.next_at-1;
+ await app.wallet.automation.run();
+ await settled(heldOrder,'hold_pending_register');
+ time++;
+ await app.wallet.automation.run();
+ await settled(heldOrder,'issued');
  const signedOut=await publicApi('auth/logout',{});
  assert.equal(signedOut.status,200);
  const afterLogout=await publicApi('auth/me',undefined,{cookie:''});

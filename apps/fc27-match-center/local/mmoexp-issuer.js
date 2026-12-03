@@ -72,19 +72,20 @@ function createMmoexpIssuer(gateway,now=Date.now){
    data.rows.some(row=>row?.member_coupon_id&&!['0',0].includes(row.member_coupon_id)));
  }
  async function issue(order,batch){
-  const {submission,data,job=receiptJob(data)}=await gateway.grant({templateId:Number(order.templateId),batch,email:order.recipientEmail});
+  const {submission,data,job=receiptJob(data),envelope}=await gateway.grant({templateId:Number(order.templateId),batch,email:order.recipientEmail});
   if(job&&!validJobId(job)) return {state:'uncertain',job,reason:'job_unqueryable'};
+  const {conflict,evidence}=receiptBinding(envelope,data,batch,job);
+  if(conflict) return {state:'uncertain',reason:'grant_receipt_unbound',jobReceiptIssue:{binding:'conflict',fields:evidence}};
   if(submission==='not_submitted') return {state:'precheck_paused',reason:'gateway_not_submitted'};
   if(submission!=='submitted'||job&&job!==receiptJob(data)) {
    return {state:'uncertain',job,reason:possibleGrant(data)?'possible_grant':'submission_unconfirmed'};
   }
   return resolve(data,order,batch);
  }
- async function poll(order,batch,job){
-  const {envelope,httpOk}=await gateway.job(job);
+ function receiptBinding(envelope,data,batch,job){
   const evidence={};
   let jobMatches=false,conflict=false;
-  for(const [layer,payload] of [['outer',envelope],['inner',envelope?.data]]){
+  for(const [layer,payload] of [['outer',envelope],['inner',data]]){
    for(const [field,expected] of [['job_id',job],['batch_no',batch]]){
     if(!payload||!Object.hasOwn(payload,field)) continue;
     const value=payload[field];
@@ -96,6 +97,11 @@ function createMmoexpIssuer(gateway,now=Date.now){
      {mismatchSha256:createHash('sha256').update(String(value)).digest('hex')}:{invalid:true};
    }
   }
+  return {conflict,jobMatches,evidence};
+ }
+ async function poll(order,batch,job){
+  const {envelope,httpOk}=await gateway.job(job);
+  const {conflict,jobMatches,evidence}=receiptBinding(envelope,envelope?.data,batch,job);
   if(conflict||!jobMatches) return {state:'uncertain',job,reason:'job_receipt_unbound',
    jobReceiptIssue:{binding:conflict?'conflict':'job_id_missing',fields:evidence}};
   if(!httpOk||envelope?.code!==1||!envelope.data||typeof envelope.data!=='object') {

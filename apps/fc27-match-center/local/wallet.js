@@ -183,7 +183,9 @@ function createWallet(S,auth,options={}){
      if(body.operation==='reconcile'){
       result=await automation.reconcile(String(body.orderId||''),authorize().role==='owner'?()=>authorize(true):null);
      }else if(body.operation==='refund'){
-      result=await automation.refund(String(body.orderId||''),body.note,()=>authorize(true),body.cancellationEvidence);
+      result=await automation.refund(String(body.orderId||''),body.note,()=>authorize(true));
+     }else if(body.operation==='note'){
+      authorize(true);result=automation.notePendingRegistration(String(body.orderId||''),body.note);
      }else if(body.operation==='control'){
       authorize(true);automation.setEnabled(body.enabled);result=automation.status();
      }else if(!body.operation||body.operation==='status') result=automation.status();

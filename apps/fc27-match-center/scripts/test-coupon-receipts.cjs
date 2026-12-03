@@ -59,13 +59,44 @@ test('720 receipt combinations preserve possible grants and never resubmit',asyn
   if(job_id!==undefined) assert.ok(dispatch.job_id,orderId);
   if(job_id!==undefined||outcome?.success||outcome?.pending_register||outcome?.mode==='async'){
    // The immediate path and the matured no-job path must both refuse.
-   await assert.rejects(worker.refund(orderId,'Fixture note',()=>{}),/refund_not_permitted|cancellation_evidence_required/);
+   await assert.rejects(worker.refund(orderId,'Fixture note',()=>{}),/refund_not_permitted/);
    S.q.run('UPDATE arena_coupon_dispatch SET submitted_at=?,first_empty_at=?,last_empty_at=? WHERE order_id=?',
     time-25*3600000,time-2*3600000,time-3600000,orderId);
-   await assert.rejects(worker.refund(orderId,'Fixture note',()=>{}),/refund_not_permitted|cancellation_evidence_required/);
+   await assert.rejects(worker.refund(orderId,'Fixture note',()=>{}),/refund_not_permitted/);
   }
  }
  assert.equal(count,720);
+});
+
+test('initial grant rejects an outer batch conflict for success, failure and queue receipts',async t=>{
+ const temp=fs.mkdtempSync(path.join(os.tmpdir(),'mc-grant-binding-'));
+ t.after(()=>fs.rmSync(temp,{recursive:true,force:true}));
+ const secretFile=path.join(temp,'caller-key');
+ fs.writeFileSync(secretFile,'x'.repeat(64),{mode:0o600});
+ const order={recipientEmail:'fixture@example.test',recipient_uid:'101',templateId:7};
+ const batch='MC_fixture';
+ let envelope;
+ const gateway=createGateway({secretFile,fetcher:async(_,init)=>init.method==='POST'
+  ?Response.json(envelope,{headers:{'x-gate-submission':'submitted'}})
+  :Response.json({code:1,data:{rows:[{id:42,member_id:101,coupon_id:7,grant_batch_no:batch}],total:1}})});
+ const issuer=createMmoexpIssuer(gateway);
+ const row={email:order.recipientEmail};
+ for(const [outcome,expected] of [
+  [{success:1,rows:[{...row,member_coupon_id:42}]},'issued'],
+  [{success:0,failed:1,rows:[row]},'failed_refundable'],
+  [{mode:'async',job_id:'fixture_job'},'pending']
+ ]){
+  envelope={code:1,batch_no:batch,data:outcome};
+  assert.equal((await issuer.issue(order,batch)).state,expected);
+  envelope.batch_no='MC_other';
+  const conflict=await issuer.issue(order,batch);
+  assert.equal(conflict.state,'uncertain',expected);
+  assert.equal(conflict.jobReceiptIssue.binding,'conflict');
+  envelope={code:1,batch_no:batch,data:{...outcome,batch_no:'MC_other'}};
+  assert.equal((await issuer.issue(order,batch)).state,'uncertain',expected);
+ }
+ envelope={code:1,job_id:'other_job',data:{mode:'async',job_id:'fixture_job'}};
+ assert.deepEqual(await issuer.issue(order,batch),{state:'uncertain',reason:'job_unqueryable',job:'!unqueryable'});
 });
 
 test('total accepts only integers or omission',()=>{
