@@ -1,17 +1,3 @@
-/* =========================================================
- *  local/rpc.js — the same RPC surface, served from this machine
- *
- *  Every function here answers one name that used to be a Postgres function
- *  in the cloud database (`public.admin_settle_issue(p_key, …)`). Keeping the
- *  names and the payloads identical means neither client had to change: the
- *  console and the public site still POST to /api/rpc/<fn> and get the same
- *  JSON they always did.
- *
- *  Deriving the behaviour from server-side rules, not from the client, is
- *  deliberate — the 30-minute voting lock, the "one code per fixture", the
- *  winner-by-final-score rule all live here so a tampered page cannot skip
- *  them.
- * ========================================================= */
 'use strict';
 
 const S = require('./store');
@@ -177,6 +163,16 @@ function claimsFromWinners(matchId, code) {
  * ========================================================= */
 const RPC = {};
 
+function adsForRead(ads) {
+ if(!ads||typeof ads!=='object') return null;
+ const normalize=item=>{
+  if(!item||typeof item!=='object') return item;
+  const image=value=>typeof value==='string'?value.replace(/^\/assets\//,'assets/'):value;
+  return {...item,imageUrl:image(item.imageUrl),mobileImageUrl:image(item.mobileImageUrl)};
+ };
+ return Array.isArray(ads)?ads.map(normalize):Object.fromEntries(Object.entries(ads).map(([id,item])=>[id,normalize(item)]));
+}
+
 /* ---------------- public ---------------- */
 RPC.site_config_public = () => {
   const c = configRow();
@@ -185,141 +181,12 @@ RPC.site_config_public = () => {
     version: c.version,
     data: {
       announce: d.announce || {}, vote: d.vote || {}, hero: d.hero || {},
-      footer: d.footer || {}, leagues: d.leagues || [], featuredLeagues: Array.isArray(d.featuredLeagues) ? d.featuredLeagues : null, ads: d.ads || null,
+      footer: d.footer || {}, leagues: d.leagues || [], featuredLeagues: Array.isArray(d.featuredLeagues) ? d.featuredLeagues : null, ads: adsForRead(d.ads),
       theme: d.theme || 'light', pollSec: d.pollSec == null ? 5 : d.pollSec
     }
   };
 };
 
-RPC.vote_tally = (a) => {
-  const ids = Array.isArray(a.p_ids) ? a.p_ids.map(String) : [];
-  if (!ids.length) return [];
-  const marks = ids.map(() => '?').join(',');
-  return S.q.all(
-    'SELECT match_id, SUM(pick = \'h\') AS h, SUM(pick = \'d\') AS d, SUM(pick = \'a\') AS a ' +
-    'FROM match_votes WHERE match_id IN (' + marks + ') GROUP BY match_id', ...ids);
-};
-
-RPC.cast_vote = (a) => {
-  const matchId = String(a.p_match_id || '');
-  const voterId = String(a.p_voter_id || '');
-  const pick = String(a.p_pick || '');
-  if (!['h', 'd', 'a'].includes(pick)) fail('bad_pick');
-  if (voterId.length < 8 || voterId.length > 64) fail('bad_voter_id');
-  if (S.q.get('SELECT 1 AS x FROM blocked_voters WHERE voter_id = ?', voterId)) fail('voter_blocked');
-
-  const cfg = configRow().data || {};
-  if (cfg.vote && cfg.vote.open === false) fail('voting_disabled');
-  if (cfg.vote && cfg.vote.guest === false && !String(a.p_user_id || '').startsWith('u:')) fail('login_required');
-
-  const kick = a.p_kickoff ? new Date(a.p_kickoff) : null;
-  if (kick && !isNaN(kick.getTime()) && kick.getTime() - Date.now() <= 30 * 60e3) fail('voting_closed');
-
-  const settled = S.q.get('SELECT 1 AS x FROM match_votes WHERE match_id = ? AND settled_at IS NOT NULL LIMIT 1', matchId);
-  if (settled) fail('voting_closed');
-
-  /* guest email, validated to a light shape — it is optional, and only a
-     correct pick turns it into a mailed discount code */
-  const email = (function () {
-    const raw = String(a.p_email || '').trim();
-    if (!raw) return null;
-    if (raw.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) return null;
-    return raw;
-  })();
-
-  const t = S.nowISO();
-  const prev = S.q.get('SELECT id FROM match_votes WHERE match_id = ? AND voter_id = ?', matchId, voterId);
-  if (prev) {
-    S.q.run('UPDATE match_votes SET pick = ?, updated_at = ?, league = COALESCE(?, league), ' +
-      'kickoff = COALESCE(?, kickoff), home_name = COALESCE(?, home_name), away_name = COALESCE(?, away_name), ' +
-      'email = COALESCE(?, email) WHERE id = ?',
-      pick, t, a.p_league || null, a.p_kickoff || null, a.p_home_name || null, a.p_away_name || null,
-      email, prev.id);
-  } else {
-    S.q.run('INSERT INTO match_votes (match_id, voter_id, pick, league, kickoff, home_name, away_name, email, created_at, updated_at) ' +
-      'VALUES (?,?,?,?,?,?,?,?,?,?)',
-      matchId, voterId, pick, a.p_league || null, a.p_kickoff || null,
-      a.p_home_name || null, a.p_away_name || null, email, t, t);
-  }
-  const row = S.q.get('SELECT SUM(pick=\'h\') h, SUM(pick=\'d\') d, SUM(pick=\'a\') a, COUNT(*) total ' +
-    'FROM match_votes WHERE match_id = ?', matchId);
-  return { h: Number(row.h || 0), d: Number(row.d || 0), a: Number(row.a || 0), total: Number(row.total || 0) };
-};
-
-/* A visitor leaves an email in the hero box. It is optional and must not
-   gate voting, but the operator asked for it to surface in the console the
-   moment it is typed — before any ballot is cast. So we upsert a profiles row
-   keyed by the email itself (`email:<addr>`); username is the local part so
-   the row reads sensibly. Re-saving the same or a new email on the same
-   device updates the row rather than stacking duplicates. */
-RPC.save_guest_email = (a) => {
-  const raw = String(a.p_email || '').trim();
-  if (raw.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) fail('bad_email');
-  const uid = 'email:' + raw.toLowerCase();
-  const name = raw.slice(0, raw.indexOf('@')) || 'guest';
-  const exists = S.q.get('SELECT user_id FROM profiles WHERE user_id = ?', uid);
-  if (exists) {
-    S.q.run('UPDATE profiles SET email = ?, username = ? WHERE user_id = ?', raw, name, uid);
-  } else {
-    S.q.run('INSERT INTO profiles (user_id, username, email, banned, created_at) VALUES (?,?,?,0,?)',
-      uid, name, raw, S.nowISO());
-  }
-  return { user_id: uid, username: name, email: raw };
-};
-
-RPC.my_record = (a) => {
-  const voter = String(a.p_voter_id || '');
-  if (voter.length < 8) return {};
-  const agg = S.q.get('SELECT COUNT(*) AS pending FROM match_votes WHERE voter_id = ? AND settled_at IS NULL', voter);
-  const done = S.q.get('SELECT SUM(hit = 1) AS wins, SUM(hit = 0) AS losses FROM match_votes ' +
-    'WHERE voter_id = ? AND settled_at IS NOT NULL', voter);
-  return {
-    points: 0, spent: 0, available: 0,
-    wins: Number(done.wins || 0), losses: Number(done.losses || 0),
-    pending: Number(agg.pending || 0), rank: null
-  };
-};
-
-/* every pick this voter has made, newest first, with enough of the fixture
-   to render a row on its own — the nav bar's "My Predictions" drop-down shows
-   the whole history (settled rows carry the verdict), so the client never has
-   to re-fetch team names or scores from ESPN. */
-RPC.my_picks = (a) => {
-  const voter = String(a.p_voter_id || '');
-  if (voter.length < 8) return { picks: [] };
-  const rows = S.q.all(
-    'SELECT match_id, pick, league, kickoff, home_name, away_name, result, hit, settled_at ' +
-    'FROM match_votes WHERE voter_id = ? ORDER BY COALESCE(kickoff, created_at) DESC, id DESC ' +
-    'LIMIT 100', voter);
-  return {
-    picks: rows.map((r) => ({
-      match_id: r.match_id,
-      pick: r.pick,
-      league: r.league || null,
-      kickoff: r.kickoff || null,
-      home: r.home_name || null,
-      away: r.away_name || null,
-      result: r.result || null,
-      hit: r.hit == null ? null : (r.hit === 1 || r.hit === '1' || r.hit === true),
-      settled: !!r.settled_at
-    }))
-  };
-};
-
-RPC.clear_my_votes = (a) => {
-  const voter = String(a.p_voter_id || '');
-  if (voter.length < 8) fail('bad_voter_id');
-  const rows = S.q.all('SELECT id, match_id, kickoff, settled_at FROM match_votes WHERE voter_id = ?', voter);
-  const open = rows.filter((r) => {
-    if (r.settled_at) return false;
-    const k = r.kickoff ? new Date(r.kickoff).getTime() : NaN;
-    return !(isFinite(k) && k - Date.now() <= 30 * 60e3);   /* same lock as voting */
-  });
-  open.forEach((r) => S.q.run('DELETE FROM match_votes WHERE id = ?', r.id));
-  return { deleted: open.length, match_ids: open.map((r) => r.match_id) };
-};
-
-/* ---------------- admin: session / accounts of the console ---------------- */
 RPC.admin_login_log = (a) => {
   need(a.p_key);
   const n = Math.min(Math.max(Number(a.p_limit) || 40, 1), 200);
@@ -580,9 +447,9 @@ RPC.admin_save_ads = (a) => {
     const str = String(value || '').trim();
     if (!str && optional) return '';
     if (str.length > 2048) fail('bad_ad_url');
-    if (allowAssetPath && /^\/assets\/[A-Za-z0-9_./-]+$/.test(str) && !str.split('/').includes('..')) return str;
+    if (allowAssetPath && /^\/?assets\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+$/.test(str) && !str.split('/').some(part => part === '.' || part === '..')) return str.replace(/^\//,'');
     let parsed; try { parsed = new URL(str); } catch (e) { fail('bad_ad_url'); }
-    if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password) fail('bad_ad_url');
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password) fail('bad_ad_url');
     return parsed.href;
   };
   const ads = {};
@@ -894,24 +761,6 @@ RPC.admin_mark_code_emailed = (a) => {
 };
 
 
-
-/* ---------------- sign-in surface of the public site ----------------
-   The hosted build had email-code accounts. Locally there is no mail
-   provider, so these answer honestly (empty) instead of pretending. */
-RPC.my_predictions = () => [];
-RPC.my_codes = () => [];
-RPC.my_profile = () => null;
-RPC.register_profile = (a) => {
-  const uid = String(a.p_user_id || '');
-  const name = String(a.p_username || '').trim();
-  if (!uid || !name) fail('bad_profile');
-  const exists = S.q.get('SELECT 1 AS x FROM profiles WHERE user_id = ?', uid);
-  if (!exists) {
-    S.q.run('INSERT INTO profiles (user_id, username, email, banned, created_at) VALUES (?,?,?,0,?)',
-      uid, name, a.p_email || null, S.nowISO());
-  }
-  return { user_id: uid, username: name, email: a.p_email || null };
-};
 
 /* =========================================================
  *  dispatch

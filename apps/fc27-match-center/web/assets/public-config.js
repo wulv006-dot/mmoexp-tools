@@ -38,6 +38,7 @@
       if(!response.ok)return;
       var config=await response.json();if(!config||!config.data)return;
       P2.Cfg.write(config.version,config.data);paintAnnouncement();
+      global.dispatchEvent(new Event('mc:public-config'));
     }catch(e){/* Retain the last successfully loaded settings while offline. */}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncSettings,{once:true});else syncSettings();

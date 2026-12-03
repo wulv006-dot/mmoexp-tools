@@ -21,6 +21,8 @@ function createIdentity(S,{now=Date.now,provider=createProvider(),pepper=process
    JOIN auth_accounts a ON a.id=s.account_id JOIN auth_external_links l ON l.account_id=a.id AND l.provider='mmoexp'
    WHERE s.token_hash=? AND s.expires_at>?`,key,now());
   const cookie=H.cookie(req,'ba-user-token'), header=req.headers['x-mc-main-token'];
+  if(req.headersDistinct?.['x-mc-main-token']?.length>1) throw H.fail('ambiguous_main_token',400);
+  if(header!==undefined&&!header) throw H.fail('invalid_main_token',400);
   if(cookie&&header&&cookie!==header) throw H.fail('main_token_mismatch',400);
   const token=cookie||header;
   if(!token){
@@ -29,6 +31,10 @@ function createIdentity(S,{now=Date.now,provider=createProvider(),pepper=process
    throw H.fail('login_required',401);
   }
   if(typeof token!=='string'||!/^[!-~]{1,4096}$/.test(token)||/[;,]/.test(token)) throw H.fail('invalid_main_token');
+  if(key&&!row&&fresh){
+   clear(res,key);
+   throw H.fail('account_changed',409);
+  }
   const fp=hash(pepper+token);
   let account;
   if(row&&!row.banned&&!fresh&&row.main_fp===fp){

@@ -20,7 +20,7 @@ test('public and admin listeners with simulated MMOEXP and gateway',async t=>{
  const secretFile=path.join(temp,'gateway.secret'), secret='x'.repeat(64);
  fs.writeFileSync(secretFile,secret,{mode:0o600});
  let time=Date.UTC(2026,11,3), valid=true, reads=0, posts=0, scenario='confirmed', currentBatch, lastOrder;
- let visibility='absent';
+ let visibility='absent',batchReads=0,jobReads=0,lookupShape='list';
  const failures=[];
  const mock=http.createServer(async(req,res)=>{
   const url=new URL(req.url,'http://localhost');
@@ -43,7 +43,7 @@ test('public and admin listeners with simulated MMOEXP and gateway',async t=>{
    const receipt=()=>{
     const row={email:'a@example.test',member_coupon_id:0};
     const counters={success:0,total:1,processed:1,rows:[row],batch_no:currentBatch};
-    if(['confirmed','foreign','pending'].includes(scenario)){
+    if(['confirmed','foreign','pending','rows'].includes(scenario)){
      counters.success=1;row.member_coupon_id=41;visibility=scenario==='foreign'?'foreign':'issued';
     }else if(scenario==='limit')counters.skipped_limit=1;
     else if(scenario==='pending_register')counters.pending_register=1;
@@ -58,21 +58,41 @@ test('public and admin listeners with simulated MMOEXP and gateway',async t=>{
     assert.equal(body.coupon_id,7);
     assert.match(body.grant_batch_no,/^MC_[A-Za-z0-9_-]{8,48}$/);
     currentBatch=body.grant_batch_no;
-    if(scenario==='timeout'){return;}
-    if(scenario==='pending')return reply({mode:'async',job_id:'job_1',batch_no:currentBatch});
+    if(scenario==='timeout'||scenario==='refund-watch'){return;}
+    if(scenario==='disconnect'){req.socket.destroy();return;}
+    if(scenario==='not-submitted') {
+     res.setHeader('X-Gate-Submission','not_submitted');
+     return H.json(res,500,{code:0});
+    }
+    if(scenario==='missing-header')return reply({...receipt(),failed:1});
+    if(['unknown-header','invalid-header','duplicate-header'].includes(scenario)){
+     res.setHeader('X-Gate-Submission',{'unknown-header':'unknown','invalid-header':'other','duplicate-header':['submitted','submitted']}[scenario]);
+     return reply({...receipt(),failed:1});
+    }
+    res.setHeader('X-Gate-Submission','submitted');
+    if(scenario==='submitted-500')return H.json(res,500,{code:1,data:{...receipt(),failed:1}});
+    if(scenario==='bad-json'){res.writeHead(200);return res.end('{');}
+    if(scenario==='conflict')return reply({...receipt(),skipped_limit:1,failed:1});
+    if(scenario==='pending'||scenario==='pending-failed')return reply({mode:'async',job_id:'job_1',batch_no:currentBatch});
     return reply(receipt());
    }
    if(url.pathname.endsWith('CouponGrant/jobStatus')){
     assert.equal(url.searchParams.get('job_id'),'job_1');
+    jobReads++;
+    if(scenario==='pending-failed'){
+     return reply({...receipt(),failed:1,job_id:'job_1',status:jobReads===2?'unexpected':'completed'});
+    }
     return reply({...receipt(),job_id:'job_1'});
    }
    if(url.pathname.endsWith('MemberCoupon/index')){
     const field=url.searchParams.get('search[0][field]'), value=url.searchParams.get('search[0][val]');
     assert.equal(url.searchParams.get('search[0][operator]'),'=');
+    if(field==='grant_batch_no')batchReads++;
     if(field==='member_id')assert.equal(value,'101');
     const list=visibility==='absent'||field==='grant_batch_no'&&value!==currentBatch?[]:
       [{id:41,member_id:visibility==='foreign'?202:101,coupon_id:7,grant_batch_no:currentBatch}];
-    return reply({list,total:list.length});
+    const shape=lookupShape==='rows'?{rows:list}:lookupShape==='both'?{list,rows:list}:lookupShape==='conflict'?{list,rows:[{}]}:{list};
+    return reply({...shape,total:list.length});
    }
    H.json(res,404,{error:'mock_route'});
   }catch(error){failures.push(error);H.json(res,500,{error:'mock_error'});}
@@ -86,6 +106,7 @@ test('public and admin listeners with simulated MMOEXP and gateway',async t=>{
  const gateway=require('../local/gateway-client').createGateway({secretFile,origin,timeout:400});
  const provider=require('../local/mmoexp-provider').createProvider({url:origin+'/ajax/carnival/user',gateway});
  process.env.MC_UID_DAILY_LIMIT='30';
+ process.env.MC_TEMPLATE_DAILY_LIMIT='50';
  const app=require('../serve').createApp({gateway,mainProvider:provider,now:()=>time,fetchUpstream:async()=>({body:'{"events":[]}'})});
  database=require('../local/store').open();
  const base=await bind(app.publicServer), adminBase=(await bind(app.adminServer))+'/mc-admin';
@@ -148,8 +169,13 @@ test('public and admin listeners with simulated MMOEXP and gateway',async t=>{
  publicCookie=getCookie(cookieOnly);
  assert.match(cookieOnly.headers.get('set-cookie'),new RegExp('Path='+H.base+'; HttpOnly; Secure; SameSite=Lax; Max-Age=900'));
  assert.equal((await publicApi('auth/me')).data.account.id,account.id);
+ assert.equal((await publicApi('auth/me',undefined,{headers:{'X-MC-Main-Token':''}})).status,400);
+ assert.equal((await publicApi('auth/me',undefined,{headers:{'X-MC-Main-Token':['token-a','token-a']}})).status,400);
+ assert.equal((await publicApi('auth/me',undefined,{cookie:publicCookie+'; ba-user-token='})).status,400);
+ assert.equal((await publicApi('auth/me',undefined,{cookie:publicCookie+'; ba-user-token=token-a; ba-user-token=token-a'})).status,400);
  assert.equal((await publicApi('auth/me',undefined,{cookie:publicCookie+'; ba-user-token=token-b'})).data.error,'main_token_mismatch');
  assert.equal((await publicApi('auth/me',undefined,{headers:{'X-MC-Main-Token':'token-b'}})).data.error,'account_changed');
+ assert.equal((await publicApi('arena/daily',{accountId:account.id})).status,409);
  let me=await publicApi('auth/me');publicCookie=getCookie(me);
  assert.equal(me.data.account.id,account.id);
  assert.equal((await publicApi('arena/state',undefined,{headers:{}})).status,401);
@@ -160,6 +186,12 @@ test('public and admin listeners with simulated MMOEXP and gateway',async t=>{
  assert.equal(reads,beforeReads+1);
  valid=true;
  me=await publicApi('auth/me');publicCookie=getCookie(me);
+ time+=900001;
+ valid=false;
+ assert.equal((await publicApi('auth/me')).data.account,null);
+ valid=true;
+ me=await publicApi('auth/me');publicCookie=getCookie(me);
+ owner=await login();
  const S=require('../local/store');
  await publicApi('arena/state');
  const wallet=S.q.get('SELECT state FROM arena_wallets WHERE owner=?','account:'+account.id);
@@ -171,6 +203,21 @@ test('public and admin listeners with simulated MMOEXP and gateway',async t=>{
   claimLimit:500,userClaimLimit:100,validDays:7,couponScopes:[{gameName:'FC 27',gameId:1327,productTypes:[],categoryIds:[],serverIds:[]}]};
  const rules={...existing,couponEveryDays:0,couponMonthlyLimit:100,rewards:[reward]};
  assert.equal((await adminApi('arena/admin/rules',{rules})).status,200);
+ const fixtureImage=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jXKkAAAAASUVORK5CYII=','base64');
+ const upload=await adminApi('rpc/admin_upload_ad',{p_mime:'image/png',p_data:fixtureImage.toString('base64')});
+ assert.equal(upload.status,200);
+ const ads=Object.fromEntries(['fc','nba','ncaaf','nfl'].map(id=>[id,{title:id,href:'https://example.test/'}]));
+ ads.fc.imageUrl=upload.data.url;
+ ads.nfl.imageUrl='/assets/ad-nfl.png';
+ ads.nba.imageUrl='https://example.test/banner.png';
+ assert.equal((await adminApi('rpc/admin_save_ads',{p_ads:ads})).status,200);
+ const publicAds=(await publicApi('rpc/site_config_public',{})).data.data.ads;
+ assert.equal(publicAds.fc.imageUrl,upload.data.url);
+ assert.equal(publicAds.nfl.imageUrl,'assets/ad-nfl.png');
+ assert.equal(publicAds.nba.imageUrl,ads.nba.imageUrl);
+ const image=await fetch(publicBase+'/'+publicAds.fc.imageUrl);
+ assert.equal(image.status,200);
+ assert.deepEqual(Buffer.from(await image.arrayBuffer()),fixtureImage);
  const vm=require('node:vm'),context={};context.window=context;vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../web/assets/arena-store.js'),'utf8'),context);
  const displayed=(await publicApi('arena/catalog')).data.rules.rewards[0];
  const quote=context.ArenaStore.rewardQuote(displayed);
@@ -191,16 +238,34 @@ test('public and admin listeners with simulated MMOEXP and gateway',async t=>{
  assert.equal(posts,1);
  assert.equal((await publicApi('arena/state')).data.state.balance,990);
  assert.equal((await publicApi('arena/state')).data.state.redemptions[0].memberCouponId,'41');
- for(const [mode,state] of [['pending','pending'],['foreign','uncertain'],['timeout','uncertain'],['drift','precheck_paused'],
-   ['limit','failed_refundable'],['pending_register','failed_refundable'],['rejected','failed_refundable'],['unknown','uncertain']]){
+ const cases=[['pending','pending'],['pending-failed','pending'],['foreign','uncertain'],['timeout','uncertain'],['drift','precheck_paused'],
+   ['limit','failed_refundable'],['pending_register','failed_refundable'],['rejected','failed_refundable'],['unknown','uncertain'],
+   ['missing-header','uncertain'],['not-submitted','precheck_paused'],['unknown-header','uncertain'],['invalid-header','uncertain'],
+   ['duplicate-header','uncertain'],['submitted-500','uncertain'],['bad-json','uncertain'],['conflict','uncertain'],
+   ['disconnect','uncertain'],['rows','issued'],['refund-watch','uncertain']];
+ let immediateCheckOrder;
+ for(const [mode,state] of cases){
   scenario=mode;visibility='absent';
+  lookupShape=mode==='rows'?'rows':'list';
   const prior=posts;
   const response=await publicApi('arena/redeem',orderBody('scenario-'+mode));
   assert.equal(response.status,200,JSON.stringify(response.data));
   lastOrder=response.data.result.orderId;
+  if(mode==='missing-header')immediateCheckOrder=lastOrder;
   await settled(lastOrder,state);
   assert.equal(posts,prior+(mode==='drift'?0:1));
   if(mode==='pending'){time+=30001;await app.wallet.automation.run();await settled(lastOrder,'issued');}
+  if(mode==='pending-failed'){
+   time+=30001;await app.wallet.automation.run();await settled(lastOrder,'uncertain');
+   const prev=batchReads;
+   assert.equal((await adminApi('arena/admin/automation',{operation:'refund',orderId:lastOrder,note:'Checked job status'})).status,409);
+   assert.equal((await adminApi('arena/admin/automation',{operation:'reconcile',orderId:lastOrder})).data.state,'failed_refundable');
+   assert.equal(batchReads,prev);
+  }
+  if(mode==='not-submitted'){
+   assert.equal(S.q.get('SELECT * FROM mc_coupon_submissions WHERE order_id=?',lastOrder),undefined);
+   assert.equal(S.q.get('SELECT submitted_at FROM arena_coupon_dispatch WHERE order_id=?',lastOrder).submitted_at,null);
+  }
   if(mode==='unknown'){
    visibility='issued';
    assert.equal((await adminApi('arena/admin/automation',{operation:'reconcile',orderId:lastOrder})).data.state,'issued');
@@ -211,16 +276,121 @@ test('public and admin listeners with simulated MMOEXP and gateway',async t=>{
    await app.wallet.automation.run();assert.equal(posts,prior+1);
    assert.equal((await adminApi('arena/admin/automation',{operation:'refund',orderId:lastOrder})).status,409);
    const reconcile=await adminApi('arena/admin/automation',{operation:'reconcile',orderId:lastOrder});
-   assert.equal(reconcile.data.refundEligible,true);
+   assert.equal(reconcile.data.refundEligible,false);
    assert.equal((await adminApi('arena/admin/automation',{operation:'refund',orderId:lastOrder})).status,409);
-   assert.equal((await adminApi('arena/admin/automation',{operation:'refund',orderId:lastOrder,note:'Verified absent in original batch'})).status,200);
+   assert.equal((await adminApi('arena/admin/automation',{operation:'refund',orderId:lastOrder,note:'Verified absent in original batch'})).status,409);
+   const {spawn}=require('node:child_process');
+   // Persist the state left when a worker stops after placing the HTTP call.
+   S.q.run("UPDATE arena_coupon_dispatch SET state='submitting',next_at=? WHERE order_id=?",time+105000,lastOrder);
+   const restart=spawn(process.execPath,['-e',`
+    const S=require('./local/store');
+    const app=require('./serve').createApp({
+     gateway:require('./local/gateway-client').createGateway({secretFile:process.env.MC_TEST_GATEWAY_FILE,timeout:400,origin:process.env.MC_TEST_GATEWAY_ORIGIN}),
+     now:()=>Number(process.env.MC_TEST_NOW)
+    });
+    app.wallet.automation.run().then(()=>{
+     const row=S.q.get('SELECT state,batch,reason FROM arena_coupon_dispatch WHERE order_id=?',process.env.MC_TEST_ORDER);
+     if(row.state!=='uncertain'||row.reason!=='submission_interrupted'||row.batch!=='MC_'+process.env.MC_TEST_ORDER)process.exitCode=1;
+     S.open().close();
+    }).catch(error=>{console.error(error);process.exitCode=1;});
+   `],{cwd:path.join(__dirname,'..'),env:{...process.env,MC_TEST_GATEWAY_FILE:secretFile,MC_TEST_GATEWAY_ORIGIN:origin,
+    MC_TEST_ORDER:lastOrder,MC_TEST_NOW:String(time+106000)},timeout:5000});
+   let stderr='';
+   restart.stderr.on('data',chunk=>{stderr+=chunk;});
+   const [exitCode]=await once(restart,'close');
+   assert.equal(exitCode,0,stderr);
+   assert.equal(posts,prior+1);
+   visibility='issued';
+   assert.equal((await adminApi('arena/admin/automation',{operation:'reconcile',orderId:lastOrder})).data.state,'issued');
   }
   if(mode==='drift'){
    assert.equal((await adminApi('arena/admin/automation',{operation:'refund',orderId:lastOrder})).status,200);
    assert.equal((await adminApi('arena/admin/automation',{operation:'refund',orderId:lastOrder})).status,409);
   }
  }
- assert.equal((await publicApi('arena/state')).data.state.balance,930);
+ const hour=3600000, started=time;
+ const refund=note=>adminApi('arena/admin/automation',{operation:'refund',orderId:lastOrder,note});
+ const reconcile=()=>adminApi('arena/admin/automation',{operation:'reconcile',orderId:lastOrder});
+ assert.equal((await reconcile()).data.refundEligible,false);
+ time=started+hour-1;await login();
+ assert.equal((await reconcile()).data.refundEligible,false);
+ const emptyObservation=()=>S.q.get('SELECT first_empty_at,last_empty_at FROM arena_coupon_dispatch WHERE order_id=?',lastOrder);
+ assert.equal(emptyObservation().last_empty_at-emptyObservation().first_empty_at,hour-1);
+ time=started+hour;
+ assert.equal((await reconcile()).data.refundEligible,false);
+ assert.equal(emptyObservation().last_empty_at-emptyObservation().first_empty_at,hour);
+ time=started+24*hour-1;await login();
+ assert.equal((await refund('Two empty batch reads')).status,409);
+ time++;
+ assert.equal((await refund(' ')).status,409);
+ assert.equal((await reconcile()).data.refundEligible,true);
+ lookupShape='conflict';
+ assert.equal((await refund('Two empty batch reads')).status,503);
+ lookupShape='both';
+ const beforeRefundReads=batchReads;
+ assert.equal((await refund('Two empty batch reads')).status,200);
+ assert.equal(batchReads,beforeRefundReads+1);
+ assert.equal((await refund('Two empty batch reads')).status,409);
+ time+=6*hour-1;
+ visibility='issued';
+ await app.wallet.automation.run();
+ assert.equal(S.q.get('SELECT late_coupon_id FROM arena_coupon_dispatch WHERE order_id=?',lastOrder).late_coupon_id,null);
+ time++;
+ await app.wallet.automation.run();
+ assert.equal(S.q.get('SELECT late_coupon_id FROM arena_coupon_dispatch WHERE order_id=?',lastOrder).late_coupon_id,'41');
+ assert.equal(S.q.get("SELECT count(*) n FROM admin_audit WHERE action='coupon.issued_after_refund'").n,1);
+ const finalBalance=1000-(cases.length+1-2)*reward.cost;
+ assert.equal((await publicApi('arena/state')).data.state.balance,finalBalance);
+ lastOrder=immediateCheckOrder;
+ currentBatch='MC_'+lastOrder;visibility='absent';
+ await login();
+ assert.equal((await reconcile()).data.refundEligible,false);
+ time+=hour-1;await login();
+ assert.equal((await reconcile()).data.refundEligible,false);
+ assert.equal((await refund('Empty batch reads less than an hour apart')).status,409);
+ time++;
+ assert.equal((await reconcile()).data.refundEligible,true);
+ assert.equal((await adminApi('arena/admin/accounts-admin',{operation:'save',username:'fixture-operator',role:'operator',
+  active:true,password})).status,200);
+ const operator=await request(adminBase+'/api/auth/login',{body:{username:'fixture-operator',password},headers:{Origin:H.adminOrigin}});
+ assert.equal(operator.status,200);
+ const forbidden=await request(adminBase+'/api/arena/admin/automation',{
+  body:{operation:'refund',orderId:lastOrder,note:'Operator attempted refund'},cookie:getCookie(operator),
+  headers:{Origin:H.adminOrigin,'X-Admin-CSRF':operator.data.csrf}
+ });
+ assert.equal(forbidden.status,403);
+ visibility='issued';
+ assert.equal((await refund('The original batch was empty twice')).status,409);
+ await settled(lastOrder,'issued');
+
+ time=Date.UTC(2026,11,6,23,59,59);await login();
+ me=await publicApi('auth/me');publicCookie=getCookie(me);
+ rules.checkin={...existing.checkin,timeZone:'UTC',resetTime:'00:00',bonuses:[0,0,0],rewards:[
+  {type:'coupon',coupon:{...reward,templateId:null}},
+  {type:'coupon',couponId:reward.id},
+  {type:'coupon',couponId:reward.id}
+ ]};
+ assert.equal((await adminApi('arena/admin/rules',{rules})).status,200);
+ const unbound=await publicApi('arena/daily',{accountId:account.id});
+ assert.equal(unbound.status,200);
+ assert.equal(unbound.data.result.couponUnavailable,true);
+ assert.ok(unbound.data.result.tickets>0);
+ assert.equal(unbound.data.result.couponOrder,null);
+ time+=1000;scenario='confirmed';visibility='absent';lookupShape='rows';
+ const daily=()=>publicApi('arena/daily',{accountId:account.id});
+ const concurrent=await Promise.all([daily(),daily()]);
+ assert.equal(concurrent.filter(r=>r.status===200).length,1);
+ const checkinOrder=concurrent.find(r=>r.status===200).data.result.couponOrder;
+ assert.equal(checkinOrder.cost,0);
+ assert.equal(checkinOrder.checkinDate,'2026-12-07');
+ await settled(checkinOrder.orderId,'issued');
+ time+=24*hour;visibility='absent';
+ me=await publicApi('auth/me');publicCookie=getCookie(me);
+ const nextDay=(await daily()).data.result.couponOrder;
+ assert.equal(nextDay.checkinDate,'2026-12-08');
+ await settled(nextDay.orderId,'issued');
+ assert.equal(S.q.get("SELECT count(*) n FROM mc_checkin_days WHERE uid='101'").n,3);
+ assert.equal((await publicApi('arena/state')).data.state.balance,finalBalance);
  assert.deepEqual(failures,[]);
 
 });

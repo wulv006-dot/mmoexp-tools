@@ -1545,7 +1545,7 @@
   function predBar(p) {
     const hasD = p.draw > 0.005;
     const h = (p.home * 100).toFixed(0), d = (p.draw * 100).toFixed(0), a = (p.away * 100).toFixed(0);
-    return `<div class="bar"><i class="h" style="width:${h}%"></i>${hasD ? `<i class="d" style="width:${d}%"></i>` : ''}<i class="a" style="width:${a}%"></i></div>
+    return `<div class="bar"><i class="h" data-ui-width="${h}%"></i>${hasD ? `<i class="d" data-ui-width="${d}%"></i>` : ''}<i class="a" data-ui-width="${a}%"></i></div>
       <div class="pred-nums"><span>Home ${h}%</span><span>${hasD ? 'Draw ' + d + '%' : ''}</span><span>Away ${a}%</span></div>`;
   }
 
@@ -1901,9 +1901,9 @@
 
     const phase = phaseLabel(m);
     const scoreTxt = (m.state === 'pre')
-      ? `<div class="sbox"><div class="score pre">${fmtTimeIn(m.date, zone)}<span style="display:block;font-size:9.5px;color:var(--txt-3);font-weight:600;margin-top:1px">Kick-off</span></div></div>`
+      ? `<div class="sbox"><div class="score pre">${fmtTimeIn(m.date, zone)}<span data-layout="display-block-font-size-9-5px-color-var-txt-3-font-weight-600-margin-top-1px">Kick-off</span></div></div>`
       : `<div class="sbox">
-           <div class="score"><span${winCls(m.home)}>${m.home.score ?? '-'}</span><span class="sep">:</span><span${winCls(m.away)}>${m.away.score ?? '-'}</span></div>
+           <div class="score"><span${winCls(m.home)}>${esc(m.home.score ?? '-')}</span><span class="sep">:</span><span${winCls(m.away)}>${esc(m.away.score ?? '-')}</span></div>
            ${phase ? `<div class="s-meta"><span data-clock="${esc(m.id)}"${isPaused(m) ? ' class="paused"' : ''}>${esc(phase)}</span></div>` : ''}
          </div>`;
 
@@ -1920,7 +1920,7 @@
        state and any click already in flight */
     const btnInner = (k, label) => {
       const p = votePct(v, k);
-      return `${esc(label)}<span data-vpct="${k}" style="opacity:.8;margin-left:6px">${p == null ? '' : p + '%'}</span>`;
+      return `${esc(label)}<span data-vpct="${k}" data-layout="opacity-8-margin-left-6px">${p == null ? '' : p + '%'}</span>`;
     };
     const btnCls = (k) => `vbtn ${v.mine === k ? 'on' : ''}`;
 
@@ -1940,11 +1940,11 @@
         : `<div class="vote-note vn-lock"><span class="vn-dot"></span>Voting is closed for visitors right now</div>`;
 
     const voteBlock = (global.__SNAPSHOT || votesOffline)
-      ? `<div class="vote-lock" style="border-color:var(--line);color:var(--txt-3)">${esc(votesOfflineNote || 'Predictions are currently unavailable')}</div>`
+      ? `<div class="vote-lock" data-layout="border-color-var-line-color-var-txt-3">${esc(votesOfflineNote || 'Predictions are currently unavailable')}</div>`
       : vs.key === 'late'
       ? `<div class="vote-lock">🔒 ${esc(vs.msg)}</div>`
-      : `<div class="vhead"><span data-vtotal>${esc(voteHead(v))}</span>${v.mine ? '<span style="color:var(--blue-2);margin-left:auto">You voted</span>' : ''}
-           <span data-vsclock="${esc(m.id)}" class="v-clock${vs.key === 'open' ? ' v-open' : ''}" style="margin-left:auto">${esc(vs.msg)}</span></div>
+      : `<div class="vhead"><span data-vtotal>${esc(voteHead(v))}</span>${v.mine ? '<span data-layout="color-var-blue-2-margin-left-auto">You voted</span>' : ''}
+           <span data-vsclock="${esc(m.id)}" class="v-clock${vs.key === 'open' ? ' v-open' : ''}" data-layout="margin-left-auto">${esc(vs.msg)}</span></div>
          <div class="vote" data-vote="${esc(m.id)}">
            <button class="${btnCls('h')}" data-pick="h"${dis}>${btnInner('h', 'Home win')}</button>
            ${hasD ? `<button class="${btnCls('d')}" data-pick="d"${dis}>${btnInner('d', 'Draw')}</button>` : ''}
@@ -1976,7 +1976,7 @@
           </div>
         </div>
       </div>
-      ${scoreContext(m) ? `<div class="match-score-context" style="text-align:center;font-size:12px;line-height:1.5;margin:6px 0;color:var(--txt-2)">${esc(scoreContext(m))}</div>` : ''}
+      ${scoreContext(m) ? `<div class="match-score-context" data-layout="text-align-center-font-size-12px-line-height-1-5-margin-6px-0-color-var-txt-2">${esc(scoreContext(m))}</div>` : ''}
       ${!pred ? '<div class="pred" role="status">Loading win probability…</div>' : pred.lowConfidence
         ? `<div class="pred">
              <div class="pred-top"><span>AI win probability</span><b>Not enough data</b></div>
@@ -1988,8 +1988,8 @@
              ${predBar(pred)}
            </div>`}
       ${voteBlock}
-      <div style="margin-top:12px;display:flex;align-items:center;gap:8px">
-        <a class="btn btn-ghost" style="height:30px;flex:1;justify-content:center;font-size:12px" href="match.html?league=${esc(m.league)}&id=${esc(m.id)}&d=${esc(m.bucket || ymd(new Date(m.date)))}">View details</a>
+      <div data-layout="margin-top-12px-display-flex-align-items-center-gap-8px">
+        <a class="btn btn-ghost" data-layout="height-30px-flex-1-justify-content-center-font-size-12px" href="match.html?league=${esc(m.league)}&id=${esc(m.id)}&d=${esc(m.bucket || ymd(new Date(m.date)))}">View details</a>
       </div>
     </div>`;
   }
@@ -2009,9 +2009,9 @@
       <div class="ev-icon">${leagueIcon(leagueById(m.league), 'ev-ico')}</div>
       <div class="ev-name">${esc(m.eventName || m.leagueName)}</div>
       <div class="ev-meta">${esc(meta || 'Upcoming')}</div>
-      <div style="margin-top:16px;display:flex;align-items:center;gap:8px">
-        <span style="font-size:11px;color:var(--txt-3)">${m.state === 'in' ? 'In progress' : m.state === 'post' ? 'Finished' : 'Upcoming'}</span>
-        <a class="btn btn-ghost" style="margin-left:auto;height:28px;font-size:11.5px" href="match.html?league=${esc(m.league)}&id=${esc(m.id)}&d=${esc(m.bucket || ymd(new Date(m.date)))}">Details →</a>
+      <div data-layout="margin-top-16px-display-flex-align-items-center-gap-8px">
+        <span data-layout="font-size-11px-color-var-txt-3">${m.state === 'in' ? 'In progress' : m.state === 'post' ? 'Finished' : 'Upcoming'}</span>
+        <a class="btn btn-ghost" data-layout="margin-left-auto-height-28px-font-size-11-5px" href="match.html?league=${esc(m.league)}&id=${esc(m.id)}&d=${esc(m.bucket || ymd(new Date(m.date)))}">Details →</a>
       </div>
     </div>`;
   }

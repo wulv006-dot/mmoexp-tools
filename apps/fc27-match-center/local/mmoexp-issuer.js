@@ -1,14 +1,7 @@
 'use strict';
 const {rowPolicy,stable,chinaDate}=require('./coupon-templates');
 const {grantResult}=require('./targeted-receipt');
-function rows(data){
- const list=data?.list;
- if(!Array.isArray(list)) throw Error('coupon_lookup_unconfirmed');
- return list;
-}
-function empty(data){
- return rows(data).length===0&&data.total!==undefined&&Number(data.total)===0;
-}
+const {gatewayRows}=require('./gateway-rows');
 function createMmoexpIssuer(gateway,now=Date.now){
  async function precheck(order){
   const {row}=await gateway.template(order.templateId);
@@ -36,23 +29,31 @@ function createMmoexpIssuer(gateway,now=Date.now){
     String(row.coupon_id)===String(order.templateId)&&row.grant_batch_no===batch;
  }
  async function lookup(order,batch){
-  const data=await gateway.byBatch(batch), list=rows(data);
-  if(empty(data)) return {state:'absent'};
+  const data=await gateway.byBatch(batch), list=gatewayRows(data,'grant_batch_no',batch,20);
+  if(list.length===0&&data.total!==undefined&&Number(data.total)===0) return {state:'absent'};
   if(list.length===1&&Number(data.total)===1&&match(list[0],order,batch)) return {state:'issued',id:String(list[0].id)};
   return {state:'uncertain'};
  }
  async function resolve(data,order,batch,job){
   const receipt=grantResult(data,order.recipientEmail,batch,job);
   if(receipt.state==='confirmed'){
-   const list=rows(await gateway.byMember(order.recipient_uid));
-   if(list.some(row=>match(row,order,batch,receipt.id))) return {state:'issued',id:receipt.id};
+   const list=gatewayRows(await gateway.byMember(order.recipient_uid),'member_id',order.recipient_uid,20);
+   if(list.filter(row=>row.grant_batch_no===batch).length===1&&list.some(row=>match(row,order,batch,receipt.id))) return {state:'issued',id:receipt.id};
    return {state:'uncertain'};
   }
   if(receipt.state==='pending') return receipt;
-  if(['pending_register','limit','rejected'].includes(receipt.state)) return {state:'failed_refundable',reason:receipt.state};
+  if(['pending_register','limit','rejected'].includes(receipt.state)) {
+   return {state:'failed_refundable',reason:receipt.state};
+  }
   return {state:'uncertain'};
  }
- return {precheck,lookup,issue:async(order,batch)=>resolve(await gateway.grant({templateId:Number(order.templateId),batch,email:order.recipientEmail}),order,batch),
+ async function issue(order,batch){
+  const {submission,data}=await gateway.grant({templateId:Number(order.templateId),batch,email:order.recipientEmail});
+  if(submission==='not_submitted') return {state:'precheck_paused',reason:'gateway_not_submitted'};
+  if(submission!=='submitted') return {state:'uncertain',reason:'submission_unconfirmed'};
+  return resolve(data,order,batch);
+ }
+ return {precheck,lookup,issue,
   poll:async(order,batch,job)=>resolve(await gateway.job(job),order,batch,job),catalog:gateway.catalog,autoCreateTemplates:false};
 }
 module.exports={createMmoexpIssuer};

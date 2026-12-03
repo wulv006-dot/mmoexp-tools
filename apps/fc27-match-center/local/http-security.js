@@ -8,6 +8,7 @@ const fail=(message,status=400)=>Object.assign(Error(message),{status});
 function cookie(req,name){
  const values=String(req.headers.cookie||'').split(';').map(x=>x.trim()).filter(x=>x.startsWith(name+'='));
  if(values.length>1) throw fail('ambiguous_cookie',400);
+ if(values.length&&values[0]===name+'=') throw fail('empty_cookie',400);
  return values[0]?.slice(name.length+1)||'';
 }
 function ip(req){

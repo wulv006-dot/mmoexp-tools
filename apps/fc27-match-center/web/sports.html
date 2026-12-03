@@ -30,7 +30,8 @@
 <link rel="stylesheet" href="assets/matchday-ui.css?v=20261128-layout-review">
 <link rel="stylesheet" href="assets/login-drawer.css?v=20261202-login-polish">
 <link rel="stylesheet" href="assets/login-polish.css?v=20261202-login-scroll">
-<link rel="stylesheet" href="assets/fixture-polish.css?v=20261130"></head>
+<link rel="stylesheet" href="assets/fixture-polish.css?v=20261130"><link rel="stylesheet" href="assets/layout.css">
+</head>
 <body>
 <script src="assets/team-badges.js?v=20261120"></script>
 <script src="assets/core.js?v=20261203-prepackage"></script>
@@ -60,7 +61,7 @@
     </div>
   </div>
 
-  <div class="sports-layout" style="margin-top:20px">
+  <div class="sports-layout" data-layout="margin-top-20px">
 
     <aside class="filters" id="filters">
       <div class="f-head">
@@ -99,7 +100,7 @@
         </button>
         <span id="list-title" class="list-title">Today's fixtures</span>
         <span id="list-count" class="list-count" hidden></span>
-        <span class="live-stamp" id="live-stamp" style="display:none"></span>
+        <span class="live-stamp" id="live-stamp" hidden></span>
       </div>
       <form class="hero-email match-email" id="hero-email" novalidate aria-label="Prediction reward email">
         <label class="match-email-label" for="he-input">Get your prediction rewards</label>

@@ -264,13 +264,13 @@
   function distHTML(h, d, a) {
     var t = (h || 0) + (d || 0) + (a || 0);
     var w = function (n) { return t ? (n / t * 100).toFixed(1) + '%' : '0%'; };
-    return '<div class="dist"><i class="h" style="width:' + w(h) + '"></i>' +
-      (d ? '<i class="d" style="width:' + w(d) + '"></i>' : '') +
-      '<i class="a" style="width:' + w(a) + '"></i></div>' +
+    return '<div class="dist"><i class="h" data-ui-width="' + w(h) + '"></i>' +
+      (d ? '<i class="d" data-ui-width="' + w(d) + '"></i>' : '') +
+      '<i class="a" data-ui-width="' + w(a) + '"></i></div>' +
       '<div class="dist-nums"><span>主 <b>' + (h || 0) + '</b></span>' +
       (d ? '<span>平 <b>' + d + '</b></span>' : '') +
       '<span>客 <b>' + (a || 0) + '</b></span>' +
-      '<span style="margin-left:auto">共 <b>' + t + '</b></span></div>';
+      '<span data-layout="margin-left-auto">共 <b>' + t + '</b></span></div>';
   }
   function kpi(label, value, sub, cls) {
     return '<div class="kpi ' + (cls || '') + '"><div class="l">' + label + '</div>' +
@@ -444,7 +444,7 @@
       var h = Math.round(v / max * 100);
       var day = String(d.day || '');
       return '<div class="col' + (v ? '' : ' idle') + '" title="' + esc(day) + ' · ' + v + ' 票">' +
-        '<b style="height:' + Math.max(h, 2) + '%"></b></div>';
+        '<b data-ui-height="' + Math.max(h, 2) + '%"></b></div>';
     }).join('');
     var xs = trend.map(function (d) {
       var day = String(d.day || '');
@@ -480,15 +480,15 @@
     var leagueMax = Math.max.apply(null, lgList.map(function (l) { return Number(l.ballots); }).concat([1]));
     var lgRows = lgList.map(function (l) {
       var w = Math.round(Number(l.ballots) / leagueMax * 100);
-      return '<div class="row" style="gap:10px;margin-bottom:9px">' +
-        '<div class="row tight" style="width:150px">' +
+      return '<div class="row" data-layout="gap-10px-margin-bottom-9px">' +
+        '<div class="row tight" data-layout="width-150px">' +
         (l.league ? lgBadge(l.league) : '<span class="lgb lgb-none">?</span>') +
-        '<span style="font-size:12.5px;font-weight:650">' +
+        '<span data-layout="font-size-12-5px-font-weight-650">' +
         esc(l.league ? leagueName(l.league) : '未标注联赛') + '</span></div>' +
-        '<div style="flex:1;height:7px;background:var(--panel-3);border-radius:999px;overflow:hidden">' +
-        '<i style="display:block;height:100%;width:' + w + '%;background:var(--blue)"></i></div>' +
-        '<span class="mono" style="width:56px;text-align:right">' + num(l.ballots) + ' 票</span>' +
-        '<span class="sub" style="width:64px;text-align:right;color:var(--txt-3);font-size:11px">' +
+        '<div data-layout="flex-1-height-7px-background-var-panel-3-border-radius-999px-overflow-hidden">' +
+        '<i data-layout="display-block-height-100-background-var-blue" data-ui-width="' + w + '%"></i></div>' +
+        '<span class="mono" data-layout="width-56px-text-align-right">' + num(l.ballots) + ' 票</span>' +
+        '<span class="sub" data-layout="width-64px-text-align-right-color-var-txt-3-font-size-11px">' +
         num(l.matches) + ' 场</span></div>';
     }).join('');
 
@@ -520,15 +520,15 @@
 
       card('接下来做什么',
         '',
-        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' +
-        '<a class="notice blue" href="#/points" style="display:block">' +
+        '<div class="grid" data-layout="grid-template-columns-repeat-auto-fit-minmax-220px-1fr">' +
+        '<a class="notice blue" href="#/points" data-layout="display-block">' +
         '<b>① 结算积分</b><br>查看赛事预测，模拟赛果结算并核对积分流水。</a>' +
-        '<a class="notice" href="#/points" style="display:block">' +
+        '<a class="notice" href="#/points" data-layout="display-block">' +
         '<b>② 配置奖励</b><br>添加游戏商品、设置兑换积分，再到前端体验兑换流程。</a>' +
-        '<a class="notice blue" href="#/settings" style="display:block">' +
+        '<a class="notice blue" href="#/settings" data-layout="display-block">' +
         '<b>③ 调整站点</b><br>公告、预测开关、联赛显隐、刷新间隔。</a>' +
         '</div>' +
-        '<div class="hint" style="margin-top:12px">最近一次投票：' +
+        '<div class="hint" data-layout="margin-top-12px">最近一次投票：' +
         (ov.last_at ? esc(fmt(ov.last_at)) + '（' + ago(ov.last_at) + '）' : '暂无') + '</div>'));
   }
 
@@ -771,12 +771,12 @@
       return '<td class="cc">' +
         '<input class="inp mono" data-f="code" value="' + esc(c.code) + '" ' +
         'spellcheck="false" title="折扣码，可直接改">' +
-        '<div class="row tight" style="margin-top:6px;flex-wrap:wrap;gap:6px">' +
+        '<div class="row tight" data-layout="margin-top-6px-flex-wrap-wrap-gap-6px">' +
         '<button class="btn ghost sm" data-act="dc-users" data-id="' + esc(key) + '">' +
         num(users.length) + ' 位 ' + (open ? '▴' : '▾') + '</button>' +
         (c.status === 'void' ? '<span class="pill bad">已作废</span>' : '') + mail +
         '</div></td>' +
-        '<td class="cp"><div class="row tight" style="flex-wrap:nowrap">' +
+        '<td class="cp"><div class="row tight" data-layout="flex-wrap-nowrap">' +
         '<input class="inp num" data-f="pct" type="number" min="1" max="100" value="' + num(c.pct) +
         '" title="折扣 %"><span class="sub">%</span></div></td>' +
         '<td class="ce"><input class="inp" data-f="exp" type="date" value="' + dateVal(c.expires_at) +
@@ -788,14 +788,13 @@
       var users = c.users || [];
       var used = users.filter(function (u) { return u.status === 'used'; }).length;
       var tplForRow = tplOf(r ? r.league : '');
-      var tplRow = '<div style="display:flex;gap:10px;align-items:center;padding:8px 0;' +
-        'border-bottom:1px dashed var(--line);flex-wrap:wrap">' +
-        '<span class="sub" style="min-width:96px">' + (isHoops(r ? r.league : '') ? '除足球外模板（本场）' : '足球码模板（本场）') + '</span>' +
-        '<input class="inp" id="tpl-' + esc(key) + '" value="' + esc(tplForRow) + '" style="width:200px">' +
+      var tplRow = '<div data-layout="display-flex-gap-10px-align-items-center-padding-8px-0-bor-103">' +
+        '<span class="sub" data-layout="min-width-96px">' + (isHoops(r ? r.league : '') ? '除足球外模板（本场）' : '足球码模板（本场）') + '</span>' +
+        '<input class="inp" id="tpl-' + esc(key) + '" value="' + esc(tplForRow) + '" data-layout="width-200px">' +
         '<button class="btn sm" data-act="dc-regen" data-id="' + esc(key) +
         '" data-code="' + esc(c.code) + '">按模板重写这张码</button>' +
         '<span class="hint">只重写本场，撞码自动加后缀</span>' +
-        '<span style="flex:1"></span>' +
+        '<span data-layout="flex-1"></span>' +
         (c.status === 'void'
           ? '<button class="btn ghost sm" data-act="dcode-open" data-code="' + esc(c.code) + '">恢复这张码</button>'
           : '<button class="btn danger sm" data-act="dcode-void" data-code="' + esc(c.code) + '">作废这张码</button>') +
@@ -807,18 +806,17 @@
             '" data-email="' + esc(u.email || '') + '">撤销核销</button>'
           : '<button class="btn sm" data-act="dc-claim" data-code="' + esc(c.code) +
             '" data-email="' + esc(u.email || '') + '">标记已用</button>';
-        return '<div style="display:flex;align-items:center;gap:12px;padding:8px 2px;' +
-          'border-bottom:1px dashed var(--line)">' +
-          '<b style="min-width:110px">' + esc(u.username || '—') + '</b>' +
-          '<span class="sub" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">' +
+        return '<div data-layout="display-flex-align-items-center-gap-12px-padding-8px-2px-b-104">' +
+          '<b data-layout="min-width-110px">' + esc(u.username || '—') + '</b>' +
+          '<span class="sub" data-layout="flex-1-min-width-0-overflow-hidden-text-overflow-ellipsis">' +
           esc(u.email || '') + '</span>' +
           '<span class="pill ' + (u.status === 'used' ? '' : 'ok') + '">' +
           (u.status === 'used' ? '已核销' : '未核销') + '</span>' + btn + '</div>';
-      }).join('') : '<div class="sub" style="padding:8px 2px">这场还没有命中用户。结算后猜中的人会出现在这里。</div>';
+      }).join('') : '<div class="sub" data-layout="padding-8px-2px">这场还没有命中用户。结算后猜中的人会出现在这里。</div>';
 
-      return '<tr><td colspan="9" style="background:var(--panel-2);padding:2px 18px 12px">' +
+      return '<tr><td colspan="9" data-layout="background-var-panel-2-padding-2px-18px-12px">' +
         tplRow +
-        '<div class="hint" style="margin:8px 0 2px">共 ' + num(users.length) + ' 位命中 · 已核销 ' + num(used) +
+        '<div class="hint" data-layout="margin-8px-0-2px">共 ' + num(users.length) + ' 位命中 · 已核销 ' + num(used) +
         ' 位' + '</div>' +
         inner + '</td></tr>';
     }
@@ -844,7 +842,7 @@
          belongs to — there is no way to read a result against the wrong
          side, which is the one mistake this table must never make. */
       var fixture = f
-        ? '<div class="row tight" style="margin-bottom:3px">' + lgBadge(r.league) +
+        ? '<div class="row tight" data-layout="margin-bottom-3px">' + lgBadge(r.league) +
           '<span class="sub">' + esc(lgMeta(r.league).cn) + '</span></div>' +
           '<div class="who">' +
           '<span class="wt"><img src="' + esc(f.away.logo) + '" alt="" data-image-hide>' +
@@ -856,7 +854,7 @@
           '<span class="tag"><i class="ha hm">主</i>' + (fs ? '<b class="sc mono">' + fs.h + '</b>' : '') + '</span></span>' +
           '</div>' +
           '<div class="sub">' + (fs ? (fs.final ? 'ESPN 终场' : '进行中 · 比分随 ESPN 更新') : esc(cnState(f))) + '</div>'
-        : '<div class="row tight" style="margin-bottom:3px">' + lgBadge(r.league) +
+        : '<div class="row tight" data-layout="margin-bottom-3px">' + lgBadge(r.league) +
           '<span class="sub">' + esc(lgMeta(r.league).cn) + '</span></div>' +
           '<div class="nm">' + esc(c ? cnLabel(c.match_label) : '比赛 ' + String(r.match_id).slice(0, 10) + '…') + '</div>' +
           '<div class="sub">' + (r._outOfWindow ? '已离开候选窗口，码仍有效' : '赛程里没找到这场，等 ESPN 补') + '</div>';
@@ -907,13 +905,13 @@
           ' placeholder="留空=按模板" spellcheck="false"' +
           ' title="已按' + (isHoops(r.league) ? '除足球外' : '足球') + '码模板 ' + esc(usedTpl) + ' 预填，也可直接改">' +
           (settled
-            ? '<div class="sub" style="margin-top:6px">' +
+            ? '<div class="sub" data-layout="margin-top-6px">' +
               (Number(r.winners) > 0 ? num(r.winners) + ' 位命中' : '无命中用户') +
               (pv ? '' : ' · 码手填') + '</div>'
-            : '<div class="sub" style="margin-top:6px">' +
+            : '<div class="sub" data-layout="margin-top-6px">' +
               (pv ? '按模板预填 · 结算沿用' : '码手填 · 结算沿用') + '</div>') +
           '</td>' +
-          '<td class="cp"><div class="row tight" style="flex-wrap:nowrap">' +
+          '<td class="cp"><div class="row tight" data-layout="flex-wrap-nowrap">' +
           '<input class="inp num" data-f="new-pct" type="number" min="1" max="100" value="' +
           (Number(rules.default_pct) || 10) + '" title="折扣 %"><span class="sub">%</span></div></td>' +
           '<td class="ce"><input class="inp" data-f="new-exp" type="date" value="' +
@@ -924,7 +922,7 @@
         '<td class="fx">' + fixture + '</td>' +
         '<td class="num when">' + esc(fmt(r.kickoff)) +
         '<div class="sub">' + esc(ago(r.kickoff)) +
-        (r._offRange ? ' · <b style="color:var(--gold)">范围外</b>' : '') + '</div></td>' +
+        (r._offRange ? ' · <b data-layout="color-var-gold">范围外</b>' : '') + '</div></td>' +
         '<td class="dist-td">' +
         (r._outOfWindow ? '<span class="sub">—</span>'
           : r._noVotes ? '<span class="sub">暂无投票</span>'
@@ -948,19 +946,19 @@
 
       card('折扣码规则',
         '<button class="btn primary" data-act="save-code-rules">保存规则</button>',
-        '<div class="row" style="gap:18px;flex-wrap:wrap">' +
-        '<div class="field" style="margin:0"><div class="lbl">默认折扣</div>' +
-        '<div class="row" style="gap:6px;align-items:center">' +
-        '<input class="inp num" id="rule-pct" type="number" min="1" max="100" value="' + (rules.default_pct || 10) + '" style="width:80px">' +
+        '<div class="row" data-layout="gap-18px-flex-wrap-wrap">' +
+        '<div class="field" data-layout="margin-0"><div class="lbl">默认折扣</div>' +
+        '<div class="row" data-layout="gap-6px-align-items-center">' +
+        '<input class="inp num" id="rule-pct" type="number" min="1" max="100" value="' + esc(rules.default_pct || 10) + '" data-layout="width-80px">' +
         '<span class="hint">按百分比减免</span></div></div>' +
-        '<div class="field" style="margin:0"><div class="lbl">足球码模板 <span class="sub">主客＋比分</span></div>' +
-        '<input class="inp" id="rule-tpl-soccer" value="' + esc(rules.template_soccer || TPL_SOCCER) + '" style="width:240px"></div>' +
-        '<div class="field" style="margin:0"><div class="lbl">除足球外码模板 <span class="sub">只写胜队</span></div>' +
-        '<input class="inp" id="rule-tpl-hoops" value="' + esc(rules.template_hoops || TPL_HOOPS) + '" style="width:200px"></div>' +
-        '<div class="field" style="margin:0"><div class="lbl">有效天数</div>' +
-        '<input class="inp num" id="rule-days" type="number" min="1" max="365" value="' + (rules.expires_days || 30) + '" style="width:90px"></div>' +
+        '<div class="field" data-layout="margin-0"><div class="lbl">足球码模板 <span class="sub">主客＋比分</span></div>' +
+        '<input class="inp" id="rule-tpl-soccer" value="' + esc(rules.template_soccer || TPL_SOCCER) + '" data-layout="width-240px"></div>' +
+        '<div class="field" data-layout="margin-0"><div class="lbl">除足球外码模板 <span class="sub">只写胜队</span></div>' +
+        '<input class="inp" id="rule-tpl-hoops" value="' + esc(rules.template_hoops || TPL_HOOPS) + '" data-layout="width-200px"></div>' +
+        '<div class="field" data-layout="margin-0"><div class="lbl">有效天数</div>' +
+        '<input class="inp num" id="rule-days" type="number" min="1" max="365" value="' + esc(rules.expires_days || 30) + '" data-layout="width-90px"></div>' +
         '</div>' +
-        '<div class="hint" style="margin-top:10px">可用变量：<b>{home}</b> 主队英文名 · <b>{away}</b> 客队英文名 · ' +
+        '<div class="hint" data-layout="margin-top-10px">可用变量：<b>{home}</b> 主队英文名 · <b>{away}</b> 客队英文名 · ' +
         '<b>{hs}</b> 主队比分 · <b>{as}</b> 客队比分 · <b>{team}</b> 获胜队英文名 · ' +
         '<b>{MMDD}</b> 月日 · <b>{YY}</b> / <b>{YYYY}</b> 年份 · <b>{LEAGUE}</b> 联赛。' +
         '<br><b>足球码模板</b>：主队在前、带比分，胜负平都看得出来。例 <b>{home}{hs}{as}{away}{MMDD}</b> → ' +
@@ -992,7 +990,7 @@
         '</div>' +
 
         '<div class="grow"></div>' +
-        '<div class="field" style="margin:0"><div class="lbl">投票窗口</div>' +
+        '<div class="field" data-layout="margin-0"><div class="lbl">投票窗口</div>' +
         '<select class="sel" id="queue-days">' +
         [7, 30, 90].map(function (d) {
           return '<option value="' + d + '"' + (d === S.qDays ? ' selected' : '') + '>近 ' + d + ' 天</option>';
@@ -1017,17 +1015,17 @@
         '</div>' +
 
         (otherBusy
-          ? '<div class="notice" style="margin-top:10px">另有 <b>' + num(otherBusy) + '</b> 场其他联赛还有事要做' +
+          ? '<div class="notice" data-layout="margin-top-10px">另有 <b>' + num(otherBusy) + '</b> 场其他联赛还有事要做' +
             '（没结算 / 还挂着折扣码），当前被联赛筛选挡住了。' +
-            '<button class="btn sm ghost" data-act="lg-all" style="margin-left:8px">全部联赛</button></div>'
+            '<button class="btn sm ghost" data-act="lg-all" data-layout="margin-left-8px">全部联赛</button></div>'
           : '') +
 
         (offRange.length
-          ? '<div class="notice" style="margin-top:10px"><b>' + num(offRange.length) + '</b> 场不在这一天，' +
+          ? '<div class="notice" data-layout="margin-top-10px"><b>' + num(offRange.length) + '</b> 场不在这一天，' +
             '但还没处理完（没结算 / 码仍有效），已经排在表尾带「范围外」标记。</div>'
           : '') +
 
-        '<div class="hint" style="margin-top:10px">' +
+        '<div class="hint" data-layout="margin-top-10px">' +
         '表里是 ESPN 的<b>全部赛程</b>（含还没有人投票的场次），和前台 Match Center 看到的是同一份日程：' +
         '先挑联赛，再用上面的<b>七天日期条</b>选一天（‹ › 前后翻一天，日期框可跳到任意一天）。' +
         '比分显示在<b>对阵那行队名下面</b>，左右两队各自对着自己的比分，只读不可改；' +
@@ -1073,7 +1071,7 @@
       '<button class="btn sm ghost" data-act="q-prev"' + (p <= 1 ? ' disabled' : '') + '>← 上一页</button>' +
       '<button class="btn sm ghost" data-act="q-next"' + (p >= pages ? ' disabled' : '') + '>下一页 →</button>' +
       '<span class="sub">第 <b>' + p + '</b> / ' + pages + ' 页 · 第 ' + from + '–' + to + ' 条，共 ' + total + ' 场</span>' +
-      '<span style="flex:1"></span>' +
+      '<span data-layout="flex-1"></span>' +
       '<span class="hint">每页 ' + S.Q_PER + ' 条</span>' +
       '</div>';
   }
@@ -1096,7 +1094,7 @@
   function codeHoldersRow(c) {
     var users = c.users || [];
     if (!users.length) {
-      return '<tr><td colspan="6" style="background:var(--panel-2);padding:10px 18px">' +
+      return '<tr><td colspan="6" data-layout="background-var-panel-2-padding-10px-18px">' +
         '<span class="sub">这张码还没有人领。结算时猜中的注册用户会自动挂到这里。</span></td></tr>';
     }
     var used = users.filter(function (u) { return u.status === 'used'; }).length;
@@ -1106,16 +1104,15 @@
           '" data-email="' + esc(u.email || '') + '">撤销核销</button>'
         : '<button class="btn sm" data-act="dc-claim" data-code="' + esc(c.code) +
           '" data-email="' + esc(u.email || '') + '">标记已用</button>';
-      return '<div style="display:flex;align-items:center;gap:12px;padding:8px 2px;' +
-        'border-bottom:1px dashed var(--line)">' +
-        '<b style="min-width:110px">' + esc(u.username || '—') + '</b>' +
-        '<span class="sub" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">' +
+      return '<div data-layout="display-flex-align-items-center-gap-12px-padding-8px-2px-b-104">' +
+        '<b data-layout="min-width-110px">' + esc(u.username || '—') + '</b>' +
+        '<span class="sub" data-layout="flex-1-min-width-0-overflow-hidden-text-overflow-ellipsis">' +
         esc(u.email || '') + '</span>' +
         '<span class="pill ' + (u.status === 'used' ? '' : 'ok') + '">' +
         (u.status === 'used' ? '已核销' : '未核销') + '</span>' + btn + '</div>';
     }).join('');
-    return '<tr><td colspan="6" style="background:var(--panel-2);padding:2px 18px 12px">' +
-      '<div class="hint" style="margin:6px 0 2px">共 ' + num(users.length) + ' 位领取 · 已核销 ' +
+    return '<tr><td colspan="6" data-layout="background-var-panel-2-padding-2px-18px-12px">' +
+      '<div class="hint" data-layout="margin-6px-0-2px">共 ' + num(users.length) + ' 位领取 · 已核销 ' +
       num(used) + ' 位' + '</div>' + inner + '</td></tr>';
   }
 
@@ -1164,12 +1161,12 @@
           : '<span class="pill bad">已作废</span>';
       return '<tr data-code="' + esc(c.code) + '">' +
         '<td class="cc"><input class="inp mono" data-f="ccode" value="' + esc(c.code) + '" ' +
-        'spellcheck="false" title="折扣码，可直接改"><div class="row tight" style="margin-top:6px;gap:6px">' +
+        'spellcheck="false" title="折扣码，可直接改"><div class="row tight" data-layout="margin-top-6px-gap-6px">' +
         '<button class="btn ghost sm" data-act="copy" data-text="' + esc(c.code) + '">复制</button>' +
         (c.league ? '<span class="sub">' + esc(lgMeta(c.league).cn) + '</span>' : '') + '</div></td>' +
         '<td class="cfx">' + esc(label) +
         '<div class="sub mono">' + esc(String(c.match_id || '—')) + '</div></td>' +
-        '<td class="cp"><div class="row tight" style="flex-wrap:nowrap">' +
+        '<td class="cp"><div class="row tight" data-layout="flex-wrap-nowrap">' +
         '<input class="inp num" data-f="cpct" type="number" min="1" max="100" value="' + num(c.pct) +
         '" title="折扣 %"><span class="sub">%</span></div></td>' +
         '<td>' + pill +
@@ -1195,7 +1192,7 @@
       '<button class="btn sm ghost" data-act="cd-prev"' + (p <= 1 ? ' disabled' : '') + '>← 上一页</button>' +
       '<button class="btn sm ghost" data-act="cd-next"' + (p >= pages ? ' disabled' : '') + '>下一页 →</button>' +
       '<span class="sub">第 <b>' + p + '</b> / ' + pages + ' 页 · 第 ' + from + '–' + to + ' 条，共 ' +
-      num(rows.length) + ' 张</span><span style="flex:1"></span>' +
+      num(rows.length) + ' 张</span><span data-layout="flex-1"></span>' +
       '<span class="hint">每页 ' + per + ' 条</span></div>';
 
     box.innerHTML =
@@ -1214,16 +1211,16 @@
         '<button class="btn ghost" data-act="cd-export">导出 CSV</button>' +
         '<button class="btn danger" data-act="cd-clear-all" ' +
         'title="删除全部折扣码与领取记录，不可恢复">一键清除折扣码</button>',
-        '<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px">' +
+        '<div class="row" data-layout="gap-8px-flex-wrap-wrap-margin-bottom-12px">' +
         '<input class="inp" id="code-search" placeholder="搜折扣码 / 场次" value="' + esc(S.codeSearch || '') +
-        '" style="max-width:220px">' +
+        '" data-layout="max-width-220px">' +
         '<button class="btn" data-act="code-search">搜索</button>' +
-        '<select class="sel" id="code-filter" style="max-width:160px">' +
+        '<select class="sel" id="code-filter" data-layout="max-width-160px">' +
         [['open', '只看可用'], ['expired', '只看已过期'], ['void', '只看已作废'], ['all', '全部']]
           .map(function (o) {
             return '<option value="' + o[0] + '"' + (f === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
           }).join('') + '</select>' +
-        '<span class="hint" style="align-self:center">可用 ' + num(counts.open) + ' · 过期 ' +
+        '<span class="hint" data-layout="align-self-center">可用 ' + num(counts.open) + ' · 过期 ' +
         num(counts.expired) + ' · 作废 ' + num(counts.void) + '</span>' +
         '</div>' +
         (rows.length
@@ -1265,11 +1262,11 @@
     }).join('');
 
     box.innerHTML =
-      window.mcMarkup('<div class="row" style="gap:8px;margin-bottom:14px;flex-wrap:wrap">' +
-      '<input class="inp" id="user-search" placeholder="搜索邮箱" value="' + esc(q) + '" style="max-width:240px">' +
+      window.mcMarkup('<div class="row" data-layout="gap-8px-margin-bottom-14px-flex-wrap-wrap">' +
+      '<input class="inp" id="user-search" placeholder="搜索邮箱" value="' + esc(q) + '" data-layout="max-width-240px">' +
       '<button class="btn" data-act="user-search">搜索</button>' +
       '<button class="btn ghost" data-act="user-export">导出 CSV</button>' +
-      '<span class="hint" style="align-self:center">共 ' + num(list.length) + ' 位 · 今日新增 ' + num(today) +
+      '<span class="hint" data-layout="align-self-center">共 ' + num(list.length) + ' 位 · 今日新增 ' + num(today) +
       ' · 预测 ' + num(preds) + ' 次 · 命中 ' + num(hits) + ' 次</span>' +
       '</div>' +
       card('注册用户 <span class="pill">' + num(list.length) + '</span>', '', list.length
@@ -1293,11 +1290,11 @@
     var rRows = report.map(function (r, i) {
       return '<tr>' +
         '<td><div class="row tight">' + lgBadge(r.league) +
-        '<span style="font-size:12px">' + esc(lgMeta(r.league).cn) + '</span></div></td>' +
-        '<td><div class="vote-match-name" data-vote-match-label="' + i + '" style="font-weight:700">—</div>' +
+        '<span data-layout="font-size-12px">' + esc(lgMeta(r.league).cn) + '</span></div></td>' +
+        '<td><div class="vote-match-name" data-vote-match-label="' + i + '" data-layout="font-weight-700">—</div>' +
         '<div class="sub mono">ID: ' + esc(String(r.match_id)) + '</div></td>' +
-        '<td class="num" style="white-space:nowrap">' + esc(fmt(r.kickoff)) + '</td>' +
-        '<td style="min-width:150px">' + distHTML(r.h, r.d, r.a) + '</td>' +
+        '<td class="num" data-layout="white-space-nowrap">' + esc(fmt(r.kickoff)) + '</td>' +
+        '<td data-layout="min-width-150px">' + distHTML(r.h, r.d, r.a) + '</td>' +
         '<td class="num">' + (r.total || 0) + '</td>' +
         '<td><div class="acts"><button class="btn sm" data-act="open-ballots" data-id="' +
         esc(r.match_id) + '">明细</button></div></td>' +
@@ -1309,8 +1306,8 @@
       return '<tr>' +
         '<td class="mono" title="' + esc(v.voter_id) + '">' + esc(voter(v.voter_id)) + '</td>' +
         '<td class="num">' + v.ballots + '</td>' +
-        '<td class="num" style="color:var(--txt-3)">' + v.matches + '</td>' +
-        '<td class="num" style="color:var(--txt-3);white-space:nowrap">' + esc(fmt(v.last_at)) + '</td>' +
+        '<td class="num" data-layout="color-var-txt-3">' + v.matches + '</td>' +
+        '<td class="num" data-layout="color-var-txt-3-white-space-nowrap">' + esc(fmt(v.last_at)) + '</td>' +
         '<td>' + (v.banned ? '<span class="pill bad">已封禁</span>'
           : suspicious ? '<span class="pill warn">可疑</span>' : '<span class="pill">正常</span>') + '</td>' +
         '<td><div class="acts">' + (v.banned
@@ -1323,8 +1320,8 @@
     var bRows = bans.map(function (b) {
       return '<tr>' +
         '<td class="mono" title="' + esc(b.voter_id) + '">' + esc(voter(b.voter_id)) + '</td>' +
-        '<td style="color:var(--txt-3)">' + esc(b.reason || '—') + '</td>' +
-        '<td class="num" style="color:var(--txt-3);white-space:nowrap">' + esc(fmt(b.created_at)) + '</td>' +
+        '<td data-layout="color-var-txt-3">' + esc(b.reason || '—') + '</td>' +
+        '<td class="num" data-layout="color-var-txt-3-white-space-nowrap">' + esc(fmt(b.created_at)) + '</td>' +
         '<td><div class="acts"><button class="btn sm" data-act="unban" data-voter="' +
         esc(b.voter_id) + '">解封</button></div></td>' +
         '</tr>';
@@ -1457,7 +1454,7 @@
     };
     function validURL(v, optional) {
       if (!v && optional) return true;
-      try { var url = new URL(v.replace(/^\/assets\/uploads\//,'assets/uploads/'),location.href); return v.length <= 2048 && /^https?:$/.test(url.protocol) && !url.username && !url.password; } catch(e) { return false; }
+      try { var url = new URL(v.replace(/^\/assets\//,'assets/'),location.href); return v.length <= 2048 && /^https?:$/.test(url.protocol) && !url.username && !url.password; } catch(e) { return false; }
     }
     function imageSource(value, fallback) {
       var candidate = String(value || '').trim();
@@ -1635,14 +1632,14 @@
           return '<option value="' + o[0] + '"' + (edit.theme === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
         }).join('') + '</select></div>' +
         '<div class="field"><div class="lbl">前台比分刷新间隔（秒，5–60）</div>' +
-        '<input class="inp num" type="number" min="5" max="60" data-cfg="pollSec" value="' + edit.pollSec + '" style="width:100px">' +
+        '<input class="inp num" type="number" min="5" max="60" data-cfg="pollSec" value="' + esc(edit.pollSec) + '" data-layout="width-100px">' +
         '<div class="hint">首页、赛事列表和详情页统一生效，优先刷新屏幕内可见比赛。默认 5 秒；数据源可能存在延迟。' +
         '本控制台不自动刷新，看完点顶部「刷新」。</div></div>') +
       '</div>' +
 
       card('联赛管理',
         '<button class="btn ghost" data-act="lg-reset">恢复默认</button>',
-        '<div class="hint" style="margin-bottom:10px">控制各运动分类下的联赛显示；点击星标设置前台 Featured 精选名单（只对已显示赛事生效）。修改后请保存配置。</div>' +
+        '<div class="hint" data-layout="margin-bottom-10px">控制各运动分类下的联赛显示；点击星标设置前台 Featured 精选名单（只对已显示赛事生效）。修改后请保存配置。</div>' +
         '<div class="ord" id="lg-ord">' + renderOrd(edit.leagues) + '</div>') +
 
       '<div class="row"><button class="btn primary" data-act="save-cfg">保存配置</button>' +
@@ -1766,8 +1763,8 @@
           : b.hit ? '<span class="pill ok">中</span>' : '<span class="pill bad">未中</span>';
         return '<tr><td class="mono" title="' + esc(b.voter_id) + '">' + esc(voter(b.voter_id)) + '</td>' +
           '<td>' + pick + '</td><td>' + hit + '</td>' +
-          '<td class="num" style="color:var(--txt-3);white-space:nowrap">' + esc(fmt(b.updated_at)) + '</td>' +
-          '<td><div class="acts"><button class="btn danger sm" data-act="del-ballot" data-bid="' + b.id + '" data-id="' +
+          '<td class="num" data-layout="color-var-txt-3-white-space-nowrap">' + esc(fmt(b.updated_at)) + '</td>' +
+          '<td><div class="acts"><button class="btn danger sm" data-act="del-ballot" data-bid="' + esc(b.id) + '" data-id="' +
           esc(matchId) + '">删除</button></div></td></tr>';
       }).join('');
       var box = $('#drawer-body');
@@ -1775,7 +1772,7 @@
       box.outerHTML = window.mcMarkup(rows.length
         ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>访客</th><th>选择</th><th>结果</th>' +
           '<th>时间</th><th></th></tr></thead><tbody>' + t + '</tbody></table></div>' +
-          '<div class="hint" style="margin-top:12px">共 ' + rows.length + ' 条。删除单条会立刻降低该场票数，已结算的场次删票后需要重新结算。</div>'
+          '<div class="hint" data-layout="margin-top-12px">共 ' + rows.length + ' 条。删除单条会立刻降低该场票数，已结算的场次删票后需要重新结算。</div>'
         : empty('这一场没有投票。'));
     } catch (e) {
       var b2 = $('#drawer-body');

@@ -19,10 +19,15 @@ function createGateway({secretFile=process.env.MC_GATEWAY_SECRET_FILE,caller=pro
   const headers={'X-Tools-Caller':caller,'X-Tools-Auth':secret,'X-Request-Id':requestId};
   if(body) headers['Content-Type']='application/json';
   const response=await fetcher(url,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,redirect:'error',signal:AbortSignal.timeout(deadline)});
+  if(body){
+   const submission=response.headers.get('x-gate-submission');
+   if(submission==='not_submitted') return {submission};
+   if(submission!=='submitted'||!response.ok) return {submission:'unknown'};
+  }
   if(!response.ok) throw Error('gateway_http_'+response.status);
   const result=await response.json();
-  if(result.code!==1||!result.data||typeof result.data!=='object') throw Error('gateway_unconfirmed');
-  return result.data;
+  if(result?.code!==1||!result.data||typeof result.data!=='object') throw Error('gateway_unconfirmed');
+  return body?{submission:'submitted',data:result.data}:result.data;
  }
  function search(field,value,limit){
   return {limit,'search[0][field]':field,'search[0][val]':value,'search[0][operator]':'='};

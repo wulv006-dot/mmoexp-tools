@@ -13,7 +13,7 @@ function fixture(){const db=new DatabaseSync(':memory:'),audits=[],matches=new M
  S.q.run('INSERT INTO arena_rules(id,data) VALUES(1,?)',JSON.stringify(rules));
  function refund(orderId){
   S.q.run("INSERT INTO arena_coupon_dispatch(order_id,batch,state) VALUES(?,?,'precheck_paused')",orderId,'MC_'+orderId);
-  wallet.automation.refund(orderId);
+  return as('owner-test-key',()=>wallet.automation.refund(orderId,'',()=>{}));
  }
  function state(owner){return wallet.stateFor({owner,account:{id:owner.slice(8),email:owner.slice(8)+'@example.invalid'},A:wallet.engine()}).state;}
  async function seed(name,kind='coins'){

@@ -9,7 +9,7 @@ const S=require('./local/store');
 const rpc=require('./local/rpc');
 const WEB=path.join(__dirname,'web'), ADMIN=path.join(__dirname,'admin');
 const uploads=path.resolve(process.env.P2_UPLOAD_DIR||path.join(path.dirname(S.DB_FILE),'uploads'));
-const CSP="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; connect-src 'self'; img-src 'self' data: https://a.espncdn.com; style-src 'self' 'unsafe-inline'; form-action 'self'";
+const CSP="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; connect-src 'self'; img-src 'self' data: https:; style-src 'self'; form-action 'self'";
 /* ESPN normally answers in about a second. Nine seconds of patience per try,
    three tries deep, meant a throttled edge could hold the page for half a
    minute before anything gave up. Six and two caps the worst case at twelve
@@ -388,7 +388,7 @@ function loadFile(file, cb) {
       if (e2) return cb(e2);
       const ext = path.extname(file).toLowerCase();
       if (ext === '.html' && process.env.P2_HOST_HEADER === 'external' && file.startsWith(WEB + path.sep)) {
-        buf = Buffer.from(buf.toString('utf8').replace(/<head([^>]*)>/i, '<head$1><script>window.__MMOEXP_HOST_HEADER="external";</script><script src="assets/host-integration.js"></script>'));
+        buf = Buffer.from(buf.toString('utf8').replace(/<head([^>]*)>/i, '<head$1 data-mc-host-header="external"><script defer src="assets/host-integration.js"></script>'));
       }
       const type = MIME[ext] || 'application/octet-stream';
       const text = /^text\/|javascript|json|svg/.test(type);
@@ -513,7 +513,7 @@ function createApp({gateway=require('./local/gateway-client').createGateway(), m
     if(pathname.startsWith('/api/auth/')&&await auth.handle(req,res,route))return;
     if(pathname.startsWith('/api/arena/')){await wallet.handle(req,res,route);return;}
     if(pathname==='/api/rpc/site_config_public'&&req.method==='POST'){
-     H.requireOrigin(req,H.appOrigin);H.json(res,200,rpc.call('site_config_public',{}));return;
+     H.requireOrigin(req,H.appOrigin);H.json(res,200,await rpc.call('site_config_public',{}));return;
     }
     if(req.method!=='GET')throw H.fail('method_not_allowed',405);
   if (pathname === '/api/board') {

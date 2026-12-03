@@ -111,12 +111,12 @@
            first in the DOM instead of the one actually clicked */
         return `<div class="cat-drop${c.id === catFilter ? ' active' : ''}${dropOpen && c.id === catFilter ? ' open' : ''}"
           data-cat="${c.id}">
-          <button type="button" class="cat-chip" data-cat="${c.id}">${ico}${label}${cnt}<span class="cat-inline-arrow" aria-hidden="true">⌄</span></button>
+          <button type="button" class="cat-chip" data-cat="${c.id}">${ico}${esc(label)}${cnt}<span class="cat-inline-arrow" aria-hidden="true">⌄</span></button>
           <button type="button" class="cat-caret" data-caret="${c.id}" aria-label="Choose league">▾</button>
         </div>`;
       }
       return `<button type="button" class="cat-chip${c.id === catFilter ? ' active' : ''}"
-        data-cat="${c.id}">${ico}${c.name}${cnt}</button>`;
+        data-cat="${c.id}">${ico}${esc(c.name)}${cnt}</button>`;
     }).join(''));
 
     box.querySelectorAll('.cat-chip').forEach(b => {
@@ -253,7 +253,7 @@
       : all.filter(c.test).length;
     const itemHTML = it => {
       const n = countOf(it);
-      return `<button type="button" class="cat-menu-item${leagueIn(cat, leagueFilter) && leagueFilter === it.id ? ' on' : ''}${n ? '' : ' is-empty'}" data-lg="${it.id || ''}" aria-pressed="${leagueFilter===it.id}" title="${esc(it.label)}" data-league-label="${esc(it.label)}">
+      return `<button type="button" class="cat-menu-item${leagueIn(cat, leagueFilter) && leagueFilter === it.id ? ' on' : ''}${n ? '' : ' is-empty'}" data-lg="${esc(it.id || '')}" aria-pressed="${leagueFilter===it.id}" title="${esc(it.label)}" data-league-label="${esc(it.label)}">
         ${it.icon ? `<span class="ci">${it.icon}</span>` : leagueIconFor(it.id, c.icon)}
         <span>${esc(it.label)}</span>
         <span class="cat-count">${n}</span>
@@ -389,10 +389,10 @@
     }
     if(existingFilters&&existingFilters.parentElement!==document.querySelector('#hot .sec-head'))document.querySelector('#hot .sec-head').append(existingFilters);
     const feedWarning = feedFailures
-      ? `<div class="empty" role="status" style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left">Some fixture feeds did not respond (${feedFailures}) — some matches may be missing.<button class="btn btn-ghost" id="home-feed-retry" type="button">Retry</button></div>`
+      ? `<div class="empty" role="status" data-layout="grid-column-1-1-display-flex-align-items-center-justify-co-13">Some fixture feeds did not respond (${feedFailures}) — some matches may be missing.<button class="btn btn-ghost" id="home-feed-retry" type="button">Retry</button></div>`
       : '';
     if (!list.length && (statusFilter!=='all'||teamQuery||mineOnly)) {
-      box.innerHTML=window.mcMarkup('<div class="empty" style="grid-column:1/-1">No matches match these filters. <button type="button" class="btn btn-ghost" id="reset-fixture-tools">Clear filters</button></div>');
+      box.innerHTML=window.mcMarkup('<div class="empty" data-layout="grid-column-1-1">No matches match these filters. <button type="button" class="btn btn-ghost" id="reset-fixture-tools">Clear filters</button></div>');
       $('#reset-fixture-tools').onclick=resetFilters;return;
     }
     if (!list.length) {
@@ -410,7 +410,7 @@
         const lg = leagueById(leagueFilter);
         label = (lg ? lg.name : c.name) + ' ';
       }
-      box.innerHTML = window.mcMarkup('<div class="empty" style="grid-column:1/-1" role="status">No '+esc(label)+'matches in the next few days.<br><a class="btn btn-primary fixture-next-action" id="home-next-day" href="sports.html">View the full schedule</a><p id="home-next-note">Checking the next confirmed match day…</p></div>');
+      box.innerHTML = window.mcMarkup('<div class="empty" data-layout="grid-column-1-1" role="status">No '+esc(label)+'matches in the next few days.<br><a class="btn btn-primary fixture-next-action" id="home-next-day" href="sports.html">View the full schedule</a><p id="home-next-note">Checking the next confirmed match day…</p></div>');
       const nextLink=$('#home-next-day'),nextNote=$('#home-next-note'),nextIds=leagueFilter?[leagueFilter]:catLeagues(catFilter||'soccer').map(l=>l.id);FixtureFeedback.nextMatch(nextIds,ymd(new Date())).then(next=>{if(!nextLink.isConnected)return;if(next){nextLink.href='sports.html?leagues='+encodeURIComponent(nextIds.join(','))+'&d='+next.date;nextLink.textContent='Next match day: '+P2.fmtDateKey(next.date);nextNote.textContent=next.count+' confirmed matches';}else nextNote.textContent='More fixtures will appear when schedules are confirmed.';}).catch(()=>{if(nextNote.isConnected)nextNote.textContent='Choose another date in the full schedule.';});
       renderChips();
       return;
@@ -672,11 +672,11 @@
       }
       if (!drew) {
         if (feedFailures) {
-          box.innerHTML = window.mcMarkup(`<div class="empty" role="status" style="grid-column:1/-1">The fixtures could not be loaded (${feedFailures} feeds did not respond).<br><button class="btn btn-primary" id="home-feed-retry" type="button" style="margin-top:12px">Retry</button></div>`);
+          box.innerHTML = window.mcMarkup(`<div class="empty" role="status" data-layout="grid-column-1-1">The fixtures could not be loaded (${feedFailures} feeds did not respond).<br><button class="btn btn-primary" id="home-feed-retry" type="button" data-layout="margin-top-12px">Retry</button></div>`);
           const retry = $('#home-feed-retry');
           if (retry) retry.onclick = () => loadMatches();
         } else {
-          box.innerHTML = window.mcMarkup(`<div class="empty" style="grid-column:1/-1">No matches coming up — <a href="sports.html" style="color:var(--blue-2)">View the full schedule</a></div>`);
+          box.innerHTML = window.mcMarkup(`<div class="empty" data-layout="grid-column-1-1">No matches coming up — <a href="sports.html" data-layout="color-var-blue-2">View the full schedule</a></div>`);
         }
         return;
       }
@@ -698,7 +698,7 @@
       scheduleTally();
     } catch (e) {
       feedFailures = Math.max(feedFailures, 1);freshness('Update delayed');
-      box.innerHTML = window.mcMarkup(`<div class="empty" role="alert" style="grid-column:1/-1">Could not load fixtures right now. ${esc(e.message)}<br><button class="btn btn-primary" id="home-feed-retry" type="button" style="margin-top:12px">Retry</button></div>`);
+      box.innerHTML = window.mcMarkup(`<div class="empty" role="alert" data-layout="grid-column-1-1">Could not load fixtures right now. ${esc(e.message)}<br><button class="btn btn-primary" id="home-feed-retry" type="button" data-layout="margin-top-12px">Retry</button></div>`);
       const retry = $('#home-feed-retry');
       if (retry) retry.onclick = () => loadMatches();
     } finally {
@@ -782,7 +782,7 @@
       el.setAttribute('role', 'status');
       box.parentNode.insertBefore(el, box);
     }
-    el.innerHTML = window.mcMarkup(`⚠ ${count} live score feed${count === 1 ? '' : 's'} could not refresh — scores may be out of date. <button class="btn btn-ghost" id="home-live-retry" type="button" style="height:24px;font-size:11.5px;margin-left:8px">Retry</button>`);
+    el.innerHTML = window.mcMarkup(`⚠ ${count} live score feed${count === 1 ? '' : 's'} could not refresh — scores may be out of date. <button class="btn btn-ghost" id="home-live-retry" type="button" data-layout="height-24px-font-size-11-5px-margin-left-8px">Retry</button>`);
     const retry = $('#home-live-retry');
     if (retry) retry.onclick = () => tickLive();
   }

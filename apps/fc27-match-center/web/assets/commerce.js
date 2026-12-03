@@ -7,47 +7,55 @@
     { id: 'nfl', sport: 'nfl', title: 'NFL', image: 'assets/ad-nfl.png', href: 'https://www.mmoexp.com/', action: 'Shop NFL', tag: 'PRO FOOTBALL' }
   ];
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function safeURL(v) { if (typeof v !== 'string' || !v.trim()) return ''; try { var u = new URL(v.replace(/^\/assets\/uploads\//,'assets/uploads/'),location.href); return /^https?:$/.test(u.protocol) && !u.username && !u.password ? u.href : ''; } catch(e) { return ''; } }
+  function safeURL(v) { if (typeof v !== 'string' || !v.trim()) return ''; try { var u = new URL(v.replace(/^\/assets\//,'assets/'),location.href); return /^https?:$/.test(u.protocol) && !u.username && !u.password ? u.href : ''; } catch(e) { return ''; } }
+  var defaults = products;
+  var host = document.getElementById('shop-products');
+  if (!host) return;
+  var originalParent = host.parentNode, originalNext = host.nextSibling;
+  var originalGrid, originalAds, lastMobileState, previous;
+  function draw() {
   var settings = (P2.Cfg.data && P2.Cfg.data.ads) || {};
   if (Array.isArray(settings)) settings = Object.fromEntries(settings.map(function(x) { return [x.id, x]; }));
-  products = products.map(function(p) {
+  var signature=JSON.stringify(settings);
+  if(signature===previous)return;
+  previous=signature;
+  products = defaults.map(function(p) {
     var conf = settings[p.id] || {};
     var desktopImage = safeURL(conf.imageUrl) || (['ncaaf', 'nfl'].includes(p.id) ? p.image : '');
     var mobileImage = safeURL(conf.mobileImageUrl);
     return Object.assign({}, p, { showTextPC: conf.showTextPC === true, showTextMobile: conf.showTextMobile !== false, kicker: conf.kicker == null ? 'MMOEXP · GAME STORE' : String(conf.kicker), buttonText: conf.buttonText == null ? 'SHOP NOW' : String(conf.buttonText), enabled: conf.enabled !== false, title: conf.title || p.title,
       href: safeURL(conf.href) || p.href, customImage: desktopImage || mobileImage, mobileImage: mobileImage, removed: conf.deleted === true });
   }).filter(function(p) { return p.enabled && !p.removed; });
-  var host = document.getElementById('shop-products');
-  if (!host) return;
-  var originalParent = host.parentNode, originalNext = host.nextSibling;
   var league = new URLSearchParams(location.search).get('league');
   var lg = league && P2.leagueById(league);
   var list = products;
   if (!list.length) { host.hidden = true; return; }
+  host.hidden=false;
   host.classList.add('ad-placement');
   host.innerHTML = window.mcMarkup('<div class="ad-label">MMOEXP · GAME STORE</div><div class="ad-grid">' + list.map(function(p) {
     if (p.customImage) return '<a class="ad-banner ad-custom ad-' + p.id + ' ' + (p.mobileImage ? 'ad-has-mobile' : 'ad-no-mobile') + (p.showTextPC ? ' ad-copy-pc' : '') + (p.showTextMobile ? '' : ' ad-copy-mobile-off') + '" href="' + esc(p.href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.title) + '"><picture class="ad-picture">' + (p.mobileImage ? '<source media="(max-width:1659px)" srcset="' + esc(p.mobileImage) + '">' : '') + '<img class="ad-custom-image" src="' + esc(p.customImage) + '" alt="' + esc(p.title) + '" decoding="async" loading="lazy"></picture><span class="ad-mobile-copy"><span class="ad-mobile-kicker">' + esc(p.kicker) + '</span><strong>' + esc(p.title) + '</strong><span class="ad-mobile-cta">' + esc(p.buttonText) + '</span></span></a>';
-    return '<a class="ad-banner ad-' + p.id + '" href="' + esc(p.href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.action) + ' on MMOEXP"><span class="ad-brand">MMOEXP<span>MAX MY ONLINE EXP</span></span><span class="ad-art">' + (p.image ? '<img src="' + p.image + '" alt="' + esc(p.title) + '" decoding="async">' : '<span class="ad-sport-emblem" aria-hidden="true">' + esc(p.id === 'ncaaf' ? 'NCAA' : 'NFL') + '</span>') + '</span><span class="ad-message"><span class="ad-sport">' + esc(p.tag) + '</span><strong>' + esc(p.title) + '</strong><span class="ad-line">SHOP GAME<br>CURRENCY</span></span><span class="ad-cta">SHOP NOW <span aria-hidden="true">↗</span></span><span class="ad-foot">GAME CURRENCY · MMOEXP.COM</span></a>';
+    return '<a class="ad-banner ad-' + p.id + '" href="' + esc(p.href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.action) + ' on MMOEXP"><span class="ad-brand">MMOEXP<span>MAX MY ONLINE EXP</span></span><span class="ad-art">' + (p.image ? '<img src="' + esc(safeURL(p.image)) + '" alt="' + esc(p.title) + '" decoding="async">' : '<span class="ad-sport-emblem" aria-hidden="true">' + esc(p.id === 'ncaaf' ? 'NCAA' : 'NFL') + '</span>') + '</span><span class="ad-message"><span class="ad-sport">' + esc(p.tag) + '</span><strong>' + esc(p.title) + '</strong><span class="ad-line">SHOP GAME<br>CURRENCY</span></span><span class="ad-cta">SHOP NOW <span aria-hidden="true">↗</span></span><span class="ad-foot">GAME CURRENCY · MMOEXP.COM</span></a>';
   }).join('') + '</div>');
-  var originalGrid = host.querySelector('.ad-grid');
-  var originalAds = Array.from(originalGrid.querySelectorAll('.ad-banner'));
-  var bottomSection = null, lastMobileState = null;
+  originalGrid = host.querySelector('.ad-grid');
+  originalAds = Array.from(originalGrid.querySelectorAll('.ad-banner'));
+  lastMobileState = null;
+  placeAdsByViewport();
+  }
+  draw();
+  window.addEventListener('mc:public-config',draw);
   function placeAdsByViewport() {
     var isMobile = window.matchMedia('(max-width:1659px)').matches;
     if (isMobile === lastMobileState) return;
     lastMobileState = isMobile;
-    if (!originalAds.length) return;
+    if (!originalAds?.length) return;
     if (isMobile) {
       originalGrid.replaceChildren(...originalAds);
-      if(bottomSection)bottomSection.remove();
       var main = host.closest('main') || document.querySelector('main');
       if (main) {
         main.appendChild(host);
-        if (bottomSection) main.appendChild(bottomSection);
       }
     } else {
       originalAds.forEach(function(ad) { originalGrid.appendChild(ad); });
-      if (bottomSection) bottomSection.remove();
       if (originalParent) {
         originalParent.insertBefore(host, originalNext && originalNext.parentNode === originalParent ? originalNext : null);
       }

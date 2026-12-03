@@ -14,6 +14,18 @@
     .catch(()=>{window.addEventListener('DOMContentLoaded',()=>window.P2?.toast('Unable to complete sign-in. Please try again.'),{once:true});});
   }
  }
+ function safeReturn(){
+  const home=window.__MC_BASE+'/';
+  const target=new URL(location.href);
+  try{
+   const path=decodeURIComponent(target.pathname);
+   if(target.origin!==location.origin||!path.startsWith(home)||
+      !/^\/(?:[a-z0-9-]+\.html)?$/i.test(path.slice(window.__MC_BASE.length))) return location.origin+home;
+   target.searchParams.delete('ba-user-token');
+   target.searchParams.delete('member_welcome');
+   return target.href;
+  }catch{return location.origin+home;}
+ }
  function token(){
   return document.cookie.split(';').map(part=>part.trim()).find(part=>part.startsWith('ba-user-token='))?.slice('ba-user-token='.length)||'';
  }
@@ -26,7 +38,7 @@
   return fetch(window.__MC_BASE+'/'+route,{...init,headers,credentials:'same-origin',redirect:'error'});
  }
  async function login({email,password,social}){
-  const query=social?'?'+new URLSearchParams({act:'loginapp',selfurl:location.href,site_id:'266',type:social}):'';
+  const query=social?'?'+new URLSearchParams({act:'loginapp',selfurl:safeReturn(),site_id:'266',type:social}):'';
   const body=social?undefined:new URLSearchParams({usname:email,passwd:password,remPwd:'0',site_id:'266'});
   const response=await fetch('/user/login.html'+query,{method:'POST',body,credentials:'same-origin',redirect:'error',cache:'no-store',
    headers:{'X-Requested-With':'XMLHttpRequest',Accept:'application/json, text/javascript, */*; q=0.01'},signal:AbortSignal.timeout(15000)});

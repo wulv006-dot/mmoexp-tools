@@ -1,5 +1,5 @@
 /* Same-origin UI bridge only. Identity always comes from the account server. */
-(function(g){'use strict';if(g.__MMOEXP_HOST_HEADER!=='external')return;
+(function(g){'use strict';if(document.head.dataset.mcHostHeader!=='external')return;
  document.documentElement.dataset.mainSiteHeader='external';
  var css=document.createElement('link');css.rel='stylesheet';css.href='assets/host-integration.css';document.head.appendChild(css);
  var framed=g.parent!==g;

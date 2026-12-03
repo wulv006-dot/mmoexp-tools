@@ -13,6 +13,7 @@ function createWallet(S,auth,options={}){
  CREATE TABLE IF NOT EXISTS arena_orders(id TEXT PRIMARY KEY,owner TEXT NOT NULL,reward_id TEXT NOT NULL,status TEXT NOT NULL,data TEXT NOT NULL,created_at INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS arena_order_sequences(day TEXT PRIMARY KEY,last_number INTEGER NOT NULL CHECK(last_number>0));
  CREATE INDEX IF NOT EXISTS arena_order_reward ON arena_orders(reward_id,status);
+ CREATE TABLE IF NOT EXISTS mc_checkin_days(uid TEXT NOT NULL,day TEXT NOT NULL,PRIMARY KEY(uid,day));
  CREATE TABLE IF NOT EXISTS arena_requests(owner TEXT NOT NULL,request_id TEXT NOT NULL,fingerprint TEXT NOT NULL,result TEXT NOT NULL,created_at INTEGER NOT NULL,PRIMARY KEY(owner,request_id));`);
  if(S.q.get("SELECT 1 FROM sqlite_master WHERE type='table' AND name='arena_order_notifications'"))S.q.run("UPDATE arena_order_notifications SET state='disabled' WHERE state IN ('pending','failed','sending')");
  if(!S.q.all('PRAGMA table_info(arena_wallets)').some(c=>c.name==='version'))S.q.exec('ALTER TABLE arena_wallets ADD COLUMN version INTEGER NOT NULL DEFAULT 0');
@@ -88,7 +89,31 @@ function createWallet(S,auth,options={}){
   if(b.requestId!==undefined&&!/^[a-zA-Z0-9_-]{8,100}$/.test(b.requestId))throw err('invalid_request_id');
   return S.tx(()=>{const fingerprint=hash(JSON.stringify({action,rewardId:b.rewardId,delivery:b.delivery||{}}));if(action==='redeem'&&b.requestId){const prior=S.q.get('SELECT * FROM arena_requests WHERE owner=? AND request_id=?',owner,b.requestId);if(prior){if(prior.fingerprint!==fingerprint)throw err('request_conflict');return {result:JSON.parse(prior.result),...stateFor(identity)};}}const s=read(owner,A);s.verified=!!account;s.email=account?account.email:'';let result;
    if(action==='pick'){if(!s.picks.some(p=>p.id===String(b.id))&&s.picks.some(p=>p.settlementReview?.tickets<0))throw err('settlement_review_required',409);ensureVotingOpen();result=A.commitPick(s,{id:String(b.id),league:b.league,label:match.label,option:b.option,lockAt:match.lockAt,hasDraw:match.hasDraw},b.stake,now());}
-   else if(action==='daily'){if(!account)throw err('verify_required',401);const before=s.redemptions.length;result=A.claimDaily(s,now());if(result.couponOrder){const order=result.couponOrder,r=result.coupon||A.rules().rewards.find(x=>x.id===order.rewardId);if(!r||stock(r)<1)throw err('checkin_coupon_sold_out');queueOrder(owner,order,account);s.redemptions[before]=order;result.couponOrder=order;if(s.checkinClaims.length)s.checkinClaims[s.checkinClaims.length-1].couponOrderId=order.orderId;}}
+   else if(action==='daily'){
+    const at=now();
+    result=A.claimDaily(s,at);
+    const checkinUid=account.mmoexpUserId||owner;
+    if(!S.q.run('INSERT OR IGNORE INTO mc_checkin_days VALUES(?,?)',checkinUid,result.day).changes) throw err('daily_claimed',409);
+    if(result.rewardType!=='points'){
+     const reward=result.coupon;
+     result.couponUnavailable=true;
+     if(reward&&reward.enabled!==false&&reward.couponScene==='targeted'&&reward.couponAutoIssue===true&&
+        /^[1-9]\d*$/.test(String(reward.templateId||''))&&account.email&&account.mmoexpUserId&&stock(reward)>0&&A.couponValid(reward)){
+      const order=A.checkinCoupon(s,reward,result,at);
+      S.q.exec('SAVEPOINT checkin_coupon');
+      try{
+       queueOrder(owner,order,account);
+       s.redemptions.push(order);
+       s.checkinClaims.at(-1).couponOrderId=order.orderId;
+       result.couponOrder=order;
+       result.couponUnavailable=false;
+      }catch(error){
+       S.q.exec('ROLLBACK TO checkin_coupon');
+       if(!['coupon_issuance_paused','coupon_daily_limit'].includes(error.message)) throw error;
+      }finally{S.q.exec('RELEASE checkin_coupon');}
+     }
+    }
+   }
    else if(action==='redeem'){if(!account)throw err('verify_required',401);if(s.picks.some(p=>p.settlementReview?.coins<0))throw err('settlement_review_required',409);const current=engine(),r=current.rules().rewards.find(x=>x.id===b.rewardId&&x.enabled!==false);if(!r)throw err('unavailable');if(typeof b.rewardQuote!=='string'||b.rewardQuote!==current.rewardQuote(r))throw err('reward_changed',409);if(stock(r)<1)throw err('sold_out');result=current.redeemReward(s,r,now(),b.delivery);queueOrder(owner,result,account);}
    else throw err('unknown_action',404);
    save(owner,s);if(action==='redeem'&&b.requestId)S.q.run('INSERT INTO arena_requests VALUES(?,?,?,?,?)',owner,b.requestId,fingerprint,JSON.stringify(result),now());return {result,...stateFor(identity)};
@@ -157,7 +182,7 @@ function createWallet(S,auth,options={}){
      if(body.operation==='reconcile'){
       result=await automation.reconcile(String(body.orderId||''),authorize().role==='owner'?()=>authorize(true):null);
      }else if(body.operation==='refund'){
-      authorize(true);result=automation.refund(String(body.orderId||''),body.note);
+      result=await automation.refund(String(body.orderId||''),body.note,()=>authorize(true));
      }else if(body.operation==='control'){
       authorize(true);automation.setEnabled(body.enabled);result=automation.status();
      }else if(!body.operation||body.operation==='status') result=automation.status();

@@ -57,21 +57,21 @@
       m.state === 'post' ? (P2.awaitingFinal(m) ? 'Confirming result' : 'Final') : 'Scheduled';
     const mid = m.state === 'pre'
       ? `<div class="mh-vs">VS</div>
-         <div class="mh-time"><b style="color:var(--txt);font-size:14px">${fmtTimeIn(m.date, zone)}</b> kick-off<br>
-         <span style="font-size:10.5px;color:var(--txt-3)">${esc(tzSummary())} · ${esc(tz)}</span></div>`
+         <div class="mh-time"><b data-layout="color-var-txt-font-size-14px">${fmtTimeIn(m.date, zone)}</b> kick-off<br>
+         <span data-layout="font-size-10-5px-color-var-txt-3">${esc(tzSummary())} · ${esc(tz)}</span></div>`
       /* the three score parts are separate flex items with inline nowrap:
          even a stale stylesheet can no longer break "127 : 105" in two */
-      : `<div class="mh-score" style="display:flex;flex-wrap:nowrap;align-items:baseline;justify-content:center;white-space:nowrap">
-           <span>${m.home.score ?? '-'}</span><span class="sp">:</span><span>${m.away.score ?? '-'}</span>
+      : `<div class="mh-score" data-layout="display-flex-flex-wrap-nowrap-align-items-baseline-justify-20">
+           <span>${esc(m.home.score ?? '-')}</span><span class="sp">:</span><span>${esc(m.away.score ?? '-')}</span>
          </div>
-         ${P2.scoreContext(m) ? `<div class="match-score-context" style="font-size:12px;line-height:1.5;margin:6px 0;color:var(--txt-2)">${esc(P2.scoreContext(m))}</div>` : ''}
+         ${P2.scoreContext(m) ? `<div class="match-score-context" data-layout="font-size-12px-line-height-1-5-margin-6px-0-color-var-txt-2">${esc(P2.scoreContext(m))}</div>` : ''}
          ${m.state === 'in'
            ? `<div class="mh-time is-live" data-clock="${esc(m.id)}">${esc(phaseLabel(m) || m.statusText)}</div>`
            : ''}
-         <div class="mh-time" style="font-size:10.5px;color:var(--txt-3)">${esc(tzSummary())} · ${esc(tz)}</div>`;
+         <div class="mh-time" data-layout="font-size-10-5px-color-var-txt-3">${esc(tzSummary())} · ${esc(tz)}</div>`;
 
     $('#hero').innerHTML = window.mcMarkup(`
-      <div class="mh-league">${leagueIcon(lg, 'mh-ico')} ${esc(lg.name)} · ${fmtDateIn(m.date, zone)} ${fmtTimeIn(m.date, zone)} <span style="color:var(--txt-3)">${esc(tz)}</span></div>
+      <div class="mh-league">${leagueIcon(lg, 'mh-ico')} ${esc(lg.name)} · ${fmtDateIn(m.date, zone)} ${fmtTimeIn(m.date, zone)} <span data-layout="color-var-txt-3">${esc(tz)}</span></div>
       <div class="mh-body">
         <div class="mh-team">
           ${window.TeamBadges.html(m.home,m.sport)}
@@ -80,7 +80,7 @@
         </div>
         <div class="mh-mid">
           ${mid}
-          <div class="mh-state ${stCls}" style="margin-top:8px" data-badge="${esc(m.id)}">${stTxt}</div>
+          <div class="mh-state ${stCls}" data-layout="margin-top-8px" data-badge="${esc(m.id)}">${stTxt}</div>
         </div>
         <div class="mh-team">
           ${window.TeamBadges.html(m.away,m.sport)}
@@ -88,13 +88,13 @@
           <div class="rec"><i class="ha a">Away</i>${esc(m.away.record || m.away.ab)}</div>
         </div>
       </div>
-      ${lg.sport === 'soccer' ? '<p class="prediction-result-rule" style="font-size:12px;line-height:1.6;color:var(--txt-2)">Win/draw/loss includes extra time. Penalty shootouts are excluded.</p>' : ''}
+      ${lg.sport === 'soccer' ? '<p class="prediction-result-rule" data-layout="font-size-12px-line-height-1-6-color-var-txt-2">Win/draw/loss includes extra time. Penalty shootouts are excluded.</p>' : ''}
       ${!pred ? '<div class="ai-box" role="status">Win probability is unavailable until team statistics load.</div>' : `<div class="ai-box">
         <div class="ai-title"><span class="tag">AI</span>Win probability</div>
         <div class="ai-bar">
-          <div class="ai-home" style="width:${(pred.home * 100).toFixed(1)}%">Home ${(pred.home * 100).toFixed(0)}%</div>
-          ${pred.draw > 0.005 ? `<div class="ai-draw" style="width:${(pred.draw * 100).toFixed(1)}%">Draw ${(pred.draw * 100).toFixed(0)}%</div>` : ''}
-          <div class="ai-away" style="width:${(pred.away * 100).toFixed(1)}%">Away ${(pred.away * 100).toFixed(0)}%</div>
+          <div class="ai-home" data-ui-width="${(pred.home * 100).toFixed(1)}%">Home ${(pred.home * 100).toFixed(0)}%</div>
+          ${pred.draw > 0.005 ? `<div class="ai-draw" data-ui-width="${(pred.draw * 100).toFixed(1)}%">Draw ${(pred.draw * 100).toFixed(0)}%</div>` : ''}
+          <div class="ai-away" data-ui-width="${(pred.away * 100).toFixed(1)}%">Away ${(pred.away * 100).toFixed(0)}%</div>
         </div>
         <div class="ai-legend"><span>${esc(m.home.nm)}</span><span>${esc(m.away.nm)}</span></div>
         <div class="ai-note">${noteText()}</div>
@@ -109,12 +109,12 @@
       const edge = { basketball: 3.5, football: 2.8, baseball: 2.0 }[lg.sport] || 0;
       const venue = lg.sport === 'basketball' ? 'home-court' : 'home-field';
       return `The model works from the current records (${esc(m.home.nm)} ${esc(m.home.record || '—')} / ${esc(m.away.nm)} ${esc(m.away.record || '—')}) and adds a ${edge.toFixed(1)}% ${venue} edge. ` +
-        `It leans <b style="color:var(--txt-2)">${esc(h >= a ? m.home.nm : m.away.nm)}</b> at roughly ${Math.max(h, a).toFixed(0)}%. ` +
+        `It leans <b data-layout="color-var-txt-2">${esc(h >= a ? m.home.nm : m.away.nm)}</b> at roughly ${Math.max(h, a).toFixed(0)}%. ` +
         `Early-season samples are thin, so treat this as a guide only.`;
     }
     const dt = pred.detail || {};
     return `The model projects expected goals — ${esc(m.home.nm)} λ=${esc(dt.lamH || '—')}, ${esc(m.away.nm)} λ=${esc(dt.lamA || '—')}. ` +
-      `Most likely score <b style="color:var(--txt-2)">${esc(dt.score || '—')}</b> (${esc(dt.scoreP || '—')}%),` +
+      `Most likely score <b data-layout="color-var-txt-2">${esc(dt.score || '—')}</b> (${esc(dt.scoreP || '—')}%),` +
       `over 2.5 goals ${esc(dt.over25 || '—')}%. League goal data only — no injuries, rotation or insider info.`;
   }
 
@@ -136,8 +136,8 @@
        number (see paintTallies) instead of rebuilding the button */
     $('#vote-big').innerHTML = window.mcMarkup(opts.map(o => `
       <button class="vbtn ${v.mine === o.k ? 'on' : ''}" data-pick="${o.k}"
-        style="height:46px;font-size:13.5px;flex:1;min-width:120px"${vs.canVote ? '' : ' disabled'}>
-        ${o.label}<span data-vpct="${o.k}" style="opacity:.8;margin-left:6px">${o.pct == null ? '' : o.pct + '%'}</span>
+        data-layout="height-46px-font-size-13-5px-flex-1-min-width-120px"${vs.canVote ? '' : ' disabled'}>
+        ${o.label}<span data-vpct="${o.k}" data-layout="opacity-8-margin-left-6px">${o.pct == null ? '' : o.pct + '%'}</span>
       </button>`).join(''));
 
     /* with the database off, the lock line under the buttons already carries
@@ -146,12 +146,12 @@
     const tail = vs.key === 'off' ? '' : P2.voteCount(v);
 
     $('#vote-stat').innerHTML = window.mcMarkup(`
-      <div class="vote-ratio" style="height:8px">
-        ${opts.map(o => `<i data-vbar="${o.k}" style="width:${o.pct || 0}%;background:${o.color}"></i>`).join('')}
+      <div class="vote-ratio" data-layout="height-8px">
+        ${opts.map(o => `<i data-vbar="${o.k}" data-ui-width="${Number(o.pct)||0}%" data-ui-color="${esc(o.color)}"></i>`).join('')}
       </div>
-      <div style="display:flex;gap:16px;margin-top:9px;font-size:12px;color:var(--txt-2);flex-wrap:wrap">
-        ${opts.map(o => `<span>${o.label} <b data-vnum="${o.k}" style="color:var(--txt)">${o.pct == null ? '—' : o.pct + '%'}</b></span>`).join('')}
-        <span data-vcount style="margin-left:auto;color:var(--txt-3)">${esc(tail)}</span>
+      <div data-layout="display-flex-gap-16px-margin-top-9px-font-size-12px-color-28">
+        ${opts.map(o => `<span>${o.label} <b data-vnum="${o.k}" data-layout="color-var-txt">${o.pct == null ? '—' : o.pct + '%'}</b></span>`).join('')}
+        <span data-vcount data-layout="margin-left-auto-color-var-txt-3">${esc(tail)}</span>
       </div>
       ${vs.canVote
         ? `<div class="vote-clock"><span id="vs-clock" data-vsclock="${esc(match.id)}" class="v-open">${esc(vs.msg)}</span></div>`
@@ -270,7 +270,7 @@
       el.setAttribute('role', 'status');
       hero.parentNode.insertBefore(el, hero);
     }
-    el.innerHTML = window.mcMarkup(`⚠ Live score refresh failed — the score may be out of date. <button id="match-live-retry" type="button" class="btn btn-ghost" style="height:24px;font-size:11.5px;margin-left:8px">Retry</button>`);
+    el.innerHTML = window.mcMarkup(`⚠ Live score refresh failed — the score may be out of date. <button id="match-live-retry" type="button" class="btn btn-ghost" data-layout="height-24px-font-size-11-5px-margin-left-8px">Retry</button>`);
     const retry = $('#match-live-retry');
     if (retry) retry.onclick = () => tickLive();
   }
@@ -389,13 +389,13 @@
     const fav = pred.home >= pred.away ? m.home : m.away;
     const p = Math.max(pred.home, pred.away) * 100;
     $('#ai-side').innerHTML = window.mcMarkup(`<h4><span class="ico">🤖</span>AI prediction</h4>
-      <div style="font-size:12.5px;line-height:1.9;color:var(--txt-2)">
+      <div data-layout="font-size-12-5px-line-height-1-9-color-var-txt-2">
         Model leans <b class="hl">${esc(fav.nm)}</b><br>
-        Win probability: <b style="color:var(--blue-2)">${p.toFixed(0)}%</b><br>
+        Win probability: <b data-layout="color-var-blue-2">${p.toFixed(0)}%</b><br>
         ${pred.draw > 0.005 ? `Draw: <b class="hl">${(pred.draw * 100).toFixed(0)}%</b><br>` : ''}
         ${lg.sport === 'soccer' && pred.detail ? `Most likely score: <b class="hl">${esc(pred.detail.score)}</b><br>` : ''}
       </div>
-      <div style="margin-top:12px;font-size:11px;color:var(--txt-3);line-height:1.7">Pure statistical model. No injuries, rotation or insider info — reference only.</div>`);
+      <div data-layout="margin-top-12px-font-size-11px-color-var-txt-3-line-height-1-7">Pure statistical model. No injuries, rotation or insider info — reference only.</div>`);
   }
 
   /* ---------- boot ---------- */
@@ -418,8 +418,8 @@
       stats = {};
       pred = predict(leagueId, match.home, match.away, { stats });
 
-      $('#crumb').innerHTML = window.mcMarkup(`<a href="sports.html" style="color:var(--blue-2)">Match Center</a> /
-        <a href="sports.html?league=${esc(leagueId)}" style="color:var(--blue-2)">${esc(lg.name)}</a> /
+      $('#crumb').innerHTML = window.mcMarkup(`<a href="sports.html" data-layout="color-var-blue-2">Match Center</a> /
+        <a href="sports.html?league=${esc(leagueId)}" data-layout="color-var-blue-2">${esc(lg.name)}</a> /
         ${esc(match.home.nm)} vs ${esc(match.away.nm)}`);
       document.title = `${match.home.nm} vs ${match.away.nm} · Preview`;
 
@@ -437,9 +437,9 @@
       VoteStore.hydrate([match.id]).then(ok => { if (ok) renderVote(); }).catch(() => {});
     } catch (e) {
       $('#hero').innerHTML = window.mcMarkup(`<div class="empty" role="alert"><strong>Could not load this match right now.</strong><br>
-        <span style="font-size:11px;color:var(--txt-3)">${esc(/HTTP 429/.test(e.message) ? 'Match updates are temporarily busy. Please try again shortly.' : e.message)}</span><br>
-        <button id="retry-match" type="button" class="btn btn-primary" style="margin-top:14px">Retry</button>
-        <a href="sports.html" class="btn btn-ghost" style="margin:14px 0 0 6px">Back to Match Center</a></div>`);
+        <span data-layout="font-size-11px-color-var-txt-3">${esc(/HTTP 429/.test(e.message) ? 'Match updates are temporarily busy. Please try again shortly.' : e.message)}</span><br>
+        <button id="retry-match" type="button" class="btn btn-primary" data-layout="margin-top-14px">Retry</button>
+        <a href="sports.html" class="btn btn-ghost" data-layout="margin-14px-0-0-6px">Back to Match Center</a></div>`);
       const retry = $('#retry-match');
       if (retry) retry.onclick = () => boot();
       $('#ai-side').innerHTML = window.mcMarkup('<h4>AI prediction</h4><p>Match details are unavailable. Retry to load this preview.</p>');

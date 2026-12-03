@@ -196,7 +196,7 @@
     }
 
     $('#d-label').innerHTML = window.mcMarkup(`${esc(label)}
-      <span style="display:block;font-size:10.5px;color:var(--txt-3);font-weight:500;margin-top:1px">${esc(sub)}</span>`);
+      <span data-layout="display-block-font-size-10-5px-color-var-txt-3-font-weight-500-margin-top-1px">${esc(sub)}</span>`);
     $('#d-pick').value = `${anchor.getFullYear()}-${String(anchor.getMonth() + 1).padStart(2, '0')}-${String(anchor.getDate()).padStart(2, '0')}`;
 
     const lgName = lgLabel();
@@ -441,7 +441,7 @@
             const previous = i ? window.LeagueDirectory.group(g.list[i - 1].id) : null;
             const label = window.LeagueDirectory.groups.find(x => x.id === group).en;
             const band = g.sport === 'soccer' && group !== previous ? '<div class="league-band">' + esc(label) + '</div>' : '';
-            return band + `<button type="button" data-league-label="${esc(l.name)}" class="f-item${on ? ' on' : ''}" data-lg="${l.id}" aria-pressed="${on}">
+            return band + `<button type="button" data-league-label="${esc(l.name)}" class="f-item${on ? ' on' : ''}" data-lg="${esc(l.id)}" aria-pressed="${on}">
               <span class="f-box">✓</span>${leagueIcon(l, 'f-ico')}
               <span class="f-nm">${esc(l.name)}</span>
             </button>`;
@@ -618,14 +618,14 @@
     if (!ids.length) {
       box.innerHTML = window.mcMarkup(`<div class="empty">
         <div>No competition selected.</div>
-        <div style="font-size:12px;margin-top:6px">Tick at least one competition in the filters on the left.</div>
+        <div data-layout="font-size-12px-margin-top-6px">Tick at least one competition in the filters on the left.</div>
       </div>`);
       return;
     }
 
     if ((view === 'month' || view === 'upcoming') && ids.length > 1) {
       box.innerHTML = window.mcMarkup(`<div class="empty">${view === 'upcoming' ? 'Schedule' : 'Month view'} shows one competition at a time.<br>
-        <span style="font-size:12px;color:var(--txt-3)">Tick a single competition on the left, or switch to Day / Week.</span></div>`);
+        <span data-layout="font-size-12px-color-var-txt-3">Tick a single competition on the left, or switch to Day / Week.</span></div>`);
       return;
     }
 
@@ -694,7 +694,7 @@
         const sp = box.querySelector('.loading');
         if (!sp || matches.length) return;
         sp.innerHTML = window.mcMarkup('<span class="spin"></span>Fixtures are taking longer than usual.' +
-          '<div style="margin-top:12px"><button class="btn" id="slow-retry" type="button">Retry</button></div>');
+          '<div data-layout="margin-top-12px"><button class="btn" id="slow-retry" type="button">Retry</button></div>');
         const rb = $('#slow-retry');
         if (rb) rb.onclick = () => load(true);
       }, 9000);
@@ -838,8 +838,8 @@
       if (failed && !list.length) {
         box.innerHTML = window.mcMarkup(`<div class="empty">
           <div>The fixtures feed did not respond (${failed} request${failed > 1 ? 's' : ''} failed).</div>
-          <div style="font-size:12px;margin-top:6px">ESPN rate-limits bursts — wait a few seconds and try again.</div>
-          <div style="margin-top:14px"><button class="btn btn-primary" id="retry-load">Retry</button></div>
+          <div data-layout="font-size-12px-margin-top-6px">ESPN rate-limits bursts — wait a few seconds and try again.</div>
+          <div data-layout="margin-top-14px"><button class="btn btn-primary" id="retry-load">Retry</button></div>
         </div>`);
         const rb = $('#retry-load');
         if (rb) rb.onclick = () => load();
@@ -937,11 +937,11 @@
     const isToday = items.some(m => k === dateKeyIn(new Date(), tzFor(m.league)));
     return `<div class="day-group">
       <div class="day-head">
-        <span class="dot-live" style="${isToday ? 'background:var(--blue)' : 'background:var(--txt-3)'}"></span>
-        <span style="font-weight:800;color:${isToday ? 'var(--blue-2)' : 'var(--txt)'}">${esc(fmtDateKey(k))}</span>
-        <span style="font-size:11.5px;color:var(--txt-3)">${items.length} match${items.length === 1 ? '' : 'es'}</span>
-        ${isToday ? '<span class="m-state st-pre" style="margin-left:4px">Today</span>' : ''}
-        ${tag ? `<span class="m-stage" style="margin-left:auto">${esc(tag)}</span>` : ''}
+        <span class="dot-live" data-layout="${isToday ? 'background-var-blue' : 'background-var-txt-3'}" ></span>
+        <span data-layout="${isToday ? 'font-weight-800-color-var-blue-2' : 'font-weight-800-color-var-txt'}" >${esc(fmtDateKey(k))}</span>
+        <span data-layout="font-size-11-5px-color-var-txt-3">${items.length} match${items.length === 1 ? '' : 'es'}</span>
+        ${isToday ? '<span class="m-state st-pre" data-layout="margin-left-4px">Today</span>' : ''}
+        ${tag ? `<span class="m-stage" data-layout="margin-left-auto">${esc(tag)}</span>` : ''}
       </div>
       <div class="match-grid">${items.map(m => anyCard(m, statsCtx)).join('')}</div>
     </div>`;
@@ -983,7 +983,7 @@
       </span>
       ${(m.state === 'post' || m.state === 'in')
         ? `<span class="srow-res${m.state === 'in' ? ' live' : ''}">
-             <b>${m.home.score ?? '-'}<i>–</i>${m.away.score ?? '-'}</b>
+             <b>${esc(m.home.score ?? '-')}<i>–</i>${esc(m.away.score ?? '-')}</b>
              <em>${m.state === 'in' ? 'Live' : 'FT'}</em>
            </span>`
         : locked
@@ -1161,8 +1161,8 @@
         const what = (STATES.find(s => s[0] === stateFilter) || STATES[0])[1].toLowerCase();
         box.innerHTML = window.mcMarkup(`<div class="empty">
           <div>No ${esc(what)} matches in ${esc(lgName)} for this view.</div>
-          <div style="font-size:12px;margin-top:6px">${matches.length} event${matches.length === 1 ? '' : 's'} loaded, all filtered out by status.</div>
-          <div style="margin-top:12px"><button class="btn btn-ghost" id="clear-state">Show every status</button></div>
+          <div data-layout="font-size-12px-margin-top-6px">${matches.length} event${matches.length === 1 ? '' : 's'} loaded, all filtered out by status.</div>
+          <div data-layout="margin-top-12px"><button class="btn btn-ghost" id="clear-state">Show every status</button></div>
         </div>`);
         const cs = $('#clear-state');
         if (cs) cs.onclick = () => { stateFilter = 'all'; applyFilters(); };
@@ -1174,12 +1174,12 @@
       box.innerHTML = window.mcMarkup(view === 'upcoming'
         ? `<div class="empty">
              <div>No more scheduled dates for ${esc(lgName)} in this season calendar.</div>
-             <div style="font-size:12px;margin-top:6px">Knockout ties appear here as soon as the draw is made.</div>
+             <div data-layout="font-size-12px-margin-top-6px">Knockout ties appear here as soon as the draw is made.</div>
            </div>`
         : `<div class="empty">
              <div>No ${esc(lgName)} fixtures in this view.</div>
-             <div style="font-size:12px;margin-top:6px">Try another date range, or tick more competitions on the left.</div>
-             <div id="near" style="margin-top:12px"></div>
+             <div data-layout="font-size-12px-margin-top-6px">Try another date range, or tick more competitions on the left.</div>
+             <div id="near" data-layout="margin-top-12px"></div>
            </div>`);
       if (view !== 'upcoming') findNearest();
       refreshCount();
@@ -1191,7 +1191,7 @@
 
     const warn = lastFailed
       ? `<div class="warn-bar">⚠️ ${lastFailed} feed${lastFailed === 1 ? '' : 's'} did not respond — some events may be missing.
-           <button class="btn btn-ghost" id="retry-soft" style="height:24px;font-size:11.5px;margin-left:8px">Retry</button></div>`
+           <button class="btn btn-ghost" id="retry-soft" data-layout="height-24px-font-size-11-5px-margin-left-8px">Retry</button></div>`
       : '';
 
     if (view === 'upcoming') {
@@ -1265,9 +1265,9 @@
 
     let tail = '';
     if (view === 'upcoming' && sched && sched.remain > 0) {
-      tail = `<div style="text-align:center;margin:8px 0 4px">
+      tail = `<div data-layout="text-align-center-margin-8px-0-4px">
         <button class="btn btn-ghost" id="sched-more">Load ${Math.min(sched.remain, SCHED_STEP)} more match days →</button>
-        <div style="font-size:11.5px;color:var(--txt-3);margin-top:8px">${sched.remain} match day${sched.remain === 1 ? '' : 's'} left before ${esc(shortCompact(sched.end) || 'season end')}</div>
+        <div data-layout="font-size-11-5px-color-var-txt-3-margin-top-8px">${sched.remain} match day${sched.remain === 1 ? '' : 's'} left before ${esc(shortCompact(sched.end) || 'season end')}</div>
       </div>`;
     }
 
@@ -1294,14 +1294,14 @@
     const el = $('#live-stamp');
     if (!el) return;
     if (lastLiveFailed) {
-      el.style.display = '';
+      el.hidden = false;
       el.className = 'live-stamp warn';
-      el.innerHTML = window.mcMarkup(`⚠ Score refresh failed (${lastLiveFailures} feed${lastLiveFailures === 1 ? '' : 's'}). Scores may be out of date. <button id="live-score-retry" type="button" class="btn btn-ghost" style="height:24px;padding:0 8px;font-size:11px;margin-left:6px">Retry</button>`);
+      el.innerHTML = window.mcMarkup(`⚠ Score refresh failed (${lastLiveFailures} feed${lastLiveFailures === 1 ? '' : 's'}). Scores may be out of date. <button id="live-score-retry" type="button" class="btn btn-ghost" data-layout="height-24px-padding-0-8px-font-size-11px-margin-left-6px">Retry</button>`);
       const retry = $('#live-score-retry');
       if (retry) retry.onclick = () => tickLive();
       return;
     }
-    el.style.display = 'none';
+    el.hidden = true;
     el.replaceChildren();
   }
 
