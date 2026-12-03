@@ -1,0 +1,22 @@
+.map-page{min-height:0}.map-stage{min-height:0}
+.brand-official-logo{width:77px;height:52px;object-fit:contain;flex-shrink:0}
+.map-detail-status{font-size:12px}
+.map-controls button:disabled{opacity:.4;cursor:default}
+@media(max-width:780px){.brand{min-width:0;gap:10px}.brand>div{min-width:0}.brand-official-logo{width:58px;height:40px}.brand-name{max-width:min(210px,calc(100vw - 190px))}.brand-sub{max-width:min(220px,calc(100vw - 190px))}.map-top .map-detail-status{display:block!important;font-size:11px;padding:8px 9px}}
+#leonida-map{position:absolute;inset:0;background:radial-gradient(ellipse at center,#368da0,#173445 82%);z-index:0;font:inherit}
+#leonida-map .leaflet-image-layer{image-rendering:auto}
+#leonida-map .leaflet-tile-container img{border:0}
+#leonida-map .leaflet-container{font:inherit}
+.map-base-toggle{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid #ffffff18;border-radius:7px;background:#ffffff05;font-size:13px;color:#c3bacc;margin-bottom:20px}
+.map-base-toggle input{accent-color:var(--pink);width:16px;height:16px}
+.map-base-toggle small{display:block;font-size:11px;margin-top:3px;color:var(--muted)}
+.map-layer-status{font-size:12px;color:#bab4c7;line-height:1.8;margin-top:14px}
+.leonida-marker{background:none!important;border:0!important}
+.leonida-marker .pin{position:relative;left:auto;top:auto;transform:rotate(-45deg);padding:0}
+.map-stage>.map-top,.map-stage>.map-controls,.map-stage>.map-compass,.map-stage>.map-bottom{z-index:500}
+.map-stage .point-card{z-index:600}
+.map-pill{background:#191b26ed}
+.map-bottom button{color:#e6daed}
+.map-stage .leaflet-control-attribution{display:none}
+.console-map-canvas{aspect-ratio:17/22;max-width:425px;margin-left:auto;margin-right:auto}
+@media(max-width:780px){.map-page .map-sidebar{z-index:700}.map-page .map-mobile-btn{z-index:800}.map-stage>.map-top{left:16px}.map-layer-status{font-size:11px}.map-bottom{max-width:calc(100% - 24px)}.map-stage .point-card{width:260px}.console-map-canvas{max-width:100%}}

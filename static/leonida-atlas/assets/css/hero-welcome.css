@@ -1,0 +1,4 @@
+/* Reference-based headline artwork retains its fine white and pink pen strokes. */
+.hero h1.hero-welcome{display:block;width:min(44vw,620px);max-width:100%;margin:0;padding:0;line-height:1;transform:none;overflow:visible}.hero-lettering{display:block;width:100%;height:auto;object-fit:contain}.hero h1.hero-welcome[data-custom-title]{font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(42px,5vw,76px);line-height:1.12;color:#fff1fb;text-shadow:0 0 2px #ff4ba6,2px 3px 0 #8d245b}.hero .hero-copy{margin-top:22px}
+@media(min-width:781px){.map-page{height:calc(100dvh - 88px)}.hero .wrap{padding-top:45px;padding-bottom:45px}}
+@media(max-width:780px){.hero h1.hero-welcome{width:min(80vw,450px);margin-left:-15px}.hero .wrap{padding-top:140px;padding-bottom:25px}.hero .hero-copy{margin-top:10px}}
