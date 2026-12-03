@@ -40,3 +40,6 @@ jobs:
           node-version: ${{ steps.scope.outputs.tools_hmac_gate == 'true' && '24' || '22' }}
       - name: Validate shared rules, files, baseline and affected source
         run: python -B tools/collaboration.py ci --base "$PR_BASE" --head "$PR_HEAD"
+      - name: Verify backup sync retention and offsite readback
+        if: steps.scope.outputs.match_center_backup == 'true'
+        run: sh deploy/fc27-match-center/backup-sync.test.sh

@@ -86,7 +86,20 @@ export function targetFor(method, raw, caller) {
     value => /[\x00-\x1f\x7f\\\ufffd]/u.test(value))) return null;
   const route = method + ' ' + path;
   if (!caller.routes.has(route) || !rules.get(route)?.(query)) return null;
-  return { path, search: query.size ? '?' + query.toString() : '', type: path === grantPath ? 'import' : 'read' };
+  const field = query.get('search[0][field]');
+  const filter = field && { field, value: query.get('search[0][val]'), limit: Number(query.get('limit')) };
+  return { path, search: query.size ? '?' + query.toString() : '', type: path === grantPath ? 'import' : 'read', filter };
+}
+
+export function matchesFilter(result, { field, value, limit }) {
+  // Validate every supported list field if the upstream returns both aliases.
+  const data = result.data;
+  const lists = ['list', 'rows'].filter(key => Object.hasOwn(data ?? {}, key));
+  return lists.length > 0 && lists.every(key => Array.isArray(data[key]) && data[key].length <= limit &&
+    data[key].every(row => {
+      const actual = row?.[field];
+      return actual === value || (field !== 'grant_batch_no' && positive(actual) && String(actual) === value);
+    }));
 }
 
 export function validateGrant(data, caller) {

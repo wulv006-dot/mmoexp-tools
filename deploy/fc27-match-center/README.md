@@ -26,6 +26,8 @@ PR、合并 commit、构建产物 hash：
 | GET /admin/user.MemberCoupon/index | member_id 或 grant_batch_no 精确过滤，limit≤20 |
 | GET /admin/user.Member/index | id 精确过滤，limit=1；仅以获批 M0 临时 caller 探测，正式 caller 默认关闭 |
 
+4. 对 MemberCoupon 分别按 member_id 和 grant_batch_no、对 Member 按 id，使用各自已知匹配样本及已知不匹配样本（例如已确认没有记录的 ID 或批次）。匹配样本逐条比对字段，确认目标记录出现且所有返回记录都属于请求范围。不匹配样本应返回空列表。另用已知有多条记录的会员或批次查询 MemberCoupon，设 limit=1 并确认只返回一条。记录样本类型、预期与实际条数、匹配结论及网关的 502 拒绝情况。真实回执结构、精确过滤和条数限制验证通过后，才给正式 caller 启用相应路由。
+
 ## M3 网关与 SSH
 
 按 [网关说明](../../infra/tools-hmac-gate/README.md) 和 [SSH 说明](../../infra/tools-hmac-tunnel/README.md) 安装。读回两端监听、经隧道健康、只读白名单、未认证及未登记请求被拒绝、审计脱敏。记录相关 RPG 服务发布前后的健康状态。
@@ -56,7 +58,7 @@ MC_GATEWAY_SECRET_FILE=/etc/mmoexp-match-center/gate-token
 
 4. 在公共 ingress server 加载 public.locations.conf，放在原 /tools/ 通配入口之前。根据实际链路配置 nginx real_ip 信任源，确认应用取得可信客户端地址，X-Forwarded-Proto 与用户侧 HTTPS 一致。管理入口在 nginx http 层单独加载 admin.server.conf，替换专用 DNS、证书；如启用 IP 白名单，先核对可信客户端地址和允许网段。执行 nginx -t 后 reload。
 5. 先读回本机两个监听、公开 health、后台登录页；再验证 183 ingress 和主站。核对无尾斜杠入口返回 308、尾斜杠页面和静态资源可用、/api/board 逐段读取、主站登录 Cookie 或同源令牌交接有效、公共前缀的管理路径和 /mc-admin/ 均返回 404。验证管理专用证书、HSTS、登录及锁定，复核 /tools 现役卡片。获批后执行测试账号端到端和备份恢复，记录订单、批次、到账及重复操作结果。
-6. 安装 backup-sync unit、timer 和 /opt/mmoexp-match-center/ops/backup-sync.sh。在 root 所有的 0600 backup-sync.env 配置 BACKUP_TARGET，示例目标为 backup@backup.example.invalid:/srv/backup/fc27-match-center。在 backup-ssh.conf 配置专用 identity、固定 known_hosts 和非交互登录。异地目标权限限于本任务所需。timer 每日同步完整 bundle；完成包超过 14 天且本次同步成功后才清理。首次验收检查同步退出码、异地 manifest 和哈希，再用应用工具还原到隔离目录。同步失败或未完成的备份留本地排查。
+6. 安装 backup-sync unit、timer 和 /opt/mmoexp-match-center/ops/backup-sync.sh。在 root 所有的 0600 backup-sync.env 配置 BACKUP_TARGET，示例目标为 backup@backup.example.invalid:/srv/backup/fc27-match-center。在 backup-ssh.conf 配置专用 identity、固定 known_hosts 和非交互登录。异地目标权限限于本任务所需。timer 每日同步经 manifest 校验的完整 bundle，主机需有 Python 3.11+ 与 rsync。每次保留按 manifest 创建时间最新的一份已验证本地包。其余超过 14 天的旧包须从异地独立读回，逐文件核验大小和 SHA-256，再比较两端 manifest 原始字节。可用空间需容纳一份临时读回包。核验失败时保留待清理包并使服务非零退出。首次验收检查同步退出码、异地 manifest 和哈希，再用应用工具还原到隔离目录。同步失败或未完成的备份留本地排查。
 
 ## M5 上架
 

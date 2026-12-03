@@ -239,7 +239,8 @@ def diff_paths(root, base, head):
     return paths
 
 def classify(paths):
-    result = {"backend": False, "frontend": False, "docker": False, "assets": False, "tools_hmac_gate": False}
+    result = {"backend": False, "frontend": False, "docker": False, "assets": False,
+              "tools_hmac_gate": False, "match_center_backup": False}
     for path in paths:
         safe_path(path)
         if path.startswith(("server/", "db/")):
@@ -248,6 +249,8 @@ def classify(paths):
             result["frontend"] = True
         elif path.startswith("infra/tools-hmac-gate/"):
             result["tools_hmac_gate"] = True
+        elif path.startswith("deploy/fc27-match-center/backup-sync"):
+            result["match_center_backup"] = True
         elif path.startswith(("infra/tools-hmac-tunnel/", "deploy/fc27-match-center/")):
             # Standalone host templates are not inputs of the Docker image.
             pass

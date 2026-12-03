@@ -99,6 +99,7 @@ class Guards(unittest.TestCase):
         self.assertTrue(c.classify(["server/service/gateway.go"])["backend"])
         self.assertTrue(c.classify(["web/package-lock.json"])["frontend"])
         self.assertTrue(c.classify(["deploy/start.sh"])["docker"])
+        self.assertTrue(c.classify(["deploy/fc27-match-center/backup-sync.sh"])["match_center_backup"])
         self.assertEqual(
             [key for key, enabled in c.classify([
                 "infra/tools-hmac-gate/gate.test.mjs",
