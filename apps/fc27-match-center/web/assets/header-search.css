@@ -1,0 +1,38 @@
+/* Compact account entry and scoped team search. */
+.topbar .header-account{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:36px;padding:0 15px;border:1px solid #3976c7;border-radius:6px;background:#195bb6;color:#fff;font:600 13px/1.2 inherit;white-space:nowrap;cursor:pointer;}
+.topbar .header-account:hover{background:#246bc8}.topbar .header-account:focus-visible{outline:2px solid #a6ccff;outline-offset:3px}
+.fixture-searchbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 0 16px;min-width:0;grid-column:1/-1}
+.fixture-search-field{display:flex;align-items:center;gap:9px;width:min(340px,100%);min-width:0;box-sizing:border-box;padding:0 12px;border:1px solid var(--line,#ccd5df);border-radius:6px;background:var(--card,#fff);color:var(--txt-3,#64748b);height:40px}
+.fixture-search-field:focus-within{border-color:#5794ea;box-shadow:0 0 0 2px #5794ea25}.fixture-search-field svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.7}
+.fixture-search-field input{width:100%;min-width:0;border:0!important;outline:none!important;box-shadow:none!important;background:transparent!important;color:var(--txt,#162532);font:inherit;font-size:13px;padding:0;height:36px}
+.fixture-search-field input::-webkit-search-cancel-button{display:none}.fixture-search-field button{flex:none;border:0;background:transparent;color:inherit;font-size:22px;cursor:pointer;padding:3px;line-height:1}
+.fixture-search-field button[hidden]{display:none}.fixture-search-scope{font-size:11px;color:var(--txt-3,#64748b)}.fixture-search-empty .btn{margin-top:14px}
+[data-theme="dark"] .fixture-search-field{background:#192633;border-color:#35485a;color:#aebfd0}[data-theme="dark"] .fixture-search-field input{color:#e7eff7}
+@media(max-width:760px){.topbar .top-actions{gap:4px!important}.topbar .header-account{min-height:30px;padding:0 9px;font-size:11px}.fixture-searchbar{margin:10px 0 12px;gap:6px;align-items:stretch;flex-direction:column}.fixture-search-field{width:100%;height:38px}.fixture-search-scope{font-size:10px}.topbar .mypick-btn{padding-left:6px!important;padding-right:6px!important}}
+
+.topbar .header-account{font-family:inherit;font-weight:600;font-size:13px;line-height:1.2}
+.topbar .top-actions>.header-account{order:5}
+.topbar .arena-prediction-row{min-width:0;overflow-wrap:anywhere}
+.topbar .arena-prediction-row>*{min-width:0;max-width:100%}
+@media(max-width:760px){.topbar .top-actions>.header-account{grid-column:3;grid-row:1;justify-self:end}.topbar .top-actions>.tz-pick{grid-column:2;grid-row:1}}
+@media(max-width:760px){.topbar .header-account{grid-column:2;grid-row:1;width:auto;min-width:58px;font-size:11px}.topbar .mypick{display:none!important}.topbar .primary-nav{grid-row:2}.topbar .tz-pick{grid-column:3;grid-row:1}}
+
+/* Keep My picks directly accessible in the mobile navigation row. */
+@media(max-width:760px){
+ .topbar .primary-nav{grid-column:1/-1;grid-row:2;width:75%!important;justify-self:start;margin-left:0;box-sizing:border-box}
+ .topbar .top-actions .mypick{display:flex!important;grid-column:1/-1!important;grid-row:2!important;justify-self:end;align-self:stretch;width:25%;min-width:0;height:40px;position:relative}
+ .topbar .mypick-btn{display:flex;align-items:center;justify-content:center;width:100%;height:40px;min-height:40px;gap:5px;padding:0 3px!important;border:0;border-radius:0;background:transparent;color:#bdcad7;font-size:12px;white-space:nowrap;box-sizing:border-box}
+ .topbar .mypick-btn:hover,.topbar .mypick-btn[aria-expanded="true"]{background:#4679b61c;color:var(--blue,#82b9ff)}
+ .topbar .mypick-btn:focus-visible{outline:2px solid #79adf2;outline-offset:-3px;border-radius:4px}
+ .topbar .mypick-ico{display:none}.topbar .primary-nav>a.btn{font-size:12px;padding-inline:2px}
+ .topbar .mypick-menu{max-width:calc(100vw - 24px);box-sizing:border-box}
+}
+@media(max-width:359px){.topbar .primary-nav>a.btn,.topbar .mypick-btn{font-size:11px}}
+/* Stable first-row tools; My picks stays beside the main links below. */
+@media(max-width:760px){
+ .topbar .site-brand{min-width:0}
+ .topbar .site-brand-logo{max-width:100%;height:auto}
+ .topbar .top-actions>.header-account{width:76px;box-sizing:border-box;padding-inline:8px}
+ .topbar .top-actions .tz-btn{width:76px;min-width:0;box-sizing:border-box;gap:4px}
+ .topbar .top-actions .tz-cur{min-width:0;max-width:38px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}

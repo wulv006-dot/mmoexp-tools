@@ -1,0 +1,93 @@
+/* Shared layout rhythm. Business rules and outcome colours remain unchanged. */
+.topbar>.wrap{gap:24px}
+.topbar .primary-nav{align-self:center;align-items:center}
+.topbar .primary-nav>a.btn{display:flex;align-items:center;justify-content:center;padding-inline:18px}
+.topbar .mypick-btn,.topbar .tz-btn{min-height:38px;border-radius:6px}
+.topbar .mypick-btn:focus:not(:focus-visible),.topbar .tz-btn:focus:not(:focus-visible){outline:none;box-shadow:none}
+.home-match-first>.arena-panel{margin-bottom:28px;gap:20px}
+.arena-member-head{flex-wrap:wrap;row-gap:8px}
+.arena-member-head>*{min-width:0}
+.arena-score .arena-balance{font-variant-numeric:tabular-nums}
+.arena-featured-rewards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.arena-featured-rewards>.arena-goal{min-width:0}
+.arena-goal-footer{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.arena-goal-stock{white-space:nowrap;font-variant-numeric:tabular-nums}
+.arena-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.arena-actions>button{min-width:0;line-height:1.4}
+.match-grid>.match{display:flex;flex-direction:column;min-width:0}
+.match .m-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;min-height:36px}
+.match .m-time{margin-left:auto}
+.match .vhead{align-items:flex-start;line-height:1.5}
+.match .vote-note{overflow-wrap:anywhere}
+.match .m-bottom{margin-top:auto;padding-top:12px}
+.match .m-bottom a{min-height:32px;display:inline-flex;align-items:center;justify-content:flex-end}
+.fixture-summary{gap:10px 18px;line-height:1.6}
+.filters,.mc-side,.feed{min-width:0}
+.mc-side{display:grid;gap:16px}
+.mc-side .side-card{margin:0;padding:18px;line-height:1.7}
+.reward-shop-grid{align-items:stretch}
+.reward-product{min-width:0;display:flex;flex-direction:column}
+.reward-product-body{flex:1;display:flex;flex-direction:column}
+.reward-card-action{margin-top:auto;padding-top:14px}
+.reward-stock{line-height:1.6;overflow-wrap:anywhere}
+.arena-calendar-top{align-items:center;gap:12px;flex-wrap:wrap}
+.arena-calendar-nav{display:flex;gap:5px;align-items:center}
+.arena-calendar-nav button{min-height:32px;min-width:32px}
+.arena-monthly-rule{line-height:1.7}
+.arena-dialog label{line-height:1.5}
+.arena-dialog input,.arena-dialog select,.arena-dialog textarea{max-width:100%;box-sizing:border-box}
+@media(min-width:761px){
+ .topbar .primary-nav>a.btn{height:56px;min-height:56px}
+ .home-match-first>.arena-panel:has(>.home-banner-carousel){align-items:stretch}
+ .home-match-first>.arena-panel>.home-banner-carousel{min-height:0}
+ .home-match-first>.arena-panel>.home-banner-carousel>.home-feature-banner{min-height:0;height:100%}
+ .home-match-first>.arena-panel>.arena-member{padding:20px 22px}
+ .home-match-first .arena-featured-rewards .arena-goal{min-height:108px;padding-top:12px;padding-bottom:12px}
+ .home-match-first .arena-member>.arena-actions{margin-top:14px}
+ .home-match-first .arena-member .arena-score{margin-bottom:8px}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .topbar>.wrap{gap:12px}
+ .topbar .primary-nav>a.btn{padding-inline:12px}
+ .topbar .mypick-btn,.topbar .tz-btn{padding-inline:8px}
+ .home-match-first .arena-panel:has(>.home-banner-carousel){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .arena-featured-rewards .arena-goal strong{font-size:23px}
+}
+@media(max-width:760px){
+ .topbar>.wrap{gap:4px 6px}
+ .topbar .primary-nav{gap:0;min-width:0}
+ .topbar .primary-nav>a.btn{padding-inline:5px;font-size:12px;white-space:nowrap}
+ .topbar .mypick-btn,.topbar .tz-btn{max-width:100%;font-size:10px;min-height:34px}
+ .home-match-first>.arena-panel{gap:10px;margin-top:12px;margin-bottom:16px}
+ .home-match-first .arena-panel>.arena-member{padding:12px 14px}
+ .home-match-first .arena-panel>.home-banner-carousel,.home-match-first .home-banner-carousel>.home-feature-banner{height:120px;min-height:120px}
+ .home-match-first .arena-member-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;margin-bottom:8px;gap:8px}
+ .home-match-first .arena-member-head .arena-eyebrow{font-size:8px;letter-spacing:.5px;line-height:1.5}
+ .home-match-first .arena-member-head .arena-email-bonus{font-size:9px;margin-top:4px}
+ .home-match-first .arena-member-head .arena-account-status{font-size:9px;min-height:24px;padding:3px 0;white-space:nowrap}
+ .home-match-first .arena-score .arena-balance{font-size:32px}
+ .home-match-first .arena-featured-rewards .arena-goal{padding-block:9px;min-height:0}
+ .arena-featured-rewards .arena-goal strong{font-size:21px}
+ .arena-featured-rewards .arena-goal+.arena-goal{padding-left:12px}
+ .arena-goal-cost,.arena-goal-footer{font-size:10px}
+ .home-match-first .arena-actions{margin-top:10px;gap:8px}
+ .home-match-first .arena-actions>button{min-height:40px;padding:8px 6px;font-size:11px}
+ .home-match-first>#hot{padding-top:4px}
+ .sec-head{margin-bottom:4px}
+ .sec-head h2{font-size:21px;line-height:1.3}
+ .cat-row{margin-bottom:12px}
+ .match-grid{gap:12px}
+ .match .m-top{min-height:30px;gap:5px 7px}
+ .match .m-top .m-time{flex:initial;margin-top:0;margin-left:auto;font-size:10px}
+ .match>.row{padding-block:14px 12px}
+ .match .vhead{margin-top:12px}
+ .match .m-bottom{padding-top:10px}
+ .reward-shop-grid{gap:12px}
+ .reward-product-body{padding:14px}
+ .arena-calendar-top{gap:10px}
+ .arena-calendar-grid{table-layout:fixed;width:100%}
+ .arena-calendar-grid td{min-width:0}
+ .arena-monthly-rule{font-size:11px}
+ .footer-heading{gap:12px}
+}
+@media(max-width:360px){.match .m-top .m-time{flex-basis:100%;margin-left:0}.arena-featured-rewards .arena-goal strong{font-size:19px}}

@@ -1,0 +1,9 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const values=new Map(),g={window:null,crypto,Event:class{},dispatchEvent(){},localStorage:{getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v)}};g.window=g;vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../web/assets/arena-store.js'),'utf8'),g);const A=g.ArenaStore,r=A.rules();r.dailyTickets=10;r.checkin={enabled:true,timeZone:'Europe/London',resetTime:'00:00'};A.saveRules(r);
+const at=s=>Date.parse(s),s={verified:true,email:'test@example.com',balance:0,tickets:1,picks:[],redemptions:[],ledger:[]};
+assert.equal(A.checkinWindow(at('2026-07-01T22:59:59Z')).day,'2026-07-01');assert.equal(A.checkinWindow(at('2026-07-01T23:00:00Z')).day,'2026-07-02');
+A.claimDaily(s,at('2026-07-01T23:00:00Z'));assert.equal(s.tickets,11);assert.equal(s.balance,0);assert.throws(()=>A.claimDaily(s,at('2026-07-02T22:59:59Z')),/daily_claimed/);A.claimDaily(s,at('2026-07-04T10:00:00Z'));assert.equal(A.dailyStatus(s,at('2026-07-04T10:00:00Z')).monthCount,2,'missed days preserve monthly count');assert.equal(A.dailyStatus(s,at('2026-08-01T10:00:00Z')).monthCount,0,'new month resets count');assert.equal(s.tickets,21,'tickets remain after month reset');
+const spring=A.checkinWindow(at('2026-03-29T12:00:00Z'));assert.equal(spring.nextResetAt,'2026-03-29T23:00:00.000Z');const fall=A.checkinWindow(at('2026-10-25T12:00:00Z'));assert.equal(fall.nextResetAt,'2026-10-26T00:00:00.000Z');
+r.checkin.resetTime='03:00';A.saveRules(r);assert.equal(A.checkinWindow(at('2026-07-02T01:59:59Z')).day,'2026-07-01');assert.equal(A.checkinWindow(at('2026-07-02T02:00:00Z')).day,'2026-07-02');
+console.log('PASS: London summer/winter reset, daylight-saving transition, configured reset time, daily uniqueness, missed days and monthly count; ticket/coin separation.');

@@ -1,0 +1,31 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return {promise,resolve,reject};};
+const response=d=>({ok:true,json:async()=>d});
+(async()=>{
+ const calls=[],events=[],state={balance:0};
+ const g={console,AbortSignal,Event:class{constructor(type){this.type=type;}},dispatchEvent:e=>events.push(e.type),addEventListener(){},ArenaStore:{read:()=>state,write(){}},ArenaRemote:{refresh:async()=>{},resetAccount(){}},fetch:(url)=>{const d=deferred();calls.push({url,...d});return d.promise;}};g.window=g;g.MatchMainSite={appFetch:(...args)=>g.fetch(...args)};
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../web/assets/email-auth.js'),'utf8'),g);
+ calls[0].resolve(response({account:{id:'A',email:'a@example.com'}}));await g.ArenaAuth.ready;assert.equal(g.ArenaAuth.account.id,'A');
+ const first=g.ArenaAuth.refresh(),second=g.ArenaAuth.refresh();assert.equal(calls.length,2,'concurrent refreshes share request');calls[1].reject(Error('offline'));await Promise.all([first,second]);assert.equal(g.ArenaAuth.account.id,'A','network failure is not logout');
+ const slow=g.ArenaAuth.refresh(),logout=g.ArenaAuth.logout();calls[3].resolve(response({ok:true}));await logout;assert.equal(g.ArenaAuth.account,null);calls[2].resolve(response({account:{id:'A'}}));await slow;assert.equal(g.ArenaAuth.account,null,'old me response cannot restore logged-out account');
+ const pending=[],writes=[];const remote={window:null,console,AbortSignal,crypto:require('node:crypto'),Event:g.Event,CustomEvent:class{},localStorage:{getItem(){return null;},setItem(){}},document:{body:{append(){}},createElement(){return {setAttribute(){},style:{}};},getElementById(){return null;}},dispatchEvent(){},addEventListener(){},setInterval(){},ArenaStore:{rulesKey:'rules',read:()=>({serverManaged:true}),write:s=>writes.push(s)},fetch:()=>{const d=deferred();pending.push(d);return d.promise;}};remote.window=remote;remote.MatchMainSite={appFetch:(...args)=>remote.fetch(...args)};
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../web/assets/arena-remote.js'),'utf8'),remote);
+ const fresh=remote.ArenaRemote.refresh({force:true});pending[1].resolve(response({state:{accountId:'B'}}));await fresh;pending[0].resolve(response({state:{accountId:'A'}}));await remote.ArenaRemote.ready;assert.equal(writes.length,1);assert.equal(writes[0].accountId,'B');
+ const oldRefresh=remote.ArenaRemote.refresh();
+ const mutation=remote.ArenaRemote.action('daily',{});
+ pending[3].resolve(response({state:{accountId:'B',balance:20},result:{ok:true}}));await mutation;
+ pending[2].resolve(response({state:{accountId:'B',balance:0}}));await oldRefresh;
+ assert.equal(writes.at(-1).balance,20,'late refresh cannot erase a successful mutation');
+ const duringMutation=remote.ArenaRemote.action('daily',{}),duringRefresh=remote.ArenaRemote.refresh();
+ pending[4].resolve(response({state:{accountId:'B',balance:40},result:{ok:true}}));await duringMutation;
+ pending[5].resolve(response({state:{accountId:'B',balance:20}}));await duringRefresh;
+ assert.equal(writes.at(-1).balance,40,'refresh started during mutation cannot restore old funds');
+ const shared=new Map(),versionWrites=[];
+ function view(){const v={...remote,window:null,localStorage:{getItem:k=>shared.get(k)||null,setItem:(k,value)=>shared.set(k,value)},ArenaStore:{rulesKey:'rules',read:()=>({serverManaged:true}),write:s=>versionWrites.push(s)},fetch:()=>new Promise(()=>{})};v.window=v;v.MatchMainSite={appFetch:(...args)=>v.fetch(...args)};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../web/assets/arena-remote.js'),'utf8'),v);return v;}
+ const tab1=view(),tab2=view(),packet=(revision,balance,epoch='one',at=1,owner='account:test')=>({state:{serverManaged:true,balance},owner,revision,snapshotEpoch:epoch,snapshotEpochAt:at});
+ tab1.ArenaRemote.publish(packet(10,5));tab2.ArenaRemote.publish(packet(12,0));tab1.ArenaRemote.publish(packet(11,5));assert.equal(versionWrites.at(-1).balance,0,'late snapshot cannot undo admin correction published by another tab');assert.equal(versionWrites.length,2);
+ tab1.ArenaRemote.publish(packet(1,20,'two',2));assert.equal(versionWrites.at(-1).balance,20,'new server instance may start at a lower version');tab2.ArenaRemote.publish(packet(999,5,'one',1));assert.equal(versionWrites.at(-1).balance,20,'old server response cannot undo post-restart state');
+ tab1.ArenaRemote.publish(packet(1,7,'two',2,'account:other'));assert.equal(versionWrites.at(-1).balance,7,'versions must be scoped to the account');
+ console.log('PASS: refresh deduplication, offline identity, logout and mutation races, cross-tab/admin stale snapshots, account-scoped versions and server restart epochs.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

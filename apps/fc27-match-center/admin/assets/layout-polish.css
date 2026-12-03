@@ -1,0 +1,109 @@
+/* Back-office layout: consistent controls, stable tables, compact editors. */
+body{font-size:13px}
+.view{padding:24px;gap:20px}
+.view>.card{margin:0}
+.view,.view>.card,.product-list,.product-filters{min-width:0;max-width:100%}
+.tbl-wrap{width:100%;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.card{border-radius:9px;box-shadow:0 2px 8px #182a4210}
+.topbar{min-height:64px;gap:10px;padding:12px 24px}
+.topbar h2{font-size:15px;font-weight:650}
+.topbar .stamp{font-size:10px;white-space:nowrap}
+.side{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.side .brandline{padding-bottom:18px;margin-bottom:12px}
+.side .nav{gap:4px}
+.side .nav a{min-height:42px;padding:10px 12px;border-radius:6px;font-size:13px;font-weight:500;line-height:1.4}
+.side .nav a .ico{flex:0 0 18px}
+.side .side-foot{padding-top:14px;margin-top:20px}
+.btn{height:34px;border-radius:5px;justify-content:center;font-weight:550}
+.btn.sm{height:28px;border-radius:4px}
+.btn:focus:not(:focus-visible){outline:none;box-shadow:none}
+.inp,.sel{min-height:36px;border-radius:5px;line-height:1.5}
+textarea.inp{min-height:84px;resize:vertical}
+.lbl{font-size:12px;line-height:1.6;margin-bottom:6px}
+.hint{font-size:11px;line-height:1.7;overflow-wrap:anywhere}
+.row{row-gap:10px}
+.grid>*{min-width:0}
+.tbl{font-size:12px;font-variant-numeric:tabular-nums}
+.tbl th{padding:12px 14px;white-space:nowrap;font-size:11px;font-weight:600;background:#f7f9fc}
+.tbl td{padding:14px;line-height:1.6;vertical-align:middle}
+.tbl td .sub{line-height:1.6}
+.tbl td .btn+.btn{margin-left:4px}
+.product-filters{padding:20px;margin-bottom:0}
+.product-filters form{gap:14px 18px;grid-template-columns:minmax(200px,2fr) repeat(3,minmax(120px,1fr)) auto}
+.product-filters label{min-width:0}
+/* Keep the transparent switch input inside its label's clipping context.
+   Otherwise absolute inputs in horizontally scrolling tables enlarge the mobile
+   layout viewport and shift native click/scroll coordinates. */
+.sw{position:relative}
+.sw input{top:0;left:0;margin:0}
+.product-filters label .inp{margin-top:6px}
+.product-toolbar{padding:14px 18px;gap:12px}
+.product-toolbar>.row{gap:8px;align-items:center}
+.product-table td:nth-child(3){max-width:270px}
+.product-table th:last-child,.product-table td:last-child{position:sticky;right:0;background:var(--panel);min-width:112px;box-shadow:-5px 0 10px #17283b08;z-index:2}
+.product-table th:last-child{background:#f7f9fc}
+.product-table td:nth-child(3) b{font-size:13px;margin:4px 0}
+.product-pagination{padding:14px 18px;gap:10px}
+.product-modal{max-height:calc(100dvh - 40px);border-radius:10px}
+.product-modal-head{padding:18px 24px;align-items:center;background:var(--panel);position:sticky;top:0;z-index:3}
+.product-modal-head h3{font-size:17px;margin:0 0 4px;line-height:1.5}
+.product-modal-head p{font-size:12px;line-height:1.6}
+.product-modal-head>[data-close]{width:32px;height:32px;flex-shrink:0}
+.product-modal .field{margin-bottom:16px}
+.product-form-grid{padding:22px 24px;gap:24px 30px}
+.product-modal-foot{padding:14px 24px;gap:10px;z-index:5;box-shadow:0 -3px 12px #17283b08}
+.product-modal-foot .btn{min-width:84px;height:36px}
+#product-modal #coupon-fields{gap:8px 24px;padding:20px!important;background:#f7f9fc}
+#product-modal #coupon-fields>.field{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-bottom:10px}
+#product-modal #coupon-fields>.field>.lbl{width:auto;max-width:none;margin:0;white-space:normal}
+#product-modal #coupon-fields>.field>.inp{width:100%;max-width:none;flex:none}
+#product-modal .coupon-scope-row{padding:16px;border-radius:6px;border:1px solid var(--line)}
+.product-image-preview{height:164px}
+#banner-editor img{max-height:150px;object-fit:contain}
+#banner-editor fieldset{background:#f7f9fc}
+.auth-card{border-radius:12px;padding:30px}
+@media(max-width:1200px){.product-filters form{grid-template-columns:repeat(2,minmax(0,1fr))}.product-filters form>.row{grid-column:1/-1}}
+@media(max-width:760px){
+ html{overflow-x:clip}
+ .shell,.shell.nav-compact{grid-template-columns:minmax(0,1fr)}
+ .shell>.side{position:static;height:auto;padding:14px;overflow:hidden}
+ .side .brandline{padding:0 0 10px;margin:0 0 10px}
+ .side .nav-group-label,.side .side-foot{display:none}
+ .side .nav{display:flex;flex-direction:row;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding-bottom:5px}
+ .side .nav a{flex:0 0 auto;min-height:38px;padding:8px 10px;white-space:nowrap;font-size:12px}
+ .shell.nav-compact>.side{display:none}
+ .view{padding:14px;gap:14px}
+ .topbar{padding:10px 14px;min-height:58px;gap:8px;flex-wrap:wrap}
+ .topbar .admin-crumb{display:none}
+ .topbar h2{font-size:14px}
+ .topbar .stamp{font-size:9px}
+ .product-filters{padding:16px}
+ .product-toolbar{padding:12px}
+ .product-pagination{padding:12px;justify-content:flex-start}
+ .tbl th,.tbl td{padding:10px 12px}
+ .product-modal,#product-modal{width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
+ .product-modal-head,#product-modal .product-modal-head{padding:16px}
+ .product-form-grid,#product-modal .product-form-grid{padding:16px;gap:18px}
+ .product-modal-foot{padding:12px 16px}
+ .product-modal-foot .btn{min-height:40px}
+ .auth{padding:18px}
+ .auth-card{padding:24px}
+}
+@media(max-width:500px){.product-filters form{grid-template-columns:minmax(0,1fr)}.product-toolbar>.row{width:100%}.product-modal .grid.two{grid-template-columns:minmax(0,1fr)}.topbar .stamp{display:none}}
+
+/* Keep dense administration tools inside their own scrolling surfaces. */
+html{overflow-x:clip}
+.view>*,.product-toolbar>*,.product-toolbar>.row{min-width:0;max-width:100%}
+.product-toolbar>.row{flex-wrap:wrap}
+.product-toolbar label{flex-wrap:wrap;align-items:center}
+.product-list .tbl-wrap{display:block;overflow-x:auto}
+.product-image-preview{display:flex;align-items:center;justify-content:center;height:164px}
+.product-image-preview img{display:block;width:100%;height:100%;max-width:100%;max-height:164px;min-width:0;min-height:0;object-fit:contain}
+.product-modal-head{gap:16px}
+.product-modal-head>div{min-width:0}
+.product-modal .hint{white-space:normal;overflow-wrap:anywhere}
+.ops-dialog>.ops-heading{position:sticky;top:-24px!important;margin-top:-24px;padding-top:24px;padding-bottom:12px;background:var(--panel);border-bottom:1px solid var(--line);z-index:4}
+.ops-dialog .ops-heading h3{line-height:1.5;overflow-wrap:anywhere}
+.ops-dialog .ops-heading>[data-close]{flex-shrink:0}
+.ops-filters label,.product-filters label{line-height:1.6}
+.ops-filter-actions .btn{min-height:36px}

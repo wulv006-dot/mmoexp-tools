@@ -239,13 +239,15 @@ def diff_paths(root, base, head):
     return paths
 
 def classify(paths):
-    result = {"backend": False, "frontend": False, "docker": False, "assets": False}
+    result = {"backend": False, "frontend": False, "docker": False, "assets": False, "match_center": False}
     for path in paths:
         safe_path(path)
         if path.startswith(("server/", "db/")):
             result["backend"] = True
         elif path.startswith("web/"):
             result["frontend"] = True
+        elif path.startswith("apps/fc27-match-center/"):
+            result["match_center"] = True
         elif path == "Dockerfile" or path == ".dockerignore" or path.startswith("deploy/"):
             result["docker"] = True
         elif path.startswith(("runtime/", "static/")):
@@ -291,6 +293,14 @@ def ci(root, base, head):
         run([executable("go"), "test", "./..."], root / "server", capture=False)
     if scope["frontend"]:
         frontend_build(root)
+    if scope["match_center"]:
+        npm = executable("npm")
+        with tempfile.TemporaryDirectory(prefix="mmoexp-tools-match-center-") as temp:
+            target = Path(temp) / "app"
+            shutil.copytree(root / "apps" / "fc27-match-center", target,
+                            ignore=shutil.ignore_patterns("node_modules", "data", "release"))
+            run([npm, "ci", "--no-audit", "--no-fund"], target, capture=False)
+            run([npm, "test"], target, capture=False)
     if scope["docker"]:
         docker = executable("docker")
         run([docker, "info"], root)

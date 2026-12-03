@@ -1,0 +1,24 @@
+{
+  "name": "mmoexp-match-center",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node scripts/build-release.cjs --check && node scripts/check-subpaths.cjs && node scripts/test-regression.cjs && node --test scripts/test-match-center.cjs",
+    "release": "node scripts/build-release.cjs",
+    "verify:release": "node scripts/verify-release.cjs",
+    "backup": "node scripts/backup-bundle.cjs",
+    "admin:password": "node scripts/admin-password.cjs",
+    "test:browser": "node scripts/test-subpath-browser.cjs"
+  },
+  "dependencies": {
+    "dompurify": "3.5.1",
+    "nodemailer": "10.4.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  }
+}

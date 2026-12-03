@@ -1,0 +1,171 @@
+/* Matchday interface: shared surfaces, clear hierarchy, compact mobile rhythm. */
+html[data-theme="light"]{--bg:#f4f5f6;--panel:#fff;--panel-2:#f6f8fa;--line:#dfe5eb;--txt:#172431;--txt-2:#394c60;--txt-3:#617387;--blue:#1859bb}
+html[data-theme="dark"]{--bg:#0e151d;--panel:#17212c;--panel-2:#1c2936;--line:#2b3c4e;--txt:#edf3f9;--txt-2:#c3d0de;--txt-3:#9bafc2;--blue:#8dbbff}
+body{font-family:Arial,"Helvetica Neue",sans-serif;color:var(--txt);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select{font-family:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #6b9fe7;outline-offset:4px}
+.topbar{background:#101a24;border-bottom:1px solid #293746;box-shadow:none}
+.primary-nav>a.btn{font-size:13px;font-weight:600;letter-spacing:.01em}
+.primary-nav>a.btn:hover{background:#ffffff08}
+.home-match-first>.arena-panel{gap:20px;margin-top:24px;margin-bottom:30px}
+.home-banner-carousel,.home-feature-banner{border-radius:10px}
+.home-banner-carousel{box-shadow:0 3px 14px #0b1b3012}
+.home-feature-copy strong{font-size:clamp(27px,3vw,40px);line-height:1.12;letter-spacing:-1.2px;max-width:460px}
+.home-feature-label,.home-feature-brand{letter-spacing:.1em}
+.home-feature-description{font-size:13px;color:#d4e0e9}
+.arena-panel .arena-member{border:1px solid var(--line);border-top:3px solid #2463b7;border-radius:10px;background:var(--panel);box-shadow:0 3px 14px #0b1b3008;padding:22px 24px}
+.arena-panel .arena-member:before{display:none}
+.arena-eyebrow{color:var(--txt-3);font-size:10px;font-weight:700;letter-spacing:1.1px}
+.arena-email-bonus{letter-spacing:0;font-size:11px;font-weight:500;margin-top:5px;color:var(--blue)}
+.arena-member-head{align-items:flex-start;gap:12px}
+.arena-account-status{font-size:11px;line-height:1.5;border-radius:5px}
+.arena-score .arena-balance{font-size:44px;line-height:1.1;letter-spacing:-1.8px;font-weight:700;color:var(--txt);gap:8px}
+.arena-score .arena-balance small{font-size:10px;letter-spacing:.08em;margin-bottom:4px}
+.arena-score p{font-size:12px;color:var(--txt-3);margin:8px 0}
+.arena-featured-rewards{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:12px}
+.arena-featured-rewards .arena-goal{background:transparent;border-radius:0;padding:15px 0;min-height:120px;text-align:left}
+.arena-featured-rewards .arena-goal+.arena-goal{padding-left:18px}
+.arena-goal-kicker{font-size:9px;color:var(--txt-3);letter-spacing:.07em}
+.arena-featured-rewards .arena-goal strong{font-family:inherit;font-size:26px;letter-spacing:-.8px;font-weight:700}
+.arena-goal-cost,.arena-goal-footer{font-size:10px;line-height:1.6}
+.arena-actions>button,.arena-dialog button[type="submit"],.reward-card-action button{background:#1859bb;color:white;border-radius:6px;min-height:42px;font-size:12px;font-weight:600;box-shadow:none}
+.arena-actions>.arena-secondary{background:var(--panel-2);color:var(--txt-2);border-color:var(--line)}
+.arena-checkin-link{font-size:11px;line-height:1.5}
+.sec-head{align-items:center;gap:12px;padding-bottom:14px;border-bottom:2px solid var(--txt)}
+.sec-head h2,.mc-h1,.reward-store-head h2{font-family:inherit;font-weight:700;letter-spacing:-.6px}
+.sec-head h2{font-size:24px}
+.sec-head .sub{color:var(--txt-3);font-size:12px}
+.sec-head .more{font-size:12px;font-weight:600}
+.cat-row{border-bottom:1px solid var(--line);margin-bottom:16px;gap:8px;padding:10px 0}
+.cat-row .cat-chip{border-radius:6px;transition:background .15s,color .15s}
+.cat-row .cat-chip:hover{background:var(--panel-2)}
+.match-grid{gap:16px}
+.match{background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:0 2px 5px #10283e05;transition:border-color .15s,box-shadow .15s;transform:none}
+.match:hover{transform:none;border-color:#96aac1;box-shadow:0 5px 18px #0b1b300c}
+.match .m-top{padding-bottom:12px;border-bottom:1px solid var(--line);font-size:11px}
+.match .m-time{color:var(--txt-3);font-size:10px;font-variant-numeric:tabular-nums}
+.match .team .nm{font-size:14px;font-weight:700;line-height:1.4}
+.match .score,.match .versus{font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.match .pred-nums{font-size:11px;margin-top:6px}
+.match .vhead{font-size:11px;gap:10px;margin:16px 0 10px}
+.match .vbtn{min-height:42px;border-radius:6px;font-size:12px}
+.match .vote-note{font-size:11px;line-height:1.65;padding-top:9px;min-height:32px;color:var(--txt-3)}
+.match .m-bottom{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.pager{padding:18px 0;gap:12px;font-size:12px}
+.pager .btn{border-radius:6px;min-height:36px}
+.match-hero,.vote-panel,.ai-side,.match-points-balance,.filters,.mc-side>.panel{border-color:var(--line);border-radius:9px;background:var(--panel);box-shadow:none}
+.match-points-balance{gap:8px 12px;padding:16px 18px}
+.match-points-balance>span{font-size:12px;color:var(--txt-3)}
+.match-points-balance>strong{font-size:28px;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.arena-prediction-row{padding:13px 12px;gap:5px}
+.arena-prediction-row b{font-size:12px;line-height:1.5}
+.arena-prediction-row .arena-pick-won{color:#087e60}
+.arena-points-activity{margin:16px 0}
+.arena-activity-row{padding:12px 0;gap:12px;line-height:1.5}
+.arena-activity-row small{line-height:1.6}
+.arena-dialog{border-radius:12px;padding:26px;max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 24px 80px #0005}
+.arena-dialog h2{font-family:inherit;font-size:22px;letter-spacing:-.4px;line-height:1.35}
+.arena-dialog p{font-size:13px;color:var(--txt-2);line-height:1.75}
+.arena-dialog input{min-height:44px;border-radius:6px}
+.arena-dialog .arena-cancel{color:var(--txt-3)}
+.reward-store{margin-top:18px}
+.reward-store-head{border-bottom:1px solid var(--line);padding-bottom:16px}
+.reward-store-head h2{font-size:24px;margin:0}
+.reward-filters button{border-radius:6px;font-size:12px;padding:8px 14px}
+.reward-product{border-radius:9px;border-color:var(--line);box-shadow:0 2px 5px #10283e05;transform:none}
+.reward-product:hover{transform:none;box-shadow:0 5px 18px #0b1b300c}
+.reward-visual{height:130px;min-height:0;background:var(--panel-2)}
+.reward-visual .coupon-ticket{box-sizing:border-box;background:var(--panel-2);color:var(--txt);padding:18px 20px}
+.coupon-ticket:after{display:none}
+.coupon-ticket strong{font-family:inherit;font-size:42px;letter-spacing:-1.5px;margin:10px 0 5px}
+.coupon-ticket-brand{font-size:8px;letter-spacing:.1em;color:var(--txt-3)}
+.reward-product-body{padding:18px;gap:0}
+.reward-product h3{font-size:14px;font-weight:700;min-height:0;margin:0 0 8px;line-height:1.45}
+.reward-description{font-size:12px;min-height:0;line-height:1.6}
+.reward-progress{height:4px;margin-top:14px}
+.reward-price{font-size:24px;color:var(--txt);letter-spacing:-.4px}
+.reward-card-action{gap:12px;align-items:center}
+.reward-stock{border-top:1px solid var(--line);padding-top:12px;color:var(--txt-3);font-size:10px}
+.arena-checkin-wrap,.arena-monthly-checkin{border-radius:9px}
+.arena-calendar-grid button{border-radius:5px}
+footer{border-top:1px solid var(--line);background:#101a24}
+.footer-heading{padding-top:4px;padding-bottom:18px}
+.footer-tools .footer-theme-toggle,.footer-tools .footer-rewards{border-radius:6px;background:#192a3a;color:#dce8f6;box-shadow:none;font-family:inherit}
+html[data-theme="dark"] .arena-prediction-row .arena-pick-won{color:#79dfb8}
+html[data-theme="dark"] .match:hover,html[data-theme="dark"] .reward-product:hover{border-color:#526b84;box-shadow:0 5px 18px #0002}
+html[data-theme="dark"] .arena-panel .arena-member{border-top-color:#639deb}
+@media(max-width:760px){
+ .topbar .primary-nav>a.btn{min-height:40px;height:40px;font-size:12px}
+ .home-match-first>.arena-panel{margin:16px 0 20px;gap:10px}
+ .home-banner-carousel,.home-feature-banner{border-radius:8px}
+ .home-match-first .arena-panel>.arena-member{padding:14px 15px;border-radius:8px}
+ .home-feature-copy strong{font-size:26px;line-height:1.1;letter-spacing:-.6px}
+ .home-feature-description{font-size:11px}
+ .arena-member-head{margin-bottom:10px}
+ .arena-score .arena-balance{font-size:34px;letter-spacing:-1px}
+ .arena-panel p{font-size:11px;margin:6px 0}
+ .arena-email-bonus{font-size:9px;letter-spacing:0}
+ .arena-account-status{font-size:10px}
+ .arena-featured-rewards{margin-top:8px}
+ .arena-featured-rewards .arena-goal{min-height:0;padding:10px 0}
+ .arena-featured-rewards .arena-goal+.arena-goal{padding-left:12px}
+ .arena-featured-rewards .arena-goal strong{font-size:22px}
+ .arena-goal-kicker{font-size:8px}
+ .arena-actions{gap:8px;margin-top:12px}
+ .arena-actions>button{font-size:11px;min-height:40px;padding:9px 7px}
+ .arena-checkin-link{margin-top:9px;font-size:10px}
+ .home-match-first>#hot{padding-top:8px}
+ .sec-head{padding-bottom:12px;gap:7px}
+ .sec-head h2{font-size:21px}
+ .sec-head .sub{font-size:11px}
+ .sec-head .more{font-size:11px}
+ .cat-row{padding:8px 0;margin-bottom:12px}
+ .match-grid{gap:12px}
+ .match{border-radius:8px;padding:14px}
+ .match .m-top{min-height:32px;padding-top:0;font-size:10px}
+ .match .vbtn{min-height:44px}
+ .match .vote-note{min-height:0;font-size:10px}
+ .match .team .nm{font-size:14px}
+ .reward-store-head h2{font-size:22px}
+ .reward-shop-grid{gap:12px}
+ .reward-visual{height:110px}
+ .reward-product-body{padding:14px}
+ .reward-description{font-size:11px}
+ .reward-product h3{font-size:13px}
+ .reward-visual .coupon-ticket{padding:14px}
+ .coupon-ticket strong{font-size:35px}
+ .reward-card-action button{font-size:11px;min-height:40px}
+ .arena-dialog{padding:22px;max-width:calc(100vw - 24px)}
+ .arena-dialog h2{font-size:21px}
+ .arena-dialog p{font-size:12px}
+ .match-points-balance{padding:12px 14px}
+ footer .footer-heading{padding-bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+ .arena-member .arena-score .arena-secondary-balance{display:flex!important;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;margin:8px 0}
+ .home-match-first .arena-score>p:first-of-type{display:block!important;font-size:11px;margin:7px 0;color:var(--txt-3)}
+ .arena-secondary-balance strong{color:var(--txt);font-variant-numeric:tabular-nums}
+/* Reward delivery: shared desktop and mobile status presentation. */
+.sports-layout .list-head{border-bottom:0}
+.home-match-first #hot>.sec-head{border-bottom:0}
+.home-banner-carousel .banner-bottom-copy{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:48px 26px 46px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none;text-align:left}
+.banner-bottom-copy strong{font-size:26px;line-height:1.2;max-width:85%;overflow-wrap:anywhere;text-shadow:0 1px 4px #0006}
+.banner-bottom-copy>span{font-size:13px;line-height:1.45;max-width:85%;overflow-wrap:anywhere}
+.banner-bottom-copy .banner-bottom-cta{margin-top:3px;font-weight:600;border-bottom:1px solid #ffffff80;padding-bottom:4px}
+@media(max-width:760px){.home-banner-carousel .banner-bottom-copy{padding:28px 14px 28px;gap:4px}.banner-bottom-copy strong{font-size:18px;max-width:88%}.banner-bottom-copy>span{font-size:10px;max-width:88%}.banner-bottom-copy .banner-bottom-cta{margin-top:0}}
+.coupon-wallet{width:min(620px,calc(100vw - 28px));max-height:85dvh;overflow:auto;background:var(--panel);color:var(--txt)}
+.reward-order-list{display:grid;gap:12px;margin:20px 0}
+.wallet-coupon{padding:18px;border:1px solid var(--line);border-radius:8px;min-width:0;overflow-wrap:anywhere}
+.reward-order-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.reward-order-heading strong{font-size:16px;line-height:1.4}
+.reward-order-status{font-size:11px;padding:5px 9px;background:var(--bg);border:1px solid var(--line);border-radius:20px;line-height:1.4}
+.reward-order-status.is-completed{color:#087b61;background:#e8f7f1;border-color:#b9e6d7}
+.reward-order-status.is-cancelled{color:var(--txt-3)}
+.wallet-coupon small{display:block;color:var(--txt-3);line-height:1.7;font-size:11px}
+.reward-order-actions{display:flex;gap:10px;position:sticky;bottom:0;background:var(--panel);padding:12px 0 0}
+.reward-order-actions button{flex:1;min-height:44px}
+.coupon-wallet [data-order-message]{font-size:12px;min-height:18px}
+html[data-theme="dark"] .reward-order-status.is-completed{color:#8ce5c5;background:#173c32;border-color:#2e6655}
+@media(max-width:760px){.coupon-wallet{padding:18px}.wallet-coupon{padding:14px}.reward-order-heading{gap:8px}.reward-order-heading strong{font-size:14px}.reward-order-status{font-size:10px}.reward-order-actions{flex-wrap:wrap}}
+ .arena-secondary-balance button{border:0;background:transparent;color:var(--blue);font:inherit;font-size:11px;padding:3px 6px;cursor:pointer;margin-left:auto}

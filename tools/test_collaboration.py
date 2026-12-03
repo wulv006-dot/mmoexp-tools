@@ -99,6 +99,9 @@ class Guards(unittest.TestCase):
         self.assertTrue(c.classify(["server/service/gateway.go"])["backend"])
         self.assertTrue(c.classify(["web/package-lock.json"])["frontend"])
         self.assertTrue(c.classify(["deploy/start.sh"])["docker"])
+        app = c.classify(["apps/fc27-match-center/serve.js"])
+        self.assertTrue(app.pop("match_center"))
+        self.assertFalse(any(app.values()))
         with contextlib.redirect_stderr(io.StringIO()):
             unknown = c.classify(["new-code/main.rs"])
         self.assertTrue(unknown["backend"] and unknown["frontend"] and unknown["docker"])

@@ -1,0 +1,21 @@
+.mobile-reward-details{display:contents}.mobile-reward-details>summary{display:none}.mobile-reward-details:not([open])>.arena-featured-rewards{display:grid}.home-view-matches{display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:6px;background:#2563eb;color:#fff!important;text-decoration:none;font-weight:650;padding:0 16px}.home-view-matches:hover{background:#1d4ed8}@media(max-width:600px){.mobile-reward-details{display:block;border-top:1px solid var(--line,#334155);padding-top:10px}.mobile-reward-details>summary{display:list-item;cursor:pointer;color:inherit;font-size:14px;padding:4px 0}.mobile-reward-details:not([open])>.arena-featured-rewards{display:none}.mobile-reward-details[open]>.arena-featured-rewards{margin-top:10px}.home-match-first .arena-reward-overview{gap:12px}.home-match-first .arena-account{padding:16px}.home-match-first .arena-balance-value{font-size:32px}.home-match-first .arena-actions{margin-top:12px}}
+#hot .sec-head h2,#hot .sec-head .sub{display:none}
+
+/* Keep the schedule link aligned with the sport navigation. */
+#hot { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
+#hot > .sec-head { grid-column: 2; grid-row: 1; align-self: center; margin: 0; padding: 0; border: 0; }
+#hot > .cat-row { grid-column: 1; grid-row: 1; min-width: 0; margin: 0; padding-bottom: 12px; padding-top: 12px; }
+#hot > .sec-head .more { white-space: nowrap; margin: 0; }
+#hot > :not(.sec-head):not(.cat-row) { grid-column: 1 / -1; }
+@media (max-width: 600px) {
+  #hot { column-gap: 8px; }
+  #hot > .cat-row { overflow-x: auto; flex-wrap: nowrap; }
+  #hot > .sec-head .more { font-size: 12px; }
+}
+
+/* Compact gaps around the home fixture section. */
+.home-match-first > #arena-panel { margin-bottom: 18px; }
+.home-match-first > #hot { margin-top: 0; padding-top: 0; padding-bottom: 0; margin-bottom: 20px; }
+.home-match-first > #hot > .cat-row { padding-top: 0; }
+.home-match-first #hot .pager { margin-bottom: 0; padding-bottom: 0; }
+.home-match-first > #shop-products { margin-top: 20px; padding-top: 0; }

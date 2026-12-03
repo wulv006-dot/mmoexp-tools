@@ -1,0 +1,27 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync(require.resolve('../web/assets/arena-remote.js'),'utf8');
+const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return {promise,resolve,reject};},reply=state=>({ok:true,json:async()=>({state,result:{ok:true}})});
+(async()=>{
+ const calls=[],events=new Map(),docEvents=new Map(),timers=new Map(),nodes=new Map(),intervals=[];let seq=0,state={serverManaged:true,verified:true,accountId:'A',balance:5,tickets:10},account={id:'A'};
+ const element=()=>({style:{},setAttribute(){},append(){},hidden:false,textContent:''});
+ const g={window:null,AbortSignal,crypto:require('node:crypto'),Event:class{constructor(type){this.type=type;}},CustomEvent:class{},localStorage:{getItem(){return null;},setItem(){}},dispatchEvent(){},addEventListener:(k,fn)=>{if(!events.has(k))events.set(k,[]);events.get(k).push(fn);},setTimeout:fn=>{timers.set(++seq,fn);return seq;},clearTimeout:id=>timers.delete(id),setInterval:(fn,ms)=>intervals.push({fn,ms}),document:{hidden:false,body:{append:el=>nodes.set(el.id,el)},createElement:element,getElementById:id=>nodes.get(id),addEventListener:(k,fn)=>docEvents.set(k,fn)},ArenaStore:{rulesKey:'rules',read:()=>state,write:s=>{state=s;}},ArenaAuth:{get account(){return account;}},fetch:(url,options)=>{const d=deferred();calls.push({url,options,...d});return d.promise;}};g.window=g;g.MatchMainSite={appFetch:(...args)=>g.fetch(...args)};
+ const fire=k=>(events.get(k)||[]).forEach(fn=>fn({type:k,persisted:true}));
+ const timersRun=async()=>{const active=[...timers.values()];timers.clear();active.forEach(fn=>fn());await Promise.resolve();await Promise.resolve();};
+ vm.runInNewContext(source,g);calls[0].resolve(reply(state));await g.ArenaRemote.ready;
+ const old=g.ArenaRemote.refresh();g.document.hidden=true;docEvents.get('visibilitychange')?.();intervals[0].fn();assert.equal(calls.length,2,'hidden pages must not poll');
+ g.document.hidden=false;docEvents.get('visibilitychange')?.();fire('focus');fire('pageshow');fire('online');await timersRun();assert.equal(calls.length,3,'returning/reconnecting event burst must start exactly one fresh state request');
+ calls[2].resolve(reply({...state,balance:20,tickets:9}));await Promise.resolve();await Promise.resolve();await Promise.resolve();
+ calls[1].resolve(reply({...state,balance:5,tickets:10}));await old;assert.equal(state.balance,20);assert.equal(state.tickets,9,'old request must not roll back resumed state');
+ fire('offline');assert.equal(state.verified,true,'offline is not logout');assert.equal(calls.length,3,'offline cannot replay financial actions');
+ const action=g.ArenaRemote.action('daily',{});g.document.hidden=true;docEvents.get('visibilitychange')?.();g.document.hidden=false;docEvents.get('visibilitychange')?.();await timersRun();assert.equal(calls.length,5);
+ calls[4].resolve(reply({...state,tickets:9}));await Promise.resolve();await Promise.resolve();
+ calls[3].resolve(reply({...state,tickets:19}));await action;assert.equal(state.tickets,19,'same-account mutation completing after resume must still publish its result');
+ const lateAction=g.ArenaRemote.action('daily',{});account=null;g.document.hidden=true;docEvents.get('visibilitychange')?.();g.document.hidden=false;docEvents.get('visibilitychange')?.();await timersRun();calls[6].resolve(reply({serverManaged:true,verified:false,accountId:null,balance:0,tickets:0}));await Promise.resolve();await Promise.resolve();await Promise.resolve();calls[5].resolve(reply({serverManaged:true,verified:true,accountId:'A',balance:20,tickets:29}));await assert.rejects(lateAction,/account_changed/);assert.equal(state.accountId,null,'an old-account mutation cannot restore a logged-out account');
+ assert.equal(calls.filter(c=>c.options.method==='POST').length,2,'only the two explicit actions may be sent');
+ const start=calls.length,first=g.ArenaRemote.refresh({force:true}),newer=g.ArenaRemote.refresh({force:true});let firstDone=false;first.then(()=>firstDone=true);
+ calls[start].resolve(reply({...state,marker:'obsolete'}));for(let i=0;i<8;i++)await Promise.resolve();assert.equal(firstDone,false,'superseded refresh must await the newer in-flight recovery before reporting completion');
+ calls[start+1].resolve(reply({...state,marker:'latest'}));await Promise.all([first,newer]);assert.equal(state.marker,'latest');
+ g.navigator={onLine:false};fire('offline');const late=calls.length,pending=g.ArenaRemote.refresh();calls[late].resolve(reply({...state,marker:'late-offline'}));await pending;assert.equal(nodes.get('account-sync-status').hidden,false,'late successful response cannot clear an active offline warning');
+ console.log('PASS: offline identity preserved, hidden polling paused, online/visible resume coalesced, stale GET blocked, same-account in-flight mutation retained, logout boundary protected and no automatic financial replay');
+})().catch(e=>{console.error(e);process.exitCode=1;});

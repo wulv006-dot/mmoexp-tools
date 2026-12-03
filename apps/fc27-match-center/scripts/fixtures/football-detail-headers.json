@@ -1,0 +1,1215 @@
+[
+  {
+    "league": "esp-1",
+    "id": "748316",
+    "header": {
+      "id": "748316",
+      "competitions": [
+        {
+          "date": "2026-01-02T20:00Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "101",
+              "homeAway": "home",
+              "score": "1",
+              "team": {
+                "displayName": "Rayo Vallecano",
+                "shortDisplayName": "Rayo",
+                "abbreviation": "RAY"
+              }
+            },
+            {
+              "id": "2922",
+              "homeAway": "away",
+              "score": "1",
+              "team": {
+                "displayName": "Getafe",
+                "shortDisplayName": "Getafe",
+                "abbreviation": "GET"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "ned-1",
+    "id": "741137",
+    "header": {
+      "id": "741137",
+      "competitions": [
+        {
+          "date": "2026-01-10T15:30Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "140",
+              "homeAway": "home",
+              "score": "1",
+              "team": {
+                "displayName": "AZ Alkmaar",
+                "shortDisplayName": "AZ Alkmaar",
+                "abbreviation": "AZ"
+              }
+            },
+            {
+              "id": "2727",
+              "homeAway": "away",
+              "score": "0",
+              "team": {
+                "displayName": "FC Volendam",
+                "shortDisplayName": "FC Volendam",
+                "abbreviation": "VOL"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "ger-1",
+    "id": "746859",
+    "header": {
+      "id": "746859",
+      "competitions": [
+        {
+          "date": "2026-01-09T19:30Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "125",
+              "homeAway": "home",
+              "score": "3",
+              "team": {
+                "displayName": "Eintracht Frankfurt",
+                "shortDisplayName": "Frankfurt",
+                "abbreviation": "SGE"
+              }
+            },
+            {
+              "id": "124",
+              "homeAway": "away",
+              "score": "3",
+              "team": {
+                "displayName": "Borussia Dortmund",
+                "shortDisplayName": "Dortmund",
+                "abbreviation": "DOR"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "ita-1",
+    "id": "736955",
+    "header": {
+      "id": "736955",
+      "competitions": [
+        {
+          "date": "2026-01-02T19:45Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "2925",
+              "homeAway": "home",
+              "score": "0",
+              "team": {
+                "displayName": "Cagliari",
+                "shortDisplayName": "Cagliari",
+                "abbreviation": "CAG"
+              }
+            },
+            {
+              "id": "103",
+              "homeAway": "away",
+              "score": "1",
+              "team": {
+                "displayName": "AC Milan",
+                "shortDisplayName": "Milan",
+                "abbreviation": "MIL"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "fra-1",
+    "id": "746564",
+    "header": {
+      "id": "746564",
+      "competitions": [
+        {
+          "date": "2026-01-02T19:45Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "179",
+              "homeAway": "home",
+              "score": "0",
+              "team": {
+                "displayName": "Toulouse",
+                "shortDisplayName": "Toulouse",
+                "abbreviation": "TOU"
+              }
+            },
+            {
+              "id": "175",
+              "homeAway": "away",
+              "score": "3",
+              "team": {
+                "displayName": "Lens",
+                "shortDisplayName": "Lens",
+                "abbreviation": "RCL"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "uefa-champions",
+    "id": "757761",
+    "header": {
+      "id": "757761",
+      "competitions": [
+        {
+          "date": "2026-01-20T15:30Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "2528",
+              "homeAway": "home",
+              "score": "1",
+              "team": {
+                "displayName": "Kairat Almaty",
+                "shortDisplayName": "Kairat Almaty",
+                "abbreviation": "KAI"
+              }
+            },
+            {
+              "id": "570",
+              "homeAway": "away",
+              "score": "4",
+              "team": {
+                "displayName": "Club Brugge",
+                "shortDisplayName": "Club Brugge",
+                "abbreviation": "BRU"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "uefa-europa",
+    "id": "757913",
+    "header": {
+      "id": "757913",
+      "competitions": [
+        {
+          "date": "2026-01-22T17:45Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "107",
+              "homeAway": "home",
+              "score": "2",
+              "team": {
+                "displayName": "Bologna",
+                "shortDisplayName": "Bologna",
+                "abbreviation": "BOL"
+              }
+            },
+            {
+              "id": "256",
+              "homeAway": "away",
+              "score": "2",
+              "team": {
+                "displayName": "Celtic",
+                "shortDisplayName": "Celtic",
+                "abbreviation": "CEL"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "uefa-europa-conf",
+    "id": "401854526",
+    "header": {
+      "id": "401854526",
+      "competitions": [
+        {
+          "date": "2026-02-19T17:45Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "20712",
+              "homeAway": "home",
+              "score": "1",
+              "team": {
+                "displayName": "FC Noah",
+                "shortDisplayName": "FC Noah",
+                "abbreviation": "NOA"
+              }
+            },
+            {
+              "id": "140",
+              "homeAway": "away",
+              "score": "0",
+              "team": {
+                "displayName": "AZ Alkmaar",
+                "shortDisplayName": "AZ Alkmaar",
+                "abbreviation": "AZ"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "eng-1",
+    "id": "740780",
+    "header": {
+      "id": "740780",
+      "competitions": [
+        {
+          "date": "2026-01-01T17:30Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "384",
+              "homeAway": "home",
+              "score": "1",
+              "team": {
+                "displayName": "Crystal Palace",
+                "shortDisplayName": "C Palace",
+                "abbreviation": "CRY"
+              }
+            },
+            {
+              "id": "370",
+              "homeAway": "away",
+              "score": "1",
+              "team": {
+                "displayName": "Fulham",
+                "shortDisplayName": "Fulham",
+                "abbreviation": "FUL"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "por-1",
+    "id": "750393",
+    "header": {
+      "id": "750393",
+      "competitions": [
+        {
+          "date": "2026-01-02T18:45Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "3699",
+              "homeAway": "home",
+              "score": "1",
+              "team": {
+                "displayName": "Gil Vicente",
+                "shortDisplayName": "Gil Vicente",
+                "abbreviation": "GVFC"
+              }
+            },
+            {
+              "id": "2250",
+              "homeAway": "away",
+              "score": "1",
+              "team": {
+                "displayName": "Sporting CP",
+                "shortDisplayName": "Sporting",
+                "abbreviation": "SCP"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "eng-fa",
+    "id": "762495",
+    "header": {
+      "id": "762495",
+      "competitions": [
+        {
+          "date": "2026-01-09T19:30Z",
+          "status": {
+            "type": {
+              "id": "47",
+              "name": "STATUS_FINAL_PEN",
+              "state": "post",
+              "completed": true,
+              "description": "Final Score - After Penalties",
+              "detail": "FT-Pens",
+              "shortDetail": "FT-Pens"
+            }
+          },
+          "competitors": [
+            {
+              "id": "390",
+              "homeAway": "home",
+              "score": "1",
+              "team": {
+                "displayName": "Milton Keynes Dons",
+                "shortDisplayName": "MK Dons",
+                "abbreviation": "MKD"
+              }
+            },
+            {
+              "id": "311",
+              "homeAway": "away",
+              "score": "1",
+              "team": {
+                "displayName": "Oxford United",
+                "shortDisplayName": "Oxford Utd",
+                "abbreviation": "OXF"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "eng-league_cup",
+    "id": "401842433",
+    "header": {
+      "id": "401842433",
+      "competitions": [
+        {
+          "date": "2026-01-13T20:00Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "361",
+              "homeAway": "home",
+              "score": "0",
+              "team": {
+                "displayName": "Newcastle United",
+                "shortDisplayName": "Newcastle",
+                "abbreviation": "NEW"
+              }
+            },
+            {
+              "id": "382",
+              "homeAway": "away",
+              "score": "2",
+              "team": {
+                "displayName": "Manchester City",
+                "shortDisplayName": "Man City",
+                "abbreviation": "MNC"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "ita-coppa_italia",
+    "id": "759118",
+    "header": {
+      "id": "759118",
+      "competitions": [
+        {
+          "date": "2026-01-13T20:00Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "104",
+              "homeAway": "home",
+              "score": "2",
+              "team": {
+                "displayName": "AS Roma",
+                "shortDisplayName": "AS Roma",
+                "abbreviation": "ROMA"
+              }
+            },
+            {
+              "id": "239",
+              "homeAway": "away",
+              "score": "3",
+              "team": {
+                "displayName": "Torino",
+                "shortDisplayName": "Torino",
+                "abbreviation": "TOR"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "esp-copa_del_rey",
+    "id": "762547",
+    "header": {
+      "id": "762547",
+      "competitions": [
+        {
+          "date": "2026-01-06T18:00Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "3747",
+              "homeAway": "home",
+              "score": "1",
+              "team": {
+                "displayName": "Granada",
+                "shortDisplayName": "Granada",
+                "abbreviation": "GRA"
+              }
+            },
+            {
+              "id": "101",
+              "homeAway": "away",
+              "score": "3",
+              "team": {
+                "displayName": "Rayo Vallecano",
+                "shortDisplayName": "Rayo",
+                "abbreviation": "RAY"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "fra-coupe_de_france",
+    "id": "401843547",
+    "header": {
+      "id": "401843547",
+      "competitions": [
+        {
+          "date": "2026-01-10T14:30Z",
+          "status": {
+            "type": {
+              "id": "47",
+              "name": "STATUS_FINAL_PEN",
+              "state": "post",
+              "completed": true,
+              "description": "Final Score - After Penalties",
+              "detail": "FT-Pens",
+              "shortDetail": "FT-Pens"
+            }
+          },
+          "competitors": [
+            {
+              "id": "7868",
+              "homeAway": "home",
+              "score": "1",
+              "team": {
+                "displayName": "Angers",
+                "shortDisplayName": "Angers",
+                "abbreviation": "ANG"
+              }
+            },
+            {
+              "id": "179",
+              "homeAway": "away",
+              "score": "1",
+              "team": {
+                "displayName": "Toulouse",
+                "shortDisplayName": "Toulouse",
+                "abbreviation": "TOU"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "ger-dfb_pokal",
+    "id": "762466",
+    "header": {
+      "id": "762466",
+      "competitions": [
+        {
+          "date": "2026-02-03T19:45Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "131",
+              "homeAway": "home",
+              "score": "3",
+              "team": {
+                "displayName": "Bayer Leverkusen",
+                "shortDisplayName": "Leverkusen",
+                "abbreviation": "B04"
+              }
+            },
+            {
+              "id": "270",
+              "homeAway": "away",
+              "score": "0",
+              "team": {
+                "displayName": "St. Pauli",
+                "shortDisplayName": "St. Pauli",
+                "abbreviation": "STP"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "uefa-nations",
+    "id": "723731",
+    "header": {
+      "id": "723731",
+      "competitions": [
+        {
+          "date": "2026-03-26T17:00Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "16721",
+              "homeAway": "home",
+              "score": "0",
+              "team": {
+                "displayName": "Gibraltar",
+                "shortDisplayName": "Gibraltar",
+                "abbreviation": "GIB"
+              }
+            },
+            {
+              "id": "456",
+              "homeAway": "away",
+              "score": "1",
+              "team": {
+                "displayName": "Latvia",
+                "shortDisplayName": "Latvia",
+                "abbreviation": "LVA"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "usa-1",
+    "id": "761439",
+    "header": {
+      "id": "761439",
+      "competitions": [
+        {
+          "date": "2026-02-21T19:30Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "21812",
+              "homeAway": "home",
+              "score": "1",
+              "team": {
+                "displayName": "St. Louis CITY SC",
+                "shortDisplayName": "St. Louis",
+                "abbreviation": "STL"
+              }
+            },
+            {
+              "id": "21300",
+              "homeAway": "away",
+              "score": "1",
+              "team": {
+                "displayName": "Charlotte FC",
+                "shortDisplayName": "Charlotte",
+                "abbreviation": "CLT"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "ksa-1",
+    "id": "756016",
+    "header": {
+      "id": "756016",
+      "competitions": [
+        {
+          "date": "2026-01-02T13:30Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "22023",
+              "homeAway": "home",
+              "score": "2",
+              "team": {
+                "displayName": "Al Najma",
+                "shortDisplayName": "Al Najma",
+                "abbreviation": "NAJ"
+              }
+            },
+            {
+              "id": "21829",
+              "homeAway": "away",
+              "score": "2",
+              "team": {
+                "displayName": "Al Khaleej",
+                "shortDisplayName": "Al Khaleej",
+                "abbreviation": "KHA"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "uefa-euro",
+    "id": "690573",
+    "header": {
+      "id": "690573",
+      "competitions": [
+        {
+          "date": "2024-06-14T19:00Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "481",
+              "homeAway": "home",
+              "score": "5",
+              "team": {
+                "displayName": "Germany",
+                "shortDisplayName": "Germany",
+                "abbreviation": "GER"
+              }
+            },
+            {
+              "id": "580",
+              "homeAway": "away",
+              "score": "1",
+              "team": {
+                "displayName": "Scotland",
+                "shortDisplayName": "Scotland",
+                "abbreviation": "SCO"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "conmebol-america",
+    "id": "690705",
+    "header": {
+      "id": "690705",
+      "competitions": [
+        {
+          "date": "2024-06-21T00:00Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "202",
+              "homeAway": "home",
+              "score": "2",
+              "team": {
+                "displayName": "Argentina",
+                "shortDisplayName": "Argentina",
+                "abbreviation": "ARG"
+              }
+            },
+            {
+              "id": "206",
+              "homeAway": "away",
+              "score": "0",
+              "team": {
+                "displayName": "Canada",
+                "shortDisplayName": "Canada",
+                "abbreviation": "CAN"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "eng-charity",
+    "id": "401875219",
+    "header": {
+      "id": "401875219",
+      "competitions": [
+        {
+          "date": "2026-08-16T14:00Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "359",
+              "homeAway": "home",
+              "score": "3",
+              "team": {
+                "displayName": "Arsenal",
+                "shortDisplayName": "Arsenal",
+                "abbreviation": "ARS"
+              }
+            },
+            {
+              "id": "382",
+              "homeAway": "away",
+              "score": "0",
+              "team": {
+                "displayName": "Manchester City",
+                "shortDisplayName": "Man City",
+                "abbreviation": "MNC"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "esp-super_cup",
+    "id": "748115",
+    "header": {
+      "id": "748115",
+      "competitions": [
+        {
+          "date": "2026-01-07T19:00Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "83",
+              "homeAway": "home",
+              "score": "5",
+              "team": {
+                "displayName": "Barcelona",
+                "shortDisplayName": "Barcelona",
+                "abbreviation": "BAR"
+              }
+            },
+            {
+              "id": "93",
+              "homeAway": "away",
+              "score": "0",
+              "team": {
+                "displayName": "Athletic Club",
+                "shortDisplayName": "Athletic",
+                "abbreviation": "ATH"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "fifa-world",
+    "id": "760415",
+    "header": {
+      "id": "760415",
+      "competitions": [
+        {
+          "date": "2026-06-11T19:00Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "203",
+              "homeAway": "home",
+              "score": "2",
+              "team": {
+                "displayName": "Mexico",
+                "shortDisplayName": "Mexico",
+                "abbreviation": "MEX"
+              }
+            },
+            {
+              "id": "467",
+              "homeAway": "away",
+              "score": "0",
+              "team": {
+                "displayName": "South Africa",
+                "shortDisplayName": "South Africa",
+                "abbreviation": "RSA"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "ger-super_cup",
+    "id": "401873679",
+    "header": {
+      "id": "401873679",
+      "competitions": [
+        {
+          "date": "2026-08-22T18:30Z",
+          "status": {
+            "type": {
+              "id": "28",
+              "name": "STATUS_FULL_TIME",
+              "state": "post",
+              "completed": true,
+              "description": "Full Time",
+              "detail": "FT",
+              "shortDetail": "FT"
+            }
+          },
+          "competitors": [
+            {
+              "id": "124",
+              "homeAway": "home",
+              "score": "1",
+              "team": {
+                "displayName": "Borussia Dortmund",
+                "shortDisplayName": "Dortmund",
+                "abbreviation": "DOR"
+              }
+            },
+            {
+              "id": "132",
+              "homeAway": "away",
+              "score": "2",
+              "team": {
+                "displayName": "Bayern Munich",
+                "shortDisplayName": "Bayern",
+                "abbreviation": "MUN"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "fra-super_cup",
+    "id": "760802",
+    "header": {
+      "id": "760802",
+      "competitions": [
+        {
+          "date": "2026-01-08T18:00Z",
+          "status": {
+            "type": {
+              "id": "47",
+              "name": "STATUS_FINAL_PEN",
+              "state": "post",
+              "completed": true,
+              "description": "Final Score - After Penalties",
+              "detail": "FT-Pens",
+              "shortDetail": "FT-Pens"
+            }
+          },
+          "competitors": [
+            {
+              "id": "160",
+              "homeAway": "home",
+              "score": "2",
+              "team": {
+                "displayName": "Paris Saint-Germain",
+                "shortDisplayName": "PSG",
+                "abbreviation": "PSG"
+              }
+            },
+            {
+              "id": "176",
+              "homeAway": "away",
+              "score": "2",
+              "team": {
+                "displayName": "Marseille",
+                "shortDisplayName": "Marseille",
+                "abbreviation": "OLM"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "league": "ita-super_cup",
+    "id": "401928184",
+    "header": {
+      "id": "401928184",
+      "competitions": [
+        {
+          "date": "2026-12-22T20:00Z",
+          "status": {
+            "type": {
+              "id": "1",
+              "name": "STATUS_SCHEDULED",
+              "state": "pre",
+              "completed": false,
+              "description": "Scheduled",
+              "detail": "Tue, December 22nd at 3:00 PM EST",
+              "shortDetail": "12/22 - 3:00 PM EST"
+            }
+          },
+          "competitors": [
+            {
+              "id": "110",
+              "homeAway": "home",
+              "team": {
+                "displayName": "Internazionale",
+                "shortDisplayName": "Inter Milan",
+                "abbreviation": "INT"
+              }
+            },
+            {
+              "id": "112",
+              "homeAway": "away",
+              "team": {
+                "displayName": "Lazio",
+                "shortDisplayName": "Lazio",
+                "abbreviation": "LAZ"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

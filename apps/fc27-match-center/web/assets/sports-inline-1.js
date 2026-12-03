@@ -1,0 +1,1 @@
+(function(){try{var t=localStorage.getItem('p2pah_theme');if(t!=='light'&&t!=='dark'){var c=JSON.parse(localStorage.getItem('p2pah_site_cfg')||'null');t=c&&c.data&&c.data.theme;}if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();

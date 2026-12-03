@@ -1,0 +1,380 @@
+[
+  {
+    "id": "21306",
+    "name": "AS Cannes",
+    "page": "https://fr.wikipedia.org/wiki/Association_sportive_de_Cannes_(football)",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/7/72/AS_Cannes_foot_Logo_2017.svg/langfr-250px-AS_Cannes_foot_Logo_2017.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "21306.png",
+    "logo": "AS Cannes foot Logo 2017.svg",
+    "bytes": 32768
+  },
+  {
+    "id": "18906",
+    "name": "Le Puy",
+    "page": "https://fr.wikipedia.org/wiki/Le_Puy_Foot_43_Auvergne",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/7/77/Logo_Le_Puy_en_Velay_FC_-_2026.svg/langfr-250px-Logo_Le_Puy_en_Velay_FC_-_2026.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "18906.png",
+    "logo": "Logo Le Puy en Velay FC - 2026.svg",
+    "bytes": 42461
+  },
+  {
+    "id": "20275",
+    "name": "ESA Linas-Montlhery",
+    "page": "https://fr.wikipedia.org/wiki/ESA_Linas-Montlhéry",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/8/87/Logo_ESA_Linas-Montlh%C3%A9ry.svg/langfr-250px-Logo_ESA_Linas-Montlh%C3%A9ry.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "20275.png",
+    "logo": "Logo ESA Linas-Montlhéry.svg",
+    "bytes": 48082
+  },
+  {
+    "id": "134101",
+    "name": "Pays de Saint-Omer",
+    "page": "https://fr.wikipedia.org/wiki/Union_sportive_du_Pays_de_Saint-Omer",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/9/95/Logo_US_Pays_Saint_Omer_-_2020.svg/langfr-250px-Logo_US_Pays_Saint_Omer_-_2020.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "134101.png",
+    "logo": "Logo US Pays Saint Omer - 2020.svg",
+    "bytes": 40151
+  },
+  {
+    "id": "134148",
+    "name": "Stade Bordelais",
+    "page": "https://fr.wikipedia.org/wiki/Stade_bordelais_(football)",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/5/51/Logo_Stade_Bordelais_Football_2018.svg/langfr-250px-Logo_Stade_Bordelais_Football_2018.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "134148.png",
+    "logo": "Logo Stade Bordelais Football 2018.svg",
+    "bytes": 7464
+  },
+  {
+    "id": "134116",
+    "name": "Talange",
+    "page": "https://fr.wikipedia.org/wiki/Association_sportive_de_Talange",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/b/b4/Logo_AS_Talange.svg/langfr-250px-Logo_AS_Talange.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "134116.png",
+    "logo": "Logo AS Talange.svg",
+    "bytes": 21002
+  },
+  {
+    "id": "134114",
+    "name": "Saint-Die Kellermann",
+    "page": "https://fr.wikipedia.org/wiki/Sports_réunis_Saint-Dié_Kellermann",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/b/bb/Logo_SR_Saint-Di%C3%A9_Kellermann_-_2019.svg/langfr-250px-Logo_SR_Saint-Di%C3%A9_Kellermann_-_2019.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "134114.png",
+    "logo": "Logo SR Saint-Dié Kellermann - 2019.svg",
+    "bytes": 40763
+  },
+  {
+    "id": "19388",
+    "name": "FC Limonest",
+    "page": "https://fr.wikipedia.org/wiki/Football_Club_Limonest_Dardilly_Saint-Didier",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/7/7c/Logo_FC_Limonest_Dardilly_Saint_Didier_-_2021.svg/langfr-250px-Logo_FC_Limonest_Dardilly_Saint_Didier_-_2021.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "19388.png",
+    "logo": "Logo FC Limonest Dardilly Saint Didier - 2021.svg",
+    "bytes": 44892
+  },
+  {
+    "id": "134070",
+    "name": "Rochefort FC",
+    "page": "https://fr.wikipedia.org/wiki/Rochefort_Football_Club",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/1/1b/Logo_Rochefort_FC.svg/langfr-250px-Logo_Rochefort_FC.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "134070.png",
+    "logo": "Logo Rochefort FC.svg",
+    "bytes": 27023
+  },
+  {
+    "id": "17623",
+    "name": "US Marseille Endoume",
+    "page": "https://fr.wikipedia.org/wiki/Union_sportive_Marseille_Endoume_Catalans",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/5/57/Logo_US_Marseille_Endoume_Catalans_2026.png/250px-Logo_US_Marseille_Endoume_Catalans_2026.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "17623.png",
+    "logo": "Logo US Marseille Endoume Catalans 2026.png",
+    "bytes": 75368
+  },
+  {
+    "id": "9021",
+    "name": "Frejus",
+    "page": "https://fr.wikipedia.org/wiki/Étoile_Football_Club_Fréjus_Saint-Raphaël",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/8/86/Logo_%C3%89toile_FC_Fr%C3%A9jus_Saint_Rapha%C3%ABl_-_2024.svg/langfr-250px-Logo_%C3%89toile_FC_Fr%C3%A9jus_Saint_Rapha%C3%ABl_-_2024.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "9021.png",
+    "logo": "Logo Étoile FC Fréjus Saint Raphaël - 2024.svg",
+    "bytes": 41111
+  },
+  {
+    "id": "7720",
+    "name": "Angouleme",
+    "page": "https://fr.wikipedia.org/wiki/Angoulême_Charente_Football_Club",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c5/Angoul%C3%AAme_CFC_2020.svg/langfr-250px-Angoul%C3%AAme_CFC_2020.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "7720.png",
+    "logo": "Angoulême CFC 2020.svg",
+    "bytes": 45129
+  },
+  {
+    "id": "10683",
+    "name": "Thionville",
+    "page": "https://fr.wikipedia.org/wiki/Union_sportive_Thionville_Lusitanos",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/b/b0/Logo_US_Thionville-Lusitanos_-_2021.svg/langfr-250px-Logo_US_Thionville-Lusitanos_-_2021.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "10683.png",
+    "logo": "Logo US Thionville-Lusitanos - 2021.svg",
+    "bytes": 54090
+  },
+  {
+    "id": "10235",
+    "name": "Villefranche",
+    "page": "https://fr.wikipedia.org/wiki/Football_Club_Villefranche_Beaujolais",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c2/Logo_FC_Villefranche_Beaujolais_2015.svg/langfr-250px-Logo_FC_Villefranche_Beaujolais_2015.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "10235.png",
+    "logo": "Logo FC Villefranche Beaujolais 2015.svg",
+    "bytes": 46229
+  },
+  {
+    "id": "9010",
+    "name": "Epinal",
+    "page": "https://fr.wikipedia.org/wiki/Stade_athlétique_spinalien",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/0/01/Logo_SAS_%C3%89pinal_Football_-_2021.svg/langfr-250px-Logo_SAS_%C3%89pinal_Football_-_2021.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "9010.png",
+    "logo": "Logo SAS Épinal Football - 2021.svg",
+    "bytes": 38484
+  },
+  {
+    "id": "14439",
+    "name": "Pontarlier",
+    "page": "https://fr.wikipedia.org/wiki/Club_athlétique_de_Pontarlier",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/d/de/Logo_CA_Pontarlier_2015.svg/langfr-250px-Logo_CA_Pontarlier_2015.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "14439.png",
+    "logo": "Logo CA Pontarlier 2015.svg",
+    "bytes": 52930
+  },
+  {
+    "id": "18901",
+    "name": "Biesheim",
+    "page": "https://fr.wikipedia.org/wiki/Association_sportive_et_culturelle_de_Biesheim",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/9/9c/Logo_ASC_Biesheim_-_2025.svg/langfr-250px-Logo_ASC_Biesheim_-_2025.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "18901.png",
+    "logo": "Logo ASC Biesheim - 2025.svg",
+    "bytes": 33887
+  },
+  {
+    "id": "7733",
+    "name": "Bayonne",
+    "page": "https://fr.wikipedia.org/wiki/Aviron_bayonnais_Football_Club",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/4/48/ABFC-2026-logo.svg/langfr-250px-ABFC-2026-logo.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "7733.png",
+    "logo": "ABFC-2026-logo.svg",
+    "bytes": 49527
+  },
+  {
+    "id": "18400",
+    "name": "FC Fleury 91",
+    "page": "https://fr.wikipedia.org/wiki/Football_Club_Fleury_91",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/4/41/Logo_FC_Fleury_91_-_2023-11.svg/langfr-250px-Logo_FC_Fleury_91_-_2023-11.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "18400.png",
+    "logo": "Logo FC Fleury 91 - 2023-11.svg",
+    "bytes": 45030
+  },
+  {
+    "id": "7729",
+    "name": "Chateaubriant",
+    "page": "https://fr.wikipedia.org/wiki/Voltigeurs_castelbriantais",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/b/b4/Logo_Voltigeurs_Ch%C3%A2teaubriant.svg/langfr-250px-Logo_Voltigeurs_Ch%C3%A2teaubriant.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "7729.png",
+    "logo": "Logo Voltigeurs Châteaubriant.svg",
+    "bytes": 32436
+  },
+  {
+    "id": "18064",
+    "name": "Racing Besancon",
+    "page": "https://fr.wikipedia.org/wiki/Racing_Besançon",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/e/e7/Logo_Racing_Besan%C3%A7on.svg/langfr-250px-Logo_Racing_Besan%C3%A7on.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "18064.png",
+    "logo": "Logo Racing Besançon.svg",
+    "bytes": 29983
+  },
+  {
+    "id": "22139",
+    "name": "Racing Club de France",
+    "page": "https://fr.wikipedia.org/wiki/Racing_Club_de_France_(football)",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Racing_Club_de_France-logo.svg/langfr-250px-Racing_Club_de_France-logo.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "22139.png",
+    "logo": "Racing Club de France-logo.svg",
+    "bytes": 10330
+  },
+  {
+    "id": "16917",
+    "name": "La Roche-sur-Yon",
+    "page": "https://fr.wikipedia.org/wiki/Vendée_Foot_Club_La_Roche-sur-Yon",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/1/1b/Logo_Vend%C3%A9e_FC_La_Roche-sur-Yon_-_2026.svg/langfr-250px-Logo_Vend%C3%A9e_FC_La_Roche-sur-Yon_-_2026.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "16917.png",
+    "logo": "Logo Vendée FC La Roche-sur-Yon - 2026.svg",
+    "bytes": 46774
+  },
+  {
+    "id": "134129",
+    "name": "Reipertswiller",
+    "page": "https://fr.wikipedia.org/wiki/Union_sportive_Reipertswiller",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/b/b1/Logo_US_Reipertswiller_-_2019.svg/langfr-250px-Logo_US_Reipertswiller_-_2019.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "134129.png",
+    "logo": "Logo US Reipertswiller - 2019.svg",
+    "bytes": 49613
+  },
+  {
+    "id": "168",
+    "name": "Sedan",
+    "page": "https://fr.wikipedia.org/wiki/Club_sportif_Sedan_Ardennes",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/3/3c/Logo_CS_Sedan_Ardennes_-_2022.svg/langfr-250px-Logo_CS_Sedan_Ardennes_-_2022.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "168.png",
+    "logo": "Logo CS Sedan Ardennes - 2022.svg",
+    "bytes": 35428
+  },
+  {
+    "id": "9017",
+    "name": "Avranches",
+    "page": "https://fr.wikipedia.org/wiki/Union_sportive_Avranches_Mont-Saint-Michel",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/e/e6/Logo_US_Avranches_MSM.svg/langfr-250px-Logo_US_Avranches_MSM.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "9017.png",
+    "logo": "Logo_US_Avranches_MSM.svg",
+    "bytes": 53956
+  },
+  {
+    "id": "9024",
+    "name": "Le Poire SV",
+    "page": "https://fr.wikipedia.org/wiki/Vendée_Poiré-sur-Vie_Football",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/2/22/Logo_Vend%C3%A9e_Poir%C3%A9_Football_-_2018.svg/langfr-250px-Logo_Vend%C3%A9e_Poir%C3%A9_Football_-_2018.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "9024.png",
+    "logo": "Logo Vendée Poiré Football - 2018.svg",
+    "bytes": 33326
+  },
+  {
+    "id": "12957",
+    "name": "Sablé FC",
+    "page": "https://fr.wikipedia.org/wiki/Sablé_Football_Club",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/b/b0/Logo_Sabl%C3%A9_FC_-_2012.svg/langfr-250px-Logo_Sabl%C3%A9_FC_-_2012.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "12957.png",
+    "logo": "Logo Sablé FC - 2012.svg",
+    "bytes": 33620
+  },
+  {
+    "id": "19386",
+    "name": "Saint-Pryvé Saint Hilaire",
+    "page": "https://fr.wikipedia.org/wiki/Saint-Pryvé_Saint-Hilaire_Football_Club",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/4/41/Logo_Saint-Pryv%C3%A9_Saint-Hilaire_FC.svg/langfr-250px-Logo_Saint-Pryv%C3%A9_Saint-Hilaire_FC.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "19386.png",
+    "logo": "Logo Saint-Pryvé Saint-Hilaire FC.svg",
+    "bytes": 42790
+  },
+  {
+    "id": "134087",
+    "name": "Saint-Pierre Milizac",
+    "page": "https://fr.wikipedia.org/wiki/Saint-Pierre_de_Milizac",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/b/be/Logo_Saint-Pierre_Milizac_Pays_Iroise_-_2021.svg/langfr-250px-Logo_Saint-Pierre_Milizac_Pays_Iroise_-_2021.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "134087.png",
+    "logo": "Logo Saint-Pierre Milizac Pays Iroise - 2021.svg",
+    "bytes": 39588
+  },
+  {
+    "id": "9011",
+    "name": "Selongey",
+    "page": "https://fr.wikipedia.org/wiki/Is-Selongey_Football",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/7/79/Logo_Is_Selongey_Football_-_2018.svg/langfr-250px-Logo_Is_Selongey_Football_-_2018.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "9011.png",
+    "logo": "Logo Is Selongey Football - 2018.svg",
+    "bytes": 44254
+  },
+  {
+    "id": "14381",
+    "name": "Avenir Foot Lozere",
+    "page": "https://fr.wikipedia.org/wiki/Avenir_Foot_Lozère",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/6/67/Logo_Avenir_Foot_Loz%C3%A8re_-_2018.svg/langfr-250px-Logo_Avenir_Foot_Loz%C3%A8re_-_2018.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "14381.png",
+    "logo": "Logo Avenir Foot Lozère - 2018.svg",
+    "bytes": 23734
+  },
+  {
+    "id": "16925",
+    "name": "Bressuire",
+    "page": "https://fr.wikipedia.org/wiki/Football_Club_de_Bressuire",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/0/0f/Logo_FC_Bressuire_-_2019.svg/langfr-250px-Logo_FC_Bressuire_-_2019.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "16925.png",
+    "logo": "Logo FC Bressuire - 2019.svg",
+    "bytes": 29501
+  },
+  {
+    "id": "21772",
+    "name": "Lannion",
+    "page": "https://fr.wikipedia.org/wiki/Lannion_Football_Club",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/f/f2/Logo_Lannion_FC_-_2024.svg/langfr-250px-Logo_Lannion_FC_-_2024.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "21772.png",
+    "logo": "Logo Lannion FC - 2024.svg",
+    "bytes": 30985
+  },
+  {
+    "id": "134119",
+    "name": "Furiani-Agliani",
+    "page": "https://fr.wikipedia.org/wiki/Association_sportive_Furiani-Agliani",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/5/52/Logo_AS_Furiani_Agliani_-_2020.svg/langfr-250px-Logo_AS_Furiani_Agliani_-_2020.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "134119.png",
+    "logo": "Logo AS Furiani Agliani - 2020.svg",
+    "bytes": 32285
+  },
+  {
+    "id": "134135",
+    "name": "Riviera",
+    "page": "https://fr.wikipedia.org/wiki/Riviera_Football_Club",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/e/e6/Logo_Riviera_FC_-_2025.svg/langfr-250px-Logo_Riviera_FC_-_2025.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "134135.png",
+    "logo": "Logo Riviera FC - 2025.svg",
+    "bytes": 23275
+  },
+  {
+    "id": "134071",
+    "name": "Montlucon Football",
+    "page": "https://fr.wikipedia.org/wiki/Montluçon_Football",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/5/57/Logo_Montlu%C3%A7on_Football_-_2024.svg/langfr-250px-Logo_Montlu%C3%A7on_Football_-_2024.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "134071.png",
+    "logo": "Logo Montluçon Football - 2024.svg",
+    "bytes": 30605
+  },
+  {
+    "id": "9009",
+    "name": "Rouen",
+    "page": "https://fr.wikipedia.org/wiki/Football_Club_de_Rouen_1899",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/c/c2/Logo_FC_Rouen_1899_-_2022.svg/langfr-250px-Logo_FC_Rouen_1899_-_2022.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "9009.png",
+    "logo": "Logo FC Rouen 1899 - 2022.svg",
+    "bytes": 37516
+  },
+  {
+    "id": "7574",
+    "name": "Vannes OC",
+    "page": "https://fr.wikipedia.org/wiki/Vannes_Olympique_Club",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/4/4f/Logo_Vannes_Olympique_Club_2020.svg/langfr-250px-Logo_Vannes_Olympique_Club_2020.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "7574.png",
+    "logo": "Logo Vannes Olympique Club 2020.svg",
+    "bytes": 46151
+  },
+  {
+    "id": "17621",
+    "name": "Anglet Genets",
+    "page": "https://fr.wikipedia.org/wiki/Les_Genêts_d'Anglet",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/8/84/Logo_Les_Gen%C3%AAts_d%27Anglet_-_2018.svg/langfr-250px-Logo_Les_Gen%C3%AAts_d%27Anglet_-_2018.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "17621.png",
+    "logo": "Logo Les Genêts d&apos;Anglet - 2018.svg",
+    "bytes": 33309
+  },
+  {
+    "id": "10689",
+    "name": "St-Ouen L'Aumone",
+    "page": "https://fr.wikipedia.org/wiki/Association_sportive_de_Saint-Ouen-l'Aumône",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/5/5c/Logo_AS_Saint-Ouen-l%27Aum%C3%B4ne.svg/langfr-250px-Logo_AS_Saint-Ouen-l%27Aum%C3%B4ne.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "10689.png",
+    "logo": "Logo AS Saint-Ouen-l&apos;Aumône.svg",
+    "bytes": 38160
+  },
+  {
+    "id": "10677",
+    "name": "Rennes TA",
+    "page": "https://fr.wikipedia.org/wiki/Tour_d'Auvergne_de_Rennes",
+    "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/d/d0/Logo_Tour_d%27Auvergne_de_Rennes.svg/langfr-250px-Logo_Tour_d%27Auvergne_de_Rennes.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "file": "10677.png",
+    "logo": "Logo Tour d&apos;Auvergne de Rennes.svg",
+    "bytes": 31004
+  }
+]
