@@ -85,3 +85,99 @@ test('post-refund lookup keeps positive matches and duplicate batch records',asy
  rows=[{id:43,member_id:2,coupon_id:7,grant_batch_no:batch},{id:44,member_id:3,coupon_id:7,grant_batch_no:batch}];
  assert.equal((await issuer.lookup(order,batch,{watch:true})).state,'duplicate_batch');
 });
+
+test('2916 jobStatus combinations require a bound envelope and a definite outcome',async t=>{
+ const temp=fs.mkdtempSync(path.join(os.tmpdir(),'mc-job-receipts-'));
+ t.after(()=>fs.rmSync(temp,{recursive:true,force:true}));
+ const secretFile=path.join(temp,'caller-key');
+ fs.writeFileSync(secretFile,'x'.repeat(64),{mode:0o600});
+ const order={recipientEmail:'fixture@example.test',recipient_uid:'101',templateId:7};
+ const batch='MC_fixture-job',job='original_job';
+ const coupon={id:42,member_id:101,coupon_id:7,grant_batch_no:batch};
+ let receipt;
+ const gateway=createGateway({secretFile,fetcher:async(url,init)=>{
+  if(url.pathname.endsWith('/jobStatus')){
+   assert.equal(init.method,'GET');
+   assert.equal(url.searchParams.toString(),'job_id='+job);
+   return Response.json(receipt);
+  }
+  assert.ok(url.pathname.endsWith('MemberCoupon/index'));
+  return Response.json({code:1,data:{rows:[coupon],total:1}});
+ }});
+ const issuer=createMmoexpIssuer(gateway);
+ const row={email:order.recipientEmail};
+ const shapes=[
+  {},
+  {success:0,failed:1,rows:[row]},
+  {success:0,pending_register:1,rows:[row]},
+  {success:1,rows:[{...row,member_coupon_id:42}]},
+  {success:0,failed:1,skipped_limit:1,rows:[row]},
+  {success:0,failed:1,rows:[{email:'other@example.test'}]}
+ ];
+ const statuses=[undefined,'running','pending','completed','failed','unexpected'];
+ const ids=[undefined,job,'other_job'],batches=[undefined,batch,'MC_other'];
+ let count=0;
+ for(const outerJob of ids) for(const innerJob of ids)
+ for(const outerBatch of batches) for(const innerBatch of batches)
+ for(const status of statuses) for(const [shape,outcome] of shapes.entries()){
+  receipt={code:1,job_id:outerJob,batch_no:outerBatch,
+   data:{job_id:innerJob,batch_no:innerBatch,status,...outcome}};
+  const result=await issuer.poll(order,batch,job);
+  const conflict=outerJob==='other_job'||innerJob==='other_job'||outerBatch==='MC_other'||innerBatch==='MC_other';
+  const unbound=conflict||outerJob===undefined&&innerJob===undefined;
+  const expected=unbound?'uncertain':
+   shape===0&&['running','pending'].includes(status)?'pending':
+   shape===1&&['completed','failed'].includes(status)?'failed_refundable':
+   shape===2&&['completed','failed'].includes(status)?'hold_pending_register':
+   shape===3&&[undefined,'completed'].includes(status)?'issued':'uncertain';
+  assert.equal(result.state,expected,JSON.stringify(receipt));
+  assert.equal(result.job,job);
+  assert.equal(result.jobReceiptIssue?.binding,unbound?(conflict?'conflict':'job_id_missing'):undefined);
+  count++;
+ }
+ assert.equal(count,2916);
+});
+
+test('historical unqueryable dispatch migration syncs orders and wallet and is idempotent across restarts',t=>{
+ const temp=fs.mkdtempSync(path.join(os.tmpdir(),'mc-migration-'));
+ t.after(()=>fs.rmSync(temp,{recursive:true,force:true}));
+ const {execFileSync}=require('node:child_process');
+ const run=source=>execFileSync(process.execPath,['-e',source],{
+  cwd:path.join(__dirname,'..'),env:{...process.env,P2_DATA_DIR:temp}
+ });
+ const setup=`
+  const assert=require('node:assert/strict');
+  const S=require('./local/store'),{createWallet}=require('./local/wallet');
+  const db=S.open(),owner='account:fixture',ids=['legacy-pending','legacy-partial','legacy-missing'];
+ `;
+ run(setup+`
+  const wallet=createWallet(S,{});
+  const redemptions=ids.map(orderId=>({orderId,status:'pending',couponStatus:'pending',kind:'coupon',cost:10}));
+  wallet.save(owner,{balance:20,redemptions,ticketVersion:1,ticketLedger:[]});
+  for(const [index,order] of redemptions.entries()){
+   const id=order.orderId;
+   S.q.run('INSERT INTO arena_orders VALUES(?,?,?,?,?,?)',id,owner,'fixture','pending',JSON.stringify(order),0);
+   S.q.run('INSERT INTO arena_coupon_dispatch(order_id,batch,state,job_id,reason) VALUES(?,?,?,?,?)',
+    id,'MC_'+id,index===1?'uncertain':'pending',index===2?null:'x'.repeat(65),index===1?'job_unqueryable':null);
+  }
+  db.close();
+ `);
+ const check=setup+`
+  createWallet(S,{});
+  const wallet=S.q.get('SELECT state,version FROM arena_wallets WHERE owner=?',owner);
+  assert.equal(wallet.version,4);
+  assert.equal(JSON.parse(wallet.state).balance,20);
+  for(const id of ids){
+   const row=S.q.get('SELECT status,data FROM arena_orders WHERE id=?',id);
+   assert.equal(row.status,'pending');
+   assert.equal(JSON.parse(row.data).couponStatus,'uncertain');
+   assert.equal(JSON.parse(wallet.state).redemptions.find(order=>order.orderId===id).couponStatus,'uncertain');
+   const dispatch=S.q.get('SELECT state,reason,next_at FROM arena_coupon_dispatch WHERE order_id=?',id);
+   assert.deepEqual({...dispatch},{state:'uncertain',reason:'job_unqueryable',next_at:0});
+  }
+  assert.equal(S.q.get("SELECT count(*) n FROM admin_audit WHERE action='coupon.job_unqueryable_migrated'").n,3);
+  db.close();
+ `;
+ run(check);
+ run(check);
+});

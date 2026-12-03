@@ -18,7 +18,7 @@ Node 24，使用 `npm ci --omit=dev` 安装生产依赖。将配置注入进程�
 
 - `npm test` 验证清单、子路径、静态脚本、业务回归和两端口的本地模拟集成。
 - `npm run test:browser` 验证实际页面、CSP 和两端登录。使用已有 Chromium 时设置 `MC_BROWSER_EXECUTABLE`，测试会拦截生产接口并使用测试数据。
-- 取回 PR #5 的分支后运行 `npm run test:gateway`。它用 `git show` 提取 `origin/codex/tools-hmac-gate` 的网关代码，在临时目录打开测试模式并连接回环假上游。可用 `MC_TEST_GATEWAY_REF` 指定对照提交。
+- `npm run test:gateway` 使用仓库中的 `infra/tools-hmac-gate`，在临时目录启动网关测试模式并连接回环假上游。
 - `npm run release` 重新生成源文件清单。指定空输出目录可生成发布包目录，`npm run verify:release -- <目录>` 检查其中的文件和哈希。
 
 M0 需验证主站 `carnival/user` 的邮箱、持续可用性和服务器出站访问，187 受限网关的精确查询及回执字段，社交回跳和定向券购物车自动选中。上线前确认模板档位、日预算、管理入口及素材权利。

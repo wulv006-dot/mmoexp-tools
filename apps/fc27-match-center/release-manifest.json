@@ -18,7 +18,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "829f69a972b6f8d50d0f3b83e7f5a633b273837ecf71705fa440cb4024a76f1b"
+      "sha256": "4e067473fed10c265a7534fe5d0cff47b2539a57f41c6a06c835a03d9d910857"
     },
     {
       "path": "local/admin-session.js",
@@ -38,7 +38,7 @@
     },
     {
       "path": "local/automation.js",
-      "sha256": "7d865cfe67584c840135a5062aa8d63d004f72c0ff5bdad11a3488543f67914b"
+      "sha256": "e396e96eb693dddff4b78500d5d046d101b8e67d6b17f2b868c0b09cf012f0bc"
     },
     {
       "path": "local/backup-worker.js",
@@ -58,7 +58,7 @@
     },
     {
       "path": "local/gateway-client.js",
-      "sha256": "9b6ddfc09466ee9a11be28c6466d88077c231ec479fdb8b6b479ed135483e161"
+      "sha256": "3f9e46bc71953e3145ab2d86844c3e7fb884091ce1f0670a5f2ae3d7c16c22dc"
     },
     {
       "path": "local/gateway-policy.js",
@@ -86,7 +86,7 @@
     },
     {
       "path": "local/mmoexp-issuer.js",
-      "sha256": "84afcf72e7fefad518125deedb519d75cd9935dcc8829118918bec54a72b2709"
+      "sha256": "f12ea0fefe08d4f5d4331b3a1825613f9c207400e38f2d3c2abea16422793b6b"
     },
     {
       "path": "local/mmoexp-provider.js",
@@ -862,7 +862,7 @@
     },
     {
       "path": "admin/assets/operations.js",
-      "sha256": "9a91cdbe6c1a0ba3592e669beebaf18b9843944336c497ed460ab6e6fc50aa86"
+      "sha256": "c49fca29fd2a18a06ef00f89c985a45299d6f98fa2b3822bec20f17667b4ff71"
     },
     {
       "path": "admin/assets/points-report.js",
@@ -1014,7 +1014,7 @@
     },
     {
       "path": "scripts/test-coupon-receipts.cjs",
-      "sha256": "60f8f3a09630851f3b07d898339efcb8ce2e3f27ab6b262a31d6febebe3ca305"
+      "sha256": "e765378118539b1e5eb213e4bfca01793e3367e1321e59d99f70648b2b2eb0c8"
     },
     {
       "path": "scripts/test-disrupted-matches.cjs",
@@ -1034,7 +1034,7 @@
     },
     {
       "path": "scripts/test-gateway-contract.cjs",
-      "sha256": "987e6a1bec44a4f80cb9c0967942705cf06410ec027ba80e1d4c759c470f3e1f"
+      "sha256": "a6ac3e42d7b9b30acc08fe27cde6210bb2fdefe0eb57de1136dfe9c38b87d6cd"
     },
     {
       "path": "scripts/test-host-integration.cjs",
@@ -1050,7 +1050,7 @@
     },
     {
       "path": "scripts/test-match-center.cjs",
-      "sha256": "a72100ffaf397d5e126afc44444c745f35b8a86b7f88eb8c54bbb076c8d44241"
+      "sha256": "6e59a64dd551a4e2bdd16a567b4e83564d89b944d719db4c7d71da259bb6537a"
     },
     {
       "path": "scripts/test-operations.cjs",
@@ -1102,7 +1102,7 @@
     },
     {
       "path": "scripts/test-subpath-browser.cjs",
-      "sha256": "c155d99c926b1d0bf78abbc4897b054758afa32d3b1789f9a380aa5fa0919d95"
+      "sha256": "00fa6134e702c432b041b31aed022cc473a6aaa1e0dd1aa8f04fdc0d67fbcbb3"
     },
     {
       "path": "scripts/test-wallet-snapshot-version.cjs",

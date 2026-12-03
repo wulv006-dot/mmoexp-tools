@@ -3,6 +3,7 @@ const fs=require('node:fs');
 const crypto=require('node:crypto');
 const {validJobId}=require('./gateway-policy');
 const {receiptJob}=require('./targeted-receipt');
+const jobPath='/admin/market.CouponGrant/jobStatus';
 
 function createGateway({secretFile=process.env.MC_GATEWAY_SECRET_FILE,caller=process.env.MC_GATEWAY_CALLER||'match-center',
  origin='http://127.0.0.1:18912',fetcher=fetch,timeout=100000}={}){
@@ -32,6 +33,7 @@ function createGateway({secretFile=process.env.MC_GATEWAY_SECRET_FILE,caller=pro
    }
    return {submission,data:result.data,job};
   }
+  if(path===jobPath) return {envelope:await response.json(),httpOk:response.ok};
   if(!response.ok) throw Error('gateway_http_'+response.status);
   const result=await response.json();
   if(result?.code!==1||!result.data||typeof result.data!=='object') throw Error('gateway_unconfirmed');
@@ -46,7 +48,7 @@ function createGateway({secretFile=process.env.MC_GATEWAY_SECRET_FILE,caller=pro
   grant:({templateId,batch,email})=>call('/admin/market.CouponGrant/import',null,{site_id:266,coupon_id:templateId,grant_batch_no:batch,emails:email},batch),
   job:job_id=>{
    if(!validJobId(job_id)) throw Error('job_unqueryable');
-   return call('/admin/market.CouponGrant/jobStatus',{job_id});
+   return call(jobPath,{job_id});
   },
   byMember:uid=>call('/admin/user.MemberCoupon/index',search('member_id',uid,20)),
   byBatch:batch=>call('/admin/user.MemberCoupon/index',search('grant_batch_no',batch,20)),

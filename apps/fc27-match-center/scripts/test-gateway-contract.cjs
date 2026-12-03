@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {execFileSync,fork}=require('node:child_process');
+const {fork}=require('node:child_process');
 const {createHash,randomBytes}=require('node:crypto');
 const {once}=require('node:events');
 const fs=require('node:fs');
@@ -12,23 +12,24 @@ const test=require('node:test');
 const {createGateway}=require('../local/gateway-client');
 const {validGrantEmail,validJobId}=require('../local/gateway-policy');
 
-test('match-center requests pass the PR #5 gateway with a loopback upstream', {timeout:15000},async t=>{
- const ref=process.env.MC_TEST_GATEWAY_REF||'origin/codex/tools-hmac-gate';
+test('match-center uses the main gateway and binds job outcomes to the original task', {timeout:15000},async t=>{
  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'mc-gateway-contract-'));
- let child;
+ let child,db;
  const calls=[];
+ let jobReceipt;
  const upstream=http.createServer(async(req,res)=>{
   for await(const chunk of req) void chunk;
   calls.push(req.url);
-  res.end(JSON.stringify({code:1,data:{rows:[],total:0}}));
+  res.end(JSON.stringify(req.url.startsWith(jobPath)&&jobReceipt||{code:1,data:{rows:[],total:0}}));
  });
  t.after(async()=>{
   if(child?.exitCode===null&&child.signalCode===null){child.kill();await once(child,'exit');}
   if(upstream.listening){upstream.closeAllConnections();await new Promise(resolve=>upstream.close(resolve));}
+  db?.close();
   fs.rmSync(temp,{recursive:true,force:true});
  });
  for(const name of ['gate.mjs','policy.mjs']){
-  fs.writeFileSync(path.join(temp,name),execFileSync('git',['show',ref+':infra/tools-hmac-gate/'+name]));
+  fs.copyFileSync(path.resolve(__dirname,'../../../infra/tools-hmac-gate',name),path.join(temp,name));
  }
  const {targetFor,validateGrant}=await import(pathToFileURL(path.join(temp,'policy.mjs')));
  const secret=randomBytes(32).toString('hex');
@@ -75,4 +76,51 @@ process.on('message',options=>{
  await gateway.member('101');
  assert.equal((await gateway.grant({templateId:7,batch,email})).submission,'submitted');
  assert.equal(calls.length,7);
+ process.env.P2_DATA_DIR=temp;
+ const S=require('../local/store');
+ db=S.open();
+ S.q.exec('CREATE TABLE arena_orders(id TEXT PRIMARY KEY, owner TEXT, reward_id TEXT, status TEXT, data TEXT, created_at INTEGER)');
+ const {createAutomation}=require('../local/automation');
+ const {createMmoexpIssuer}=require('../local/mmoexp-issuer');
+ const issuer=createMmoexpIssuer(gateway);
+ let time=Date.now();
+ const automation=createAutomation(S,{syncCoupon(){},refundCoupon(){assert.fail('unexpected refund');}},
+  {issuer,now:()=>time,uidLimit:100,templateLimit:100});
+ automation.setEnabled(true);
+ for(const via of ['worker','owner']){
+  for(const ids of [{outer:'foreign_job'},{},{outer:'job_1',inner:'foreign_job'},
+   {outer:'job_1',batch:'foreign_batch'},{outer:'job_1'},{inner:'job_1'}]){
+   const orderId='fixture-'+calls.length;
+   const originalBatch='MC_'+orderId;
+   const order={orderId,status:'pending',recipientEmail:email,recipient_uid:'101',templateId:7,couponAutoIssue:true,couponScene:'targeted'};
+   automation.reserve(order);
+   S.q.run('INSERT INTO arena_orders VALUES(?,?,?,?,?,?)',orderId,'fixture','discount','pending',JSON.stringify(order),time);
+   S.q.run('INSERT INTO arena_coupon_dispatch(order_id,batch,state,job_id) VALUES(?,?,?,?)',
+    orderId,originalBatch,via==='worker'?'pending':'uncertain','job_1');
+   jobReceipt={code:1,job_id:ids.outer,batch_no:ids.batch,
+    data:{job_id:ids.inner,status:'failed',success:0,failed:1,rows:[{email}]}};
+   if(via==='worker') await automation.run();
+   else await automation.reconcile(orderId,()=>{});
+   const row=S.q.get('SELECT * FROM arena_coupon_dispatch WHERE order_id=?',orderId);
+   const bound=(ids.outer==='job_1'||ids.inner==='job_1')&&!ids.batch&&ids.inner!=='foreign_job';
+   assert.equal(row.state,bound?'failed_refundable':'uncertain',JSON.stringify({via,ids}));
+   assert.equal(row.job_id,'job_1');
+   assert.equal(calls.at(-1),jobPath+'?job_id=job_1');
+   if(!bound){
+    assert.ok(row.job_receipt_issue);
+    assert.doesNotMatch(row.job_receipt_issue,/foreign_job|foreign_batch|example/);
+    const audit=S.q.get("SELECT detail FROM admin_audit WHERE action='coupon.uncertain' ORDER BY id DESC LIMIT 1");
+    assert.equal(JSON.parse(audit.detail).orderId,orderId);
+    assert.deepEqual(JSON.parse(audit.detail).jobReceiptIssue,JSON.parse(row.job_receipt_issue));
+    await assert.rejects(automation.refund(orderId,'Fixture note',()=>{},'Fixture cancellation'),/refund_not_permitted/);
+    jobReceipt={code:1,job_id:'job_1',data:{status:'running'}};
+    await automation.reconcile(orderId,()=>{});
+    assert.equal(S.q.get('SELECT state FROM arena_coupon_dispatch WHERE order_id=?',orderId).state,'uncertain');
+    jobReceipt={code:1,job_id:'job_1',data:{status:'failed',success:0,failed:1,rows:[{email}]}};
+    if(via==='worker'){time+=30000;await automation.run();}
+    else await automation.reconcile(orderId,()=>{});
+    assert.equal(S.q.get('SELECT state FROM arena_coupon_dispatch WHERE order_id=?',orderId).state,'failed_refundable');
+   }
+  }
+ }
 });

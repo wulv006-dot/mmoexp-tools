@@ -91,7 +91,7 @@ test('public and admin listeners with simulated MMOEXP and gateway',async t=>{
     assert.equal(url.searchParams.get('search[0][operator]'),'=');
     if(field==='grant_batch_no')batchReads++;
     if(field==='member_id')assert.equal(value,'101');
-    const list=visibility==='absent'||field==='grant_batch_no'&&value!==currentBatch?[]:
+    const list=visibility==='duplicates'?[202,203].map(uid=>({id:uid,member_id:uid,coupon_id:7,grant_batch_no:value})):visibility==='absent'||field==='grant_batch_no'&&value!==currentBatch?[]:
       [{id:41,member_id:visibility==='foreign'?202:101,coupon_id:7,grant_batch_no:currentBatch}];
     const shape=lookupShape==='rows'?{rows:list}:lookupShape==='both'?{list,rows:list}:lookupShape==='conflict'?{list,rows:[{}]}:{list};
     if(lookupShape==='bad-total')return reply({rows:[],total:[0]});
@@ -361,11 +361,18 @@ test('public and admin listeners with simulated MMOEXP and gateway',async t=>{
  assert.equal(batchReads,beforeRefundReads+1);
  assert.equal((await refund('Two empty batch reads')).status,409);
  time+=6*hour-1;
- visibility='issued';
+ visibility='duplicates';
  lookupShape='no-total';
  await app.wallet.automation.run();
  assert.equal(S.q.get('SELECT late_coupon_id FROM arena_coupon_dispatch WHERE order_id=?',lastOrder).late_coupon_id,null);
  time++;
+ await app.wallet.automation.run();
+ const duplicateWatch=S.q.get('SELECT * FROM arena_coupon_dispatch WHERE order_id=?',lastOrder);
+ assert.equal(duplicateWatch.watch_alert,'refund_watch_duplicate_batch');
+ assert.equal(duplicateWatch.next_at,time+6*hour);
+ assert.equal(duplicateWatch.late_coupon_id,null);
+ visibility='issued';
+ time+=6*hour;
  await app.wallet.automation.run();
  assert.equal(S.q.get('SELECT late_coupon_id FROM arena_coupon_dispatch WHERE order_id=?',lastOrder).late_coupon_id,'41');
  assert.equal(S.q.get("SELECT count(*) n FROM admin_audit WHERE action='coupon.issued_after_refund'").n,1);

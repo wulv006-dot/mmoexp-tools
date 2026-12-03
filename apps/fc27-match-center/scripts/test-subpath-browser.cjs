@@ -84,6 +84,16 @@ async function freePort(){
   await page.locator('#password-input').fill('test password only');
   await page.locator('#login-btn').click();
   await page.locator('#shell').waitFor({state:'visible'});
+  const S=require('../local/store');
+  S.q.run('INSERT INTO arena_coupon_dispatch(order_id,batch,state,job_id,reason,job_receipt_issue) VALUES(?,?,?,?,?,?)',
+   'fixture-job','MC_fixture-job','uncertain','original_job','job_receipt_unbound','{"binding":"conflict"}');
+  await page.locator('a[href="#/monitor"]').first().click();
+  const jobRow=page.getByRole('row').filter({hasText:'fixture-job'});
+  const jobAlert=jobRow.getByRole('alert').filter({hasText:'请站长核对原任务'});
+  await jobAlert.waitFor({state:'visible'});
+  assert.match(await jobAlert.getAttribute('class'),/is-danger/);
+  assert.equal(await jobRow.getByRole('button',{name:'核对',exact:true}).isEnabled(),true);
+  assert.equal(await jobRow.getByRole('button',{name:'核对后退款'}).isDisabled(),true);
   const banner='<img id="fixture-injected" src="missing" onerror="window.fixtureExecuted=true"> Test ad';
   const saved=await page.evaluate(async({banner})=>{
    const endpoint=location.pathname+'api/rpc/';

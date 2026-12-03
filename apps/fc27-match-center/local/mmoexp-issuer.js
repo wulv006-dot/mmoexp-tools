@@ -1,4 +1,5 @@
 'use strict';
+const {createHash}=require('node:crypto');
 const {rowPolicy,stable,chinaDate}=require('./coupon-templates');
 const {grantResult,receiptJob}=require('./targeted-receipt');
 const {gatewayRows}=require('./gateway-rows');
@@ -33,10 +34,9 @@ function createMmoexpIssuer(gateway,now=Date.now){
   const data=await gateway.byBatch(batch);
   if(watch){
    const lists=[data?.rows,data?.list].filter(Array.isArray);
-   const exact=lists.flat().find(row=>row?.grant_batch_no===batch&&
-    String(row.member_id)===order.recipient_uid&&String(row.coupon_id)===String(order.templateId));
+   const exact=lists.flat().find(row=>row&&match(row,order,batch));
    const duplicate=lists.some(rows=>rows.filter(row=>row?.grant_batch_no===batch).length>1);
-   if(exact) return {state:'issued',id:match(exact,order,batch)?String(exact.id):null,duplicate};
+   if(exact) return {state:'issued',id:String(exact.id),duplicate};
    if(duplicate) return {state:'duplicate_batch'};
   }
   const list=gatewayRows(data,'grant_batch_no',batch,20);
@@ -80,7 +80,29 @@ function createMmoexpIssuer(gateway,now=Date.now){
   }
   return resolve(data,order,batch);
  }
- return {precheck,lookup,issue,
-  poll:async(order,batch,job)=>resolve(await gateway.job(job),order,batch,job),catalog:gateway.catalog,autoCreateTemplates:false};
+ async function poll(order,batch,job){
+  const {envelope,httpOk}=await gateway.job(job);
+  const evidence={};
+  let jobMatches=false,conflict=false;
+  for(const [layer,payload] of [['outer',envelope],['inner',envelope?.data]]){
+   for(const [field,expected] of [['job_id',job],['batch_no',batch]]){
+    if(!payload||!Object.hasOwn(payload,field)) continue;
+    const value=payload[field];
+    const comparable=typeof value==='string'||field==='job_id'&&Number.isSafeInteger(value);
+    const matches=comparable&&String(value)===expected;
+    if(matches&&field==='job_id') jobMatches=true;
+    if(!matches) conflict=true;
+    evidence[layer+'.'+field]=matches?'match':comparable?
+     {mismatchSha256:createHash('sha256').update(String(value)).digest('hex')}:{invalid:true};
+   }
+  }
+  if(conflict||!jobMatches) return {state:'uncertain',job,reason:'job_receipt_unbound',
+   jobReceiptIssue:{binding:conflict?'conflict':'job_id_missing',fields:evidence}};
+  if(!httpOk||envelope?.code!==1||!envelope.data||typeof envelope.data!=='object') {
+   return {state:'uncertain',job,reason:'job_read_unconfirmed'};
+  }
+  return resolve(envelope.data,order,batch,job);
+ }
+ return {precheck,lookup,issue,poll,catalog:gateway.catalog,autoCreateTemplates:false};
 }
 module.exports={createMmoexpIssuer};
