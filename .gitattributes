@@ -27,3 +27,4 @@ Dockerfile text eol=lf
 runtime/** -text
 static/** -text
 server/data/routes.json -text
+.githooks/* text eol=lf

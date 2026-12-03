@@ -25,3 +25,13 @@ Thumbs.db
 *.pem
 *.key
 local-data/
+
+# Local agent and task state (shared rules remain tracked)
++.codegraph/
++.tools-local/
++.claude/settings.local.json
++CLAUDE.local.md
++.codex/
++__pycache__/
++*.pyc
++
