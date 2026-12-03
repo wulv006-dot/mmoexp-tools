@@ -1,0 +1,29 @@
+[Unit]
+Description=Tools restricted Admin gateway
+After=network.target
+
+[Service]
+User=tools-hmac-gate
+Group=tools-hmac-gate
+WorkingDirectory=/opt/tools-hmac-gate/current
+ExecStart=/usr/bin/node /opt/tools-hmac-gate/current/gate.mjs
+EnvironmentFile=-/etc/tools-hmac-gate/env
+UnsetEnvironment=GATE_TEST_MODE
+LogsDirectory=tools-hmac-gate
+LogsDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+{
+  "contextKey": "FC-27",
+  "tool": {
+    "slug": "match-center",
+    "name": "FC27 Match Center",
+    "path": "/tools/fc27/match-center",
+    "description": "Follow FC27 fixtures, make predictions, and redeem rewards.",
+    "icon": "grid",
+    "kind": "external",
+    "target": "https://www.mmoexp.com/tools/fc27/match-center/"
+  }
+}
