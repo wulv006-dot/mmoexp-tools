@@ -65,6 +65,19 @@ for fault in file manifest interrupted; do
     test -d "$BACKUP_BASE/old"
     test -d "$BACKUP_BASE/latest"
 done
+# A damaged older bundle must not block the newest upload or allow any cleanup.
+rm -rf "$BACKUP_TARGET/latest"
+bundle broken 2019-12-31T00:00:00Z
+echo "tampered" >"$BACKUP_BASE/broken/p2.db"
+if sh "$here/backup-sync.sh"; then
+    echo "Expected backup sync to report the damaged bundle" >&2
+    exit 1
+fi
+test -f "$BACKUP_TARGET/latest/p2.db"
+test -d "$BACKUP_BASE/old"
+test -d "$BACKUP_BASE/broken"
+test ! -e "$BACKUP_TARGET/broken"
+rm -rf "$BACKUP_BASE/broken"
 sh "$here/backup-sync.sh"
 test ! -e "$BACKUP_BASE/old"
 test -d "$BACKUP_BASE/latest"

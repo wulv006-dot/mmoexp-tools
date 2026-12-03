@@ -51,32 +51,46 @@ def sync(base, target):
     command = ["rsync", "-rlt", "--checksum", "--delay-updates", "--protect-args",
                "-e", "/usr/bin/ssh -F /etc/mmoexp-match-center/backup-ssh.conf"
                " -o BatchMode=yes -o StrictHostKeyChecking=yes", "--"]
-    verified = {}
+    verified, problems = {}, []
     for bundle in sorted(base.iterdir()):
         if (bundle.is_dir() and not bundle.is_symlink()
                 and not os.path.lexists(bundle / "INCOMPLETE")
                 and (bundle / "manifest.json").is_file()):
-            verified[bundle] = verify(bundle)
+            try:
+                verified[bundle] = verify(bundle)
+            except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+                problems.append(f"{bundle.name}: local verification failed: {error}")
     if not verified:
-        raise ValueError("no verified completed backup bundle available")
+        raise ValueError("; ".join(problems) or "no verified completed backup bundle available")
 
+    # The newest verified bundle goes offsite first, independent of older bundles.
     newest = max(verified, key=lambda bundle: (verified[bundle][0], bundle.name))
+    subprocess.run([*command, str(newest), target + "/"], check=True)
+
     cutoff = time.time() - 14 * 86400
     prune = []
     for bundle, (_, manifest) in verified.items():
-        subprocess.run([*command, str(bundle), target + "/"], check=True)
-        if bundle == newest or bundle.stat().st_mtime >= cutoff:
+        if bundle == newest:
             continue
-        # Independently read the stored copy back from the destination.
-        with tempfile.TemporaryDirectory(prefix="match-backup-readback-") as staging:
-            subprocess.run([*command, target + "/" + bundle.name, staging + "/"], check=True)
-            if verify(Path(staging) / bundle.name)[1] != manifest:
-                raise ValueError("offsite manifest differs from local manifest")
-        prune.append(bundle)
+        try:
+            subprocess.run([*command, str(bundle), target + "/"], check=True)
+            if bundle.stat().st_mtime >= cutoff:
+                continue
+            # Independently read the stored copy back from the destination.
+            with tempfile.TemporaryDirectory(prefix="match-backup-readback-") as staging:
+                subprocess.run([*command, target + "/" + bundle.name, staging + "/"], check=True)
+                if verify(Path(staging) / bundle.name)[1] != manifest:
+                    raise ValueError("offsite manifest differs from local manifest")
+            prune.append(bundle)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError,
+                subprocess.CalledProcessError) as error:
+            problems.append(f"{bundle.name}: {error}")
 
+    # Any problem stops this round's cleanup; every bundle stays for review.
+    if problems:
+        raise ValueError("cleanup skipped; " + "; ".join(problems))
     for bundle in prune:
         shutil.rmtree(bundle)
-
 
 try:
     sync(Path(sys.argv[1]).resolve(strict=True), sys.argv[2].rstrip("/"))

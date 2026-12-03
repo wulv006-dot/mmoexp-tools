@@ -364,7 +364,8 @@ test('checks every MemberCoupon and Member row and enforces requested limit', as
       assert.equal((await http(f.gate, path, f.headers)).status, 200);
     }
     for (const invalid of [{ list: [{ [field]: mismatch }] }, { list: [{}, { [field]: match }] },
-      { list: Array(2).fill({ [field]: match }) }, {}, { list: [], rows: [{ [field]: mismatch }] }]) {
+      { list: Array(2).fill({ [field]: match }) }, {}, { list: [], rows: [{ [field]: mismatch }] },
+      { list: [{ [field]: match, id: 1 }], rows: [{ [field]: match, id: 2 }] }]) {
       data = invalid;
       const result = await http(f.gate, path, f.headers);
       assert.equal(result.status, 502);
@@ -373,7 +374,7 @@ test('checks every MemberCoupon and Member row and enforces requested limit', as
   }
   const file = readdirSync(f.auditDir).find(name => name.endsWith('.jsonl'));
   const entries = readFileSync(join(f.auditDir, file), 'utf8').trim().split('\n').map(JSON.parse);
-  assert.equal(entries.filter(entry => entry.block_reason === 'upstream_filter_mismatch').length, 15);
+  assert.equal(entries.filter(entry => entry.block_reason === 'upstream_filter_mismatch').length, 18);
 });
 
 test('startup permits an upstream override only with explicit test mode', async t => {

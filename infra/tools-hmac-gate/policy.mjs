@@ -92,14 +92,17 @@ export function targetFor(method, raw, caller) {
 }
 
 export function matchesFilter(result, { field, value, limit }) {
-  // Validate every supported list field if the upstream returns both aliases.
+  // Accept one list carrier. If the upstream sends both aliases they must be the
+  // same records, so the forwarded response never carries more than `limit` rows.
   const data = result.data;
   const lists = ['list', 'rows'].filter(key => Object.hasOwn(data ?? {}, key));
-  return lists.length > 0 && lists.every(key => Array.isArray(data[key]) && data[key].length <= limit &&
-    data[key].every(row => {
-      const actual = row?.[field];
-      return actual === value || (field !== 'grant_batch_no' && positive(actual) && String(actual) === value);
-    }));
+  if (lists.length === 0 || !lists.every(key => Array.isArray(data[key]))) return false;
+  if (lists.length === 2 && JSON.stringify(data.list) !== JSON.stringify(data.rows)) return false;
+  const rows = data[lists[0]];
+  return rows.length <= limit && rows.every(row => {
+    const actual = row?.[field];
+    return actual === value || (field !== 'grant_batch_no' && positive(actual) && String(actual) === value);
+  });
 }
 
 export function validateGrant(data, caller) {
