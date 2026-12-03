@@ -1,16 +1,13 @@
 'use strict';
 const fs=require('node:fs');
 const path=require('node:path');
-const {createHash}=require('node:crypto');
-const {gzipSync,gunzipSync}=require('node:zlib');
-const {atomic}=require('./sports-library');
 const day=86400000;
 const expiry=[
  ['auth_sessions','expires_at',0],['mc_sessions','expires_at',0],['mc_admin_sessions','expires_at',0],
  ['auth_challenges','expires_at',day],['mc_admin_ip_failures','until_at',0],['auth_registration_events','created_at',day],
 ];
 
-function clean(store,{now=Date.now(),uploads,cache,archive,dryRun=false}){
+function clean(store,{now=Date.now(),uploads,cache,dryRun=false}){
  const {q}=store;
  const exists=table=>!!q.get("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",table);
  const counts=store.tx(()=>{
@@ -20,18 +17,6 @@ function clean(store,{now=Date.now(),uploads,cache,archive,dryRun=false}){
    const cutoff=now-retention;
    counts[table]=dryRun?q.get('SELECT count(*) n FROM '+table+' WHERE '+column+'<=?',cutoff).n
     :q.run('DELETE FROM '+table+' WHERE '+column+'<=?',cutoff).changes;
-  }
-  const before=new Date(now-365*day).toISOString();
-  const stats=q.get('SELECT count(*) n FROM admin_audit WHERE at<?',before);
-  counts.audit=stats.n;
-  if(!dryRun&&stats.n){
-   const rows=q.all('SELECT * FROM admin_audit WHERE at<? ORDER BY id',before);
-   const bytes=Buffer.from(rows.map(row=>JSON.stringify(row)).join('\n')+'\n');
-   const hash=createHash('sha256').update(bytes).digest('hex');
-   const target=path.join(archive,'audit-'+rows[0].id+'-'+rows.at(-1).id+'-'+hash+'.jsonl.gz');
-   if(!fs.existsSync(target))atomic(target,gzipSync(bytes));
-   if(!gunzipSync(fs.readFileSync(target)).equals(bytes))throw Error('audit_archive_readback_mismatch');
-   q.run('DELETE FROM admin_audit WHERE at<?',before);
   }
   return counts;
  });

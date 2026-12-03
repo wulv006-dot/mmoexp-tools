@@ -1,6 +1,18 @@
 /* Shared local preview storage. Production accounts require server persistence. */
 (function(global){
  'use strict';
+ function validPercentageCoupon(r){
+  if(r.couponType!=='percent'&&r.couponType!=='percent_fixed')return true;
+  const ratio=r.discountRatio??100-r.percentOff;
+  return Number.isFinite(ratio)&&ratio>=88&&ratio<100&&
+   Number.isFinite(r.percentOff)&&r.percentOff>0&&r.percentOff<=12&&
+   Math.abs(ratio+r.percentOff-100)<=.001&&
+   Number.isFinite(r.maxDiscount)&&r.maxDiscount>0;
+ }
+ if(typeof module==='object'&&module.exports){
+  module.exports={validPercentageCoupon};
+  return;
+ }
  var KEY='mmoexp_local_arena_v1',RULES='mmoexp_local_arena_rules_v1';
  function percentReward(id,percent,cost,minOrder,maxDiscount,monthlyStock){
   return {id,name:percent+'% Off Orders $'+minOrder+'+',kind:'coupon',categoryId:'all',cost,
@@ -43,7 +55,7 @@
   if(!Number.isFinite(r.minOrder)||r.minOrder<0)return false;
   var type=r.couponType||'fixed';if(!['fixed','percent','percent_fixed'].includes(type))return false;
   if(type==='fixed'){if(!Number.isFinite(r.couponValue)||r.couponValue<=0)return false;}
-  else if(!Number.isFinite(r.percentOff)||r.percentOff<=0||r.percentOff>12||!Number.isFinite(r.maxDiscount)||r.maxDiscount<=0)return false;
+  else if(!validPercentageCoupon(r))return false;
   if(r.validityMode==='absolute'){if(!Number.isFinite(Date.parse(r.validFrom))||(r.validUntil&&(!Number.isFinite(Date.parse(r.validUntil))||Date.parse(r.validUntil)<=Date.parse(r.validFrom))))return false;}
   else if(!Number.isSafeInteger(r.validDays)||r.validDays<0||r.validDays>3650)return false;
   if(r.couponPolicyVersion>=2){
@@ -60,7 +72,6 @@
    for(var field of ['couponTitle','couponBrief','sceneCode','couponUrl'])if(r[field]!==undefined&&typeof r[field]!=='string')return false;
    if((r.couponTitle||'').length>100||(r.couponBrief||'').length>1000||(r.sceneCode||'').length>50||(r.couponUrl||'').length>2048)return false;
    if(r.couponUrl){try{var url=new URL(r.couponUrl,'https://www.mmoexp.com');if(!['http:','https:'].includes(url.protocol)||url.username||url.password)return false;}catch{return false;}}
-   if(type!=='fixed'&&(!Number.isFinite(r.discountRatio)||r.discountRatio<=0||r.discountRatio>=100||Math.abs(r.discountRatio+r.percentOff-100)>.001))return false;
    var seen=new Set();for(var scope of r.couponScopes){var key=scope.gameId||scope.gameName.trim().toLowerCase();if(seen.has(String(key))||scope.gameId&&!id(scope.gameId)||scope.includeChildren===false)return false;seen.add(String(key));
     if(scope.productTypes!==undefined&&(!Array.isArray(scope.productTypes)||scope.productTypes.length>20||scope.productTypes.some(t=>!types.includes(t)&&!id(t))||new Set(scope.productTypes).size!==scope.productTypes.length||scope.productTypes.includes('')&&scope.productTypes.length>1))return false;
     for(var name of ['categoryIds','serverIds'])if(scope[name]!==undefined&&(!Array.isArray(scope[name])||scope[name].length>500||scope[name].some(v=>!id(v))))return false;
@@ -135,4 +146,4 @@
  }
  function claimDaily(s,now){if(!checkinConfig(rules()).enabled)throw Error('checkin_disabled');if(!s.verified)throw Error('verify_required');var status=dailyStatus(s,now);if(status.claimed)throw Error('daily_claimed');var base=rules().dailyTickets??10,extra=status.bonusTickets||0,count=base+extra;s.tickets=(s.tickets||0)+base;ticketLog(s,'daily',base,'Daily check-in · '+status.day,now);if(extra){s.tickets+=extra;s.checkinMilestoneClaims=s.checkinMilestoneClaims||[];s.checkinMilestoneClaims.push({month:status.month,day:status.cycleDay,tickets:extra,at:new Date(now).toISOString()});ticketLog(s,'monthly_milestone',extra,'Monthly check-in · '+status.cycleDay+' check-ins · '+status.month,now);}s.daily=status.day;s.dailyClaimedAt=new Date(now).toISOString();s.checkinClaims=s.checkinClaims||[];s.checkinClaims.push({day:status.day,at:new Date(now).toISOString(),tickets:count,baseTickets:base,bonusTickets:extra,points:0});log(s,'daily_ticket',0,'Daily check-in · +'+count+' prediction tickets');status.total=0;status.bonus=0;status.tickets=count;status.couponOrder=null;return status;}
  global.ArenaStore={key:KEY,rulesKey:RULES,couponValid:couponValid,rewardQuote:rewardQuote,couponLabel:couponLabel,couponTerms:couponTerms,couponScopeLabel:couponScopeLabel,couponValidityLabel:couponValidityLabel,couponDiscount:couponDiscount,checkinConfig:checkinConfig,validCheckinZone:validCheckinZone,checkinWindow:checkinWindow,checkinResetLabel:checkinResetLabel,checkinRewardCoupon:checkinRewardCoupon,dailyStatus:dailyStatus,checkinCoupon:checkinCoupon,claimDaily:claimDaily,rules:rules,read:read,write:write,log:log,commitPick:commitPick,stakeAllowance:stakeAllowance,settleMatch:settleMatch,voidMatch:voidMatch,ticketLog:ticketLog,redeemReward:redeemReward,couponEligibility:couponEligibility,categoryList:categoryList,inCategory:inCategory,setCategory:setCategory,deleteCategory:deleteCategory,saveRules:function(r){var cats=categoryList(r);r.categories=cats.map(function(c){return {id:c.id,name:c.name,parentId:c.parentId,sort:c.sort||0};});r.rewards=r.rewards.map(function(p){return Object.assign({},p,{categoryId:cats.some(function(c){return c.id===p.categoryId;})?p.categoryId:'all'});});localStorage.setItem(RULES,JSON.stringify(r));global.dispatchEvent(new Event('arena:rules'));}};
-})(window);
+})(typeof window==='undefined'?undefined:window);

@@ -15,7 +15,7 @@ async function main(){
   const counts=require('../local/maintenance').clean(store,{
    uploads:process.env.P2_UPLOAD_DIR||path.join(data,'uploads'),
    cache:process.env.P2_ESPN_CACHE_FILE,
-   archive:path.join(data,'audit-archive'),dryRun:mode==='dry-run'
+   dryRun:mode==='dry-run'
   });
   console.log(JSON.stringify({dryRun:mode==='dry-run',...counts}));
  }

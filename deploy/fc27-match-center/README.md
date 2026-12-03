@@ -82,7 +82,7 @@ MC_BOOTSTRAP_ADMIN_USERNAME=example-owner
 6. 在受控灰度窗口临时启用 Caddy 访问日志。用两个不同来源访问，确认管理侧 `remote_ip` 与实际来源一致，主站侧确认 Caddy 的 TCP peer 是否是边缘代理。默认应用不信任任何转发头。只有核对 Caddy 覆盖 `X-MC-Client-IP` 且它承载实际客户端后，将 `P2_TRUSTED_PROXIES=127.0.0.1/32` 与 `P2_CLIENT_IP_HEADER=X-MC-Client-IP` 写入 env。若公共 TCP peer 是上游代理，先批准并限定其来源，再按该代理的可信头配置 Caddy，覆盖发给应用的专用头，复验伪造头不能改变结果。清除临时日志配置。
 7. 读回两个回环监听、公开健康、管理 TLS 与登录、公共前缀无尾斜杠 308、静态资源、`/api/board` 分段返回、公共管理路径 404 和管理白名单内外访问。复核 Go 的原 `/tools` 卡片与现役工具。真实客户登录和领券分别用获准样本核对。先绑定预建模板，确认 mode 2、折后比例、强制封顶、scene 4、site 266、14 天相对有效、不可叠加及模板总额度。月库存按 UTC+8，独立于模板总量。签到模板在第 20 次累计签到配置中单独绑定。
 8. 装 backup-sync unit、timer 与脚本到约定位置。默认 root 本机 rsync，无需 SSH 文件。改本地目标时同时设置 `BACKUP_TARGET` 和 unit 的 `ReadWritePaths`。Python 3.11+ 与 rsync 必须可用。先送清单时间最新的有效包，坏包保留并报警；同名已验证本机副本保持原样。待清理旧包须超过 14 天且从目标读回校验文件大小、SHA-256 和原始 manifest。任何读回或校验问题保留旧包供检查。验收检查目标权限、manifest、哈希，并还原到隔离目录读回。两份放在同一机器同一磁盘，无法抵御磁盘和整机故障；可独立将受保护副本复制到异地。将本机目标的空间和保留需求纳入运维计划。
-9. 启用 `mmoexp-match-center-maintenance@archive.timer` 和 `mmoexp-match-center-maintenance@cleanup.timer`。先以应用用户与同一环境运行 `scripts/maintenance.cjs dry-run`。读回归档日桶、队徽哈希、清理计数与 gzip 审计文件，再查 timers 实际触发与 journal 退出码。清理审计同步记录计数。归档审计保留在数据目录 `audit-archive/`，需要时与资料库一并单独纳入备份。
+9. 启用 `mmoexp-match-center-maintenance@archive.timer` 和 `mmoexp-match-center-maintenance@cleanup.timer`。先以应用用户与同一环境运行 `scripts/maintenance.cjs dry-run`。读回归档日桶、队徽哈希与清理计数，再查 timers 实际触发与 journal 退出码。清理结果写入审计。审计行长期保存在 SQLite，随应用标准备份保留。
 
 ## M5 上架
 

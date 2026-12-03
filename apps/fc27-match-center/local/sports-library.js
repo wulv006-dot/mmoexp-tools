@@ -49,7 +49,18 @@ function sportsLibrary(root=diskRoot){
   const key=identity(url);
   if(!root||!key?.canonical)return;
   const payload=JSON.parse(body);
-  if(!Array.isArray(payload.events))throw Error('invalid_scoreboard_archive');
+  if(!Array.isArray(payload?.events)||payload.events.some(event=>!event?.id||
+   !Array.isArray(event.competitions)||!event.competitions.length||
+   !Number.isFinite(Date.parse(event.date||event.competitions[0]?.date))||
+   event.competitions.some(competition=>!Array.isArray(competition?.competitors)||
+    competition.competitors.some(entry=>!entry||typeof entry!=='object'))))throw Error('invalid_scoreboard_archive');
+  if(!payload.events.length){
+   const prior=lookup(url);
+   if(prior&&JSON.parse(prior.body).events.length){
+    console.warn('Sports library kept nonempty scoreboard',key.sport,key.league,key.day);
+    return;
+   }
+  }
   const league=payload.leagues?.[0],season=Number(league?.season?.year||payload.season?.year||payload.events[0]?.season?.year||key.day.slice(0,4));
   if(!Number.isSafeInteger(season)||season<1900||season>2200)throw Error('invalid_archive_season');
   const fetchedAt=new Date(at).toISOString();

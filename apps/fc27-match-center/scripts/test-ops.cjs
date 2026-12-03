@@ -6,13 +6,13 @@ const os=require('node:os');
 const path=require('node:path');
 const {createHash}=require('node:crypto');
 const {spawnSync}=require('node:child_process');
-const {gunzipSync}=require('node:zlib');
 const root=fs.mkdtempSync(path.join(os.tmpdir(),'mc-ops-'));
 process.env.P2_DATA_DIR=path.join(root,'data');
 const S=require('../local/store');
 const {sportsLibrary}=require('../local/sports-library');
 const {clean}=require('../local/maintenance');
 const {createWallet}=require('../local/wallet');
+const {createMmoexpIssuer}=require('../local/mmoexp-issuer');
 const day=86400000;
 test.after(()=>{S.open().close();fs.rmSync(root,{recursive:true,force:true});});
 
@@ -27,9 +27,20 @@ test('archive roundtrip preserves scoreboard and verifies downloaded badge bytes
  const dir=path.join(root,'sports'),lib=sportsLibrary(dir);
  const url='https://site.web.api.espn.com/apis/site/v2/sports/soccer/test.1/scoreboard?dates=20261203';
  const body=JSON.stringify({leagues:[{id:'9',name:'Fixture League',season:{year:2026}}],events:[{
+  id:'123',date:'2026-12-03T15:00Z',
   competitions:[{competitors:[{team:{id:'17',name:'Fixture Club',abbreviation:'FC',color:'333333',logo:'https://a.espncdn.com/test.png'},score:'2'}]}]}]});
  assert.equal(lib.lookup(url),null);
  lib.record(url,body,12345);
+ assert.deepEqual(lib.lookup(url),{t:12345,body,type:'application/json'});
+ const empty='{"events":[]}';
+ lib.record(url,empty,12346);
+ assert.deepEqual(lib.lookup(url),{t:12345,body,type:'application/json'});
+ const otherDay=url.replace('20261203','20261204');
+ lib.record(otherDay,empty,12346);
+ assert.deepEqual(lib.lookup(otherDay),{t:12346,body:empty,type:'application/json'});
+ const malformed=JSON.parse(body);
+ malformed.events.push({id:'456'});
+ assert.throws(()=>lib.record(url,JSON.stringify(malformed),12347),/invalid_scoreboard_archive/);
  assert.deepEqual(lib.lookup(url),{t:12345,body,type:'application/json'});
  assert.equal(lib.lookup(url+'&limit=1'),null);
  const badge=Buffer.from('fixture image');
@@ -42,8 +53,8 @@ test('archive roundtrip preserves scoreboard and verifies downloaded badge bytes
  assert.deepEqual(fs.readFileSync(path.join(dir,'badges','objects',manifest.sha256+'.png')),badge);
 });
 
-test('cleanup dry-run, references, expiration and gzip audit readback',()=>{
- const uploads=path.join(root,'uploads'),archive=path.join(root,'audit'),cache=path.join(root,'cache.gz');
+test('cleanup expires sessions and cache while keeping referenced uploads and audit rows',()=>{
+ const uploads=path.join(root,'uploads'),cache=path.join(root,'cache.gz');
  fs.mkdirSync(uploads);
  const now=Date.now(),age=new Date(now-31*day);
  for(const file of [path.join(uploads,'kept.png'),path.join(uploads,'orphan.png'),cache]){
@@ -54,15 +65,13 @@ test('cleanup dry-run, references, expiration and gzip audit readback',()=>{
  S.q.exec("CREATE TABLE auth_sessions (expires_at INTEGER)");
  S.q.run('INSERT INTO auth_sessions VALUES (?),(?)',now-1,now+1);
  S.q.run('INSERT INTO admin_audit(action,detail,at) VALUES (?,?,?)','old.fixture','{}',new Date(now-366*day).toISOString());
- const opts={uploads,archive,cache,now};
- assert.deepEqual(clean(S,{...opts,dryRun:true}),{auth_sessions:1,audit:1,uploads:1,espnCache:1});
+ const opts={uploads,cache,now};
+ assert.deepEqual(clean(S,{...opts,dryRun:true}),{auth_sessions:1,uploads:1,espnCache:1});
  assert.equal(S.q.get('SELECT count(*) n FROM auth_sessions').n,2);
- assert.equal(fs.existsSync(archive),false);
- assert.deepEqual(clean(S,opts),{auth_sessions:1,audit:1,uploads:1,espnCache:1});
+ assert.deepEqual(clean(S,opts),{auth_sessions:1,uploads:1,espnCache:1});
  assert.equal(fs.existsSync(path.join(uploads,'kept.png')),true);
  assert.equal(fs.existsSync(path.join(uploads,'orphan.png')),false);
- assert.equal(JSON.parse(gunzipSync(fs.readFileSync(path.join(archive,fs.readdirSync(archive)[0])))).action,'old.fixture');
- assert.equal(S.q.get("SELECT count(*) n FROM admin_audit WHERE action='old.fixture'").n,0);
+ assert.equal(S.q.get("SELECT count(*) n FROM admin_audit WHERE action='old.fixture'").n,1);
  assert.equal(S.q.get("SELECT count(*) n FROM admin_audit WHERE action='maintenance.cleanup'").n,1);
 });
 
@@ -95,6 +104,25 @@ test('five default discounts, server cap validation and UTC+8 monthly stock',asy
  await assert.rejects(wallet.act({...identity,A},'redeem',{rewardId:r.id,rewardQuote:A.rewardQuote(r),requestId:'invalid-cap'}),/invalid_coupon/);
  assert.equal(wallet.read(identity.owner,A).balance,5000);
 
+ const legacy=invalid.rewards[4];
+ delete legacy.couponPolicyVersion;
+ legacy.maxDiscount=40;
+ legacy.discountRatio=80;
+ assert.throws(()=>S.withAuditActor({...admin,role:'owner'},()=>wallet.adminRules({rules:invalid})),/invalid_coupon/);
+ S.q.run('UPDATE arena_rules SET data=? WHERE id=1',JSON.stringify(invalid));
+ const restored=wallet.engine(),reward=restored.rules().rewards[4];
+ await assert.rejects(wallet.act({...identity,A:restored},'redeem',{
+  rewardId:reward.id,rewardQuote:restored.rewardQuote(reward),requestId:'invalid-ratio'
+ }),/invalid_coupon/);
+ assert.equal(wallet.read(identity.owner,restored).balance,5000);
+ const issuer=createMmoexpIssuer({
+  template:async()=>assert.fail('invalid discount reached template lookup'),
+  grant:async()=>assert.fail('invalid discount reached grant')
+ });
+ for(const order of [legacy,{...legacy,discountRatio:88,maxDiscount:0}]){
+  assert.equal(await issuer.precheck(order),false);
+  assert.deepEqual(await issuer.issue(order,'fixture'),{state:'precheck_paused',reason:'gateway_not_submitted'});
+ }
 });
 
 test('password hash CLI accepts piped input and never prints it',async()=>{

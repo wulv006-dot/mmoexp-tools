@@ -82,7 +82,7 @@
     },
     {
       "path": "local/maintenance.js",
-      "sha256": "c71fc995a3f87dae7c72901cc6555bfa53fdeff96c3575b324d9f9f2a919333d"
+      "sha256": "8e7344406fa3ea43bd3e8824adaae90e79653383b22010f50b56d12d62303607"
     },
     {
       "path": "local/membership.js",
@@ -90,7 +90,7 @@
     },
     {
       "path": "local/mmoexp-issuer.js",
-      "sha256": "e19456ecea81871e530242022f103713157f4762aab384f45748d30aecdc6ab3"
+      "sha256": "cde234448d29b6477e549f7798f1329ee83d496dfafd54fe3e21b40301ff367e"
     },
     {
       "path": "local/mmoexp-provider.js",
@@ -122,7 +122,7 @@
     },
     {
       "path": "local/sports-library.js",
-      "sha256": "3b4f5611d31d075b22f718532fbe1e3b160106739f6b2a388b8ea709013b7e6a"
+      "sha256": "c9ff0a8a3850f4d60df313bf8ea187f026b713a9a94f06d62980e13ac33b404b"
     },
     {
       "path": "local/store.js",
@@ -182,7 +182,7 @@
     },
     {
       "path": "web/assets/arena-store.js",
-      "sha256": "206d91f2d7b53bfe2b4ed47234c2e16eba493aebddcbea090df56ffde8f4a636"
+      "sha256": "0712cd626edbd8e282c3f9421d10cfda57d5eff25c6d16474f38f6e1c03aa321"
     },
     {
       "path": "web/assets/checkin-calendar.css",
@@ -974,7 +974,7 @@
     },
     {
       "path": "scripts/maintenance.cjs",
-      "sha256": "bacc72b607328db405050cc6a95dfeb06b186ab155964de8c1b3461edc728256"
+      "sha256": "813a055d873fe401305c3ddfa9f7949276099d6c79acf3d7a89ab0069ae039f3"
     },
     {
       "path": "scripts/restore-bundle.cjs",
@@ -1070,7 +1070,7 @@
     },
     {
       "path": "scripts/test-ops.cjs",
-      "sha256": "a8f49c58735321c740299ed16937a8565d2711fb010d8924b75b39a3212e7e0d"
+      "sha256": "bdb13f5cff2c33915b5827e9b1386a4fc425e9681b488f7fba4ef9b1124f5cb1"
     },
     {
       "path": "scripts/test-order-numbers.cjs",
