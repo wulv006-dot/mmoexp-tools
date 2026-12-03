@@ -1,0 +1,50 @@
+@font-face {
+  font-family: 'Poppins';
+  src: url('../assets/fonts/poppins-400.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../assets/fonts/poppins-600.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../assets/fonts/poppins-700.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --font: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  --page-bg: #0c111c;
+  --card: #0f1624;
+  --text: #e7ecf5;
+  --muted: #8a95ab;
+  --line: rgba(255,255,255,.08);
+  font-family: var(--font);
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-theme='light'] {
+  --page-bg: #f5f3ef;
+  --card: #fffdf9;
+  --text: #1c2430;
+  --muted: #687386;
+  --line: rgba(40, 45, 55, .12);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body, #app { min-height: 100%; margin: 0; }
+body { min-width: 320px; background: var(--page-bg); }
+button, input { font: inherit; }
+.page-width { width: min(1300px, calc(100% - 40px)); margin-inline: auto; }
+@media (max-width: 620px) { .page-width { width: min(100% - 28px, 1300px); } }

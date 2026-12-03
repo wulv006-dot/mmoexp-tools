@@ -1,0 +1,32 @@
+system:
+  host: 0.0.0.0
+  addr: 18888
+  env: release
+
+gateway:
+  dataFile: /data/routes.json
+  webRoot: /app/web
+  staticRoot: /app/static
+  toolsIndexFile: /app/tools-index.html
+  canonicalOrigin: https://www.mmoexp.com
+  proxyHost: ""
+  proxyTimeoutSeconds: 30
+  upstreams: {}
+
+database:
+  dsnEnv: ""
+  maxIdleConns: 2
+  maxOpenConns: 5
+  connMaxLifetimeMinutes: 10
+  connectTimeoutSeconds: 3
+  credentialQueryTimeoutSeconds: 3
+
+auth:
+  usernameEnv: TOOLS_ADMIN_USERNAME
+  passwordHashEnv: TOOLS_ADMIN_PASSWORD_HASH
+  credentialsFile: /data/private/admin-credentials.json
+  sessionIdleMinutes: 30
+  sessionMaxHours: 8
+  cookieName: tools_admin_session
+  cookiePath: /tools-hub/api/v1/admin
+  cookieSecure: true

@@ -1,0 +1,11 @@
+# Structure only, NOT complete current config.
+# Binding, TLS and main-site proxy must be verified separately.
+http://tools.example.invalid {
+    @tools path /tools /tools/*
+    handle @tools {
+        reverse_proxy 127.0.0.1:18888
+    }
+    handle {
+        respond 404
+    }
+}

@@ -1,9 +1,11 @@
-# Structure only, NOT complete current config.
-# Binding, TLS and main-site proxy must be verified separately.
-http://tools.example.invalid {
+# Set TOOLS_PUBLIC_HOST to the public hostname in Caddy's environment.
+{$TOOLS_PUBLIC_HOST} {
     @tools path /tools /tools/*
     handle @tools {
         reverse_proxy 127.0.0.1:18888
+    }
+    handle / {
+        redir /tools 302
     }
     handle {
         respond 404

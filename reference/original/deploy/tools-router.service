@@ -1,0 +1,30 @@
+[Unit]
+Description=Dynamic Tools Transfer Station
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tools-router
+Group=tools-router
+WorkingDirectory=/srv/tools-router/current
+EnvironmentFile=/etc/tools-router.env
+ExecStart=/srv/tools-router/current/tools-router
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ReadWritePaths=/srv/tools-router/shared
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LockPersonality=true
+MemoryDenyWriteExecute=true
+
+[Install]
+WantedBy=multi-user.target

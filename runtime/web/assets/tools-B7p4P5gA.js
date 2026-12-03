@@ -1,0 +1,1 @@
+function l(o,t){return t&&/^\/tools\/[A-Za-z0-9][A-Za-z0-9._~-]{0,127}(?:\/[A-Za-z0-9][A-Za-z0-9._~-]{0,127})*$/.test(t)?t:`/tools/${encodeURIComponent(o)}`}function n(){return"/tools"}function s(o){return`/tools/${o.replace(/^\/+/,"")}`}export{l as a,n as b,s as c};

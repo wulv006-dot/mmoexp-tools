@@ -1,0 +1,19 @@
+{
+  "contexts": [
+    {
+      "contextKey": "FC-27",
+      "label": "FC-27",
+      "shortLabel": "fc27",
+      "tools": [
+        {
+          "slug": "city-paris-matchday",
+          "name": "City vs Paris Matchday",
+          "path": "/tools/fc27/city-paris-matchday",
+          "description": "FC27 Manchester City vs Paris Saint-Germain matchday bundles.",
+          "icon": "grid",
+          "kind": "static"
+        }
+      ]
+    }
+  ]
+}

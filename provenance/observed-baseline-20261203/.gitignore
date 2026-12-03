@@ -1,0 +1,36 @@
+# Runtime and secrets
+.env
+.env.*
+!.env.example
+bootstrap.env
+**/admin-credentials.json
+**/routes.json
+**/config.yaml
+*.pem
+*.key
+*.p12
+*.pfx
+*.db
+*.sqlite*
+*.log
+**/__pycache__/
+node_modules/
+venv/
+# Prebuilt/media: fingerprints only
+*.zip
+*.tar
+*.gz
+*.deb
+*.exe
+*.dll
+*.so
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.woff*
+*.ttf
+*.ico
+/tools-router
+/caddy
+/internal-evidence/
