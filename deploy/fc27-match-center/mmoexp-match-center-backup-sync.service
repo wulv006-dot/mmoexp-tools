@@ -1,0 +1,19 @@
+[Unit]
+Description=Sync completed Match Center backup bundles offsite
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=mmoexp-match-center
+Group=mmoexp-match-center
+EnvironmentFile=/etc/mmoexp-match-center/backup-sync.env
+ExecStart=/bin/sh /opt/mmoexp-match-center/ops/backup-sync.sh
+TimeoutStartSec=1h
+ReadWritePaths=/var/lib/mmoexp-match-center/backups
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
