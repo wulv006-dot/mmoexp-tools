@@ -99,6 +99,9 @@ export function matchesFilter(result, { field, value, limit }) {
   if (lists.length === 0 || !lists.every(key => Array.isArray(data[key]))) return false;
   if (lists.length === 2 && JSON.stringify(data.list) !== JSON.stringify(data.rows)) return false;
   const rows = data[lists[0]];
+  // A count, when present, must be a plain non-negative integer covering the rows.
+  if (Object.hasOwn(data, 'total') &&
+      !(Number.isSafeInteger(data.total) && data.total >= rows.length)) return false;
   return rows.length <= limit && rows.every(row => {
     const actual = row?.[field];
     return actual === value || (field !== 'grant_batch_no' && positive(actual) && String(actual) === value);
