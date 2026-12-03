@@ -1,0 +1,32 @@
+Map point data: GTABase, gtadb.org and contributors. CC BY 4.0.
+https://www.gtabase.com/gta-6/map/
+https://map.stateofleonida.net/
+https://creativecommons.org/licenses/by/4.0/
+
+Adaptations: Chinese category labels, normalized coordinates, duplicate filtering, legacy identity matching and optional image/real-world details. Reference snapshots are not live synchronized.
+
+Icons: Material Symbols by Google (Apache 2.0); game-icons.net authors Caro Asercion, Delapouite, John Colburn, Lorc and Skoll (CC BY 3.0).
+https://www.apache.org/licenses/LICENSE-2.0
+https://creativecommons.org/licenses/by/3.0/
+https://game-icons.net/
+Game map symbols: Grand Theft Auto VI, Rockstar Games.
+
+Rockstar artwork and wallpapers (2026-11-26 snapshot)
+The original download files and preview artwork remain copyright Rockstar Games.
+Source gallery: https://www.rockstargames.com/VI/media/artwork-wallpapers
+Original archive: https://media-rockstargames-com.akamaized.net/VI/downloads/artwork_wallpapers/GTAVI_Artwork_Wallpapers.zip
+144 normal-size original JPEG files are copied byte-for-byte from the official archive; no re-encoding or resizing was applied. Gallery previews use separate responsive images served by Rockstar. Two print-size files are linked to the official original print archives.
+Per-file dimensions, byte lengths and SHA-256 hashes are recorded in official-wallpapers.js.
+The Discord promotional artwork is the image specifically requested by the owner from the right sidebar of the MMOEXP reference article; invite https://discord.gg/CPhfUPZeBV.
+
+News briefs (2026-11-26): original publication metadata checked against the publishers’ public RSS feeds. Summaries independently written; each article links to its original report.
+IGN: https://feeds.feedburner.com/ign/all
+GameSpot: https://www.gamespot.com/feeds/news/
+Kotaku: https://kotaku.com/feed
+News card artwork uses the existing Rockstar artwork library and is illustrative.
+
+TGA 2026 reference sources checked 2026-11-27: https://thegameawards.com/faq ; https://thegameawards.com/news/tga-returns-december-10-2026 ; https://thegameawards.com/news/nominees-announced-tuesday-november-17 ; https://thegameawards.com/news/innovation-in-accessibility-nominee-deep-dive . Short English briefs are independently written. Source publication dates are preserved; date-only pages are shown without an invented clock time.
+
+Welcome heading font: Mr Dafoe by Alejandro Paul, from the official Google Fonts repository (https://github.com/google/fonts/tree/main/ofl/mrdafoe). Font file unchanged; SIL Open Font License retained at assets/fonts/OFL.txt.
+
+Local map-kit integration (2026-12-02): vehicle, weapon and completion reference records were supplied in gta6-map-kit; the source files identify GTABASE and GTA Wiki. No separate platform trophy list was supplied. Existing map records and personal progress are retained; supplemental positions use the same coordinate transform. Original wallpaper downloads are unchanged. Map baseline objects are stored losslessly using fflate (MIT); license: assets/fonts/FFLATE-LICENSE.txt.
