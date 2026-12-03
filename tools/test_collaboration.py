@@ -138,6 +138,21 @@ class GitIntegration(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
 
+    def test_real_gitignore_keeps_local_state_out_and_shared_rules_visible(self):
+        actual = Path(__file__).resolve().parents[1] / ".gitignore"
+        self.write({".gitignore": actual.read_bytes()})
+        local_paths = [".codegraph/index.db", ".tools-local/note.txt",
+                       ".claude/settings.local.json", "CLAUDE.local.md",
+                       ".codex/config.toml", "__pycache__/module.pyc"]
+        ignored = c.run(["git", "check-ignore", "--no-index", "--stdin"], self.root,
+                        data=("\n".join(local_paths) + "\n").encode()).decode().splitlines()
+        self.assertEqual(ignored, local_paths)
+        shared = subprocess.run(["git", "check-ignore", "--no-index", "AGENTS.md", "CLAUDE.md",
+                                 "GEMINI.md", ".agents/rules/tools-project.md"],
+                                cwd=self.root, capture_output=True)
+        self.assertEqual(shared.returncode, 1)
+        self.assertEqual(shared.stdout, b"")
+
     def test_origin_and_main_guards(self):
         c.check_origin(self.root)
         with self.assertRaises(c.CheckError):
