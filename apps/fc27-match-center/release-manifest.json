@@ -818,7 +818,7 @@
     },
     {
       "path": "admin/assets/checkin-editor.js",
-      "sha256": "fd9ca465b7c24d7c391474e00f00f21b0d16100f1d15cb03fb3037e3e7a75386"
+      "sha256": "f1805261abd8ea7c5beed7f208b9272c74195f9317c55c2dd1f2473fb4b32fc5"
     },
     {
       "path": "admin/assets/coupon-policy-editor.js",
@@ -882,7 +882,7 @@
     },
     {
       "path": "admin/assets/product-categories.js",
-      "sha256": "4f84e2a9e0461fd114988b3beaef6234c40eb8f57d08c51bb2bd755a7ebea803"
+      "sha256": "236a79294053f3f41bdc671028f8df250dfcb156a0414570fdcfda8e9a895916"
     },
     {
       "path": "admin/assets/product-manager.css",
@@ -890,7 +890,7 @@
     },
     {
       "path": "admin/assets/product-manager.js",
-      "sha256": "d64b6fe02be30ca9d3b87499cc8eb974400030a31301ceb53ee8f40f8150d493"
+      "sha256": "b0b5d68f5b0a0155cd02e75a3cf838545cb6d2f69c6264941756b46024050ae6"
     },
     {
       "path": "admin/assets/redemption-orders.js",
@@ -918,7 +918,7 @@
     },
     {
       "path": "admin/assets/ticket-checkin.js",
-      "sha256": "b2c17d9785eb7f97cd972b7616708a7649981b5d2558d697ac21b2320e2605df"
+      "sha256": "93f904ff8b9d378e9af465742317fde5e2ea2e717f5f77e7e832259c79e81006"
     },
     {
       "path": "admin/assets/ticket-milestones.js",
@@ -926,7 +926,7 @@
     },
     {
       "path": "admin/assets/ui.js",
-      "sha256": "9cb06e2098f869a9c3b6a2a76418caedd75c35983bdadbbe3d7323f2c5cb7768"
+      "sha256": "eaf3535003d8d72d03f5569e4404a7bbb0117621a4b1739917673860cb0012e4"
     },
     {
       "path": "admin/assets/workspace-clarity.css",
@@ -934,7 +934,7 @@
     },
     {
       "path": "admin/index.html",
-      "sha256": "a59db6322b226dd567d875ed5a01df53910673db19702f99140592b1141f7e62"
+      "sha256": "427c1ad9e7ceb9a2fbfa3217930a67a77d231811533a0d8f12286aafb75921e8"
     },
     {
       "path": "scripts/admin-password.cjs",
@@ -1061,6 +1061,10 @@
       "sha256": "eeb6f9bf8b6a3041717d4f0b14fe813ceb1555be409ccbf11f8c434242f3639a"
     },
     {
+      "path": "scripts/test-markup-field-names.cjs",
+      "sha256": "af9e2bd3fb97ae737aa418dd76dbcc1c90eb91396aa2df30f41f2fb56e9e3dce"
+    },
+    {
       "path": "scripts/test-match-center.cjs",
       "sha256": "11bc2646e4649d60b821ccefde0bc80e4f0d799955ed96a35f9f2778487051ea"
     },
@@ -1090,7 +1094,7 @@
     },
     {
       "path": "scripts/test-regression.cjs",
-      "sha256": "776441b5530ba05b4fe0aad438e97948d63acd3ca070f4a967797e2acde39a21"
+      "sha256": "417a8b535a4ea78866504253cd8e11ea443c46c6d362b908b6835dbb7e3946dc"
     },
     {
       "path": "scripts/test-remote-session-boundary.cjs",
