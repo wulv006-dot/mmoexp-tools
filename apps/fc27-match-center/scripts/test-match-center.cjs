@@ -13,7 +13,7 @@ test('public and admin listeners with simulated MMOEXP and gateway',async t=>{
  let database;
  t.after(()=>{for(const server of servers){server.closeAllConnections();server.close();} database?.close();fs.rmSync(temp,{recursive:true,force:true});});
  Object.assign(process.env,{P2_DATA_DIR:temp,APP_ORIGIN:'https://shop.example.test',MC_ADMIN_ORIGIN:'https://ops.example.test',
-  MC_BOOTSTRAP_ADMIN_USERNAME:'test-owner',P2_TRUST_PROXY:'1',P2_LOGIN_MODE:'mmoexp'});
+  MC_BOOTSTRAP_ADMIN_USERNAME:'test-owner',P2_TRUSTED_PROXIES:'127.0.0.1,::1',P2_CLIENT_IP_HEADER:'x-real-ip',P2_LOGIN_MODE:'mmoexp'});
  const H=require('../local/http-security'), {passwordHash}=require('../local/admin-session');
  const password='test password only';
  process.env.MC_BOOTSTRAP_ADMIN_PASSWORD_HASH=await passwordHash(password);

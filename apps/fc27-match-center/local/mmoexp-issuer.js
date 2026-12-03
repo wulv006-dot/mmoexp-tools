@@ -4,8 +4,10 @@ const {rowPolicy,stable,chinaDate}=require('./coupon-templates');
 const {grantResult,receiptJob}=require('./targeted-receipt');
 const {gatewayRows}=require('./gateway-rows');
 const {validJobId}=require('./gateway-policy');
+const {validPercentageCoupon}=require('../web/assets/arena-store');
 function createMmoexpIssuer(gateway,now=Date.now){
  async function precheck(order){
+  if(!validPercentageCoupon(order)) return false;
   const {row}=await gateway.template(order.templateId);
   if(!row||Number(row.id)!==Number(order.templateId)||Number(row.status)!==1||
      !Number.isSafeInteger(Number(row.fetch_qty))||Number(row.fetch_qty)<0||
@@ -75,6 +77,7 @@ function createMmoexpIssuer(gateway,now=Date.now){
    data.rows.some(row=>row?.member_coupon_id&&!['0',0].includes(row.member_coupon_id)));
  }
  async function issue(order,batch){
+  if(!validPercentageCoupon(order)) return {state:'precheck_paused',reason:'gateway_not_submitted'};
   const {submission,data,job=receiptJob(data),envelope}=await gateway.grant({templateId:Number(order.templateId),batch,email:order.recipientEmail});
   if(job&&!validJobId(job)) return {state:'uncertain',job,reason:'job_unqueryable'};
   const {conflict,evidence}=receiptBinding(envelope,data,batch,job);

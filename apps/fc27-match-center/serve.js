@@ -4,6 +4,7 @@ const fs=require('node:fs');
 const os=require('node:os');
 const path=require('node:path');
 const {URL}=require('node:url');
+const library=require('./local/sports-library').sportsLibrary();
 const H=require('./local/http-security');
 const S=require('./local/store');
 const rpc=require('./local/rpc');
@@ -71,7 +72,7 @@ function cachePeek(k) {
    disk every couple of minutes and restored on boot: the first reader after a
    restart is served the same stale-then-refresh answer as everybody else
    instead of carrying the cold start. */
-const SNAP_FILE = path.join(os.tmpdir(), 'p2-bucket-snapshot.gz');
+const SNAP_FILE = process.env.P2_ESPN_CACHE_FILE||path.join(os.tmpdir(), 'p2-bucket-snapshot.gz');
 function saveSnapshot() {
   try {
     const out = {};
@@ -99,7 +100,7 @@ function loadSnapshot() {
       try { obj = JSON.parse(raw.toString()); } catch (e3) { return; }
       let n = 0;
       Object.keys(obj).forEach(k => {
-        if (cache.has(k) || !obj[k] || !obj[k].body) return;
+        if (cache.has(k) || !obj[k] || !obj[k].body || Date.now()-obj[k].t>30*86400000) return;
         cache.set(k, obj[k]);
         n++;
       });
@@ -178,7 +179,11 @@ function upstream(rawUrl, opts) {
   const bust = /[?&]_nc=/.test(rawUrl);
   const url = rawUrl.replace(/[?&]_nc=\d+/g, '');
   if (!bust) {
-    const hit = cachePeek(url);
+    let hit = cachePeek(url);
+    if (!hit) {
+      try { hit = library.lookup(url); if(hit) cacheSet(url,hit); }
+      catch(error) { console.error('Sports library read failed:',error.message); }
+    }
     if (hit) {
       const age = Date.now() - hit.t;
       if (age <= ttlFor(url)) {
@@ -200,7 +205,7 @@ function upstream(rawUrl, opts) {
   }
   const running = inflight.get(url);
   if (running) return running;
-  const p = withSlot(() => upstreamFetch(rawUrl, url), low)
+  const p = withSlot(() => upstreamFetch(rawUrl, url, opts?.archive), low)
     .then(o => { o.key = url; return o; })
     .finally(() => inflight.delete(url));
   inflight.set(url, p);
@@ -241,7 +246,7 @@ function sendUpstream(req, res, out) {
 }
 
 /* ---- upstream fetch with one retry ---------------------------------- */
-async function upstreamFetch(rawUrl, keyUrl) {
+async function upstreamFetch(rawUrl, keyUrl, archive=false) {
   const url = rawUrl;
   const ckey = keyUrl || rawUrl;
 
@@ -275,7 +280,10 @@ async function upstreamFetch(rawUrl, keyUrl) {
       if (!body.trim()) throw new Error('empty body');
       /* stored under the clean key, so a `_nc` poll also warms the copy the
          next page reads */
-      cacheSet(ckey, { t: Date.now(), body, type });
+      const t=Date.now();
+      cacheSet(ckey, { t, body, type });
+      try { library.record(ckey,body,t); }
+      catch(error) { if(archive)throw error; console.error('Sports library write failed:',error.message); }
       return { body, type, cached: false };
     } catch (e) {
       clearTimeout(timer);
@@ -618,4 +626,13 @@ function createApp({gateway=require('./local/gateway-client').createGateway(), m
  return {publicServer,adminServer,start,wallet};
 }
 if(require.main===module)createApp().start();
-module.exports={createApp};
+async function archiveSports(){
+ const paths=[-7,-1,0,1].flatMap(offset=>WARM_LEAGUES.map(league=>'https://site.web.api.espn.com/apis/site/v2/sports/'+league+'/scoreboard?dates='+utcDay(offset)+'&_nc='+Date.now()));
+ let failures=0;
+ for(let i=0;i<paths.length;i+=5){
+  const results=await Promise.allSettled(paths.slice(i,i+5).map(url=>upstream(url,{low:true,archive:true})));
+  failures+=results.filter(result=>result.status==='rejected').length;
+ }
+ return {scoreboards:paths.length-failures,failures,badges:await library.badges()};
+}
+module.exports={createApp,archiveSports};

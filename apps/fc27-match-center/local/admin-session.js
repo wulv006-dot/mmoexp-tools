@@ -14,7 +14,7 @@ async function passwordHash(password){
  const salt=crypto.randomBytes(16).toString('hex');
  return 'scrypt$'+salt+'$'+(await derive(password,salt)).toString('hex');
 }
-function createAdminSessions(S,{now=Date.now,bootstrapUser=process.env.MC_BOOTSTRAP_ADMIN_USERNAME,bootstrapHash=process.env.MC_BOOTSTRAP_ADMIN_PASSWORD_HASH}={}){
+function createAdminSessions(S,{now=Date.now,bootstrapUser=process.env.MC_BOOTSTRAP_ADMIN_USERNAME??(process.env.MC_BOOTSTRAP_ADMIN_PASSWORD_HASH?'example-owner':undefined),bootstrapHash=process.env.MC_BOOTSTRAP_ADMIN_PASSWORD_HASH}={}){
  for(const [column,type] of Object.entries({username:'TEXT',password_hash:'TEXT',failed_attempts:'INTEGER NOT NULL DEFAULT 0',locked_until:'INTEGER NOT NULL DEFAULT 0'})){
   if(!S.q.get("SELECT 1 FROM pragma_table_info('admin_users') WHERE name=?",column)) S.q.exec('ALTER TABLE admin_users ADD COLUMN '+column+' '+type);
  }

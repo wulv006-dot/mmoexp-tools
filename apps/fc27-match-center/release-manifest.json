@@ -2,11 +2,11 @@
   "files": [
     {
       "path": "serve.js",
-      "sha256": "b183f88c52f27783ed81b9492d9664d67a1197f9a73f699be4986458e207d4ea"
+      "sha256": "d6b91f4b348f7516d283e4ec8a3e03d7c03c3c1cf876287e42969e6c9e56529e"
     },
     {
       "path": "package.json",
-      "sha256": "987890488d5a54304c48663b2362c829c8ef3080e80ab7bbdcf618b98abd8fb4"
+      "sha256": "2db161ac0579bbcb4bf9e1aa1ca2c15aeb0554316d60a1c03160021b38c8d569"
     },
     {
       "path": "package-lock.json",
@@ -14,7 +14,7 @@
     },
     {
       "path": ".env.example",
-      "sha256": "17824bc6c9b77e6f2d86204133b1441769a89f996841bccc771a2686d34cf8bf"
+      "sha256": "207caa0657eae65785c0aae5d11b4f8ea81bf38eb481d6498b7dc2f4ad514573"
     },
     {
       "path": "README.md",
@@ -22,7 +22,7 @@
     },
     {
       "path": "local/admin-session.js",
-      "sha256": "047e231d9fb5da5ed4bb6e88530870028a1db942fbdd39f353ec1ba94881278c"
+      "sha256": "34bde030cb3cc9e1384956f04c78b6127d4d9473c0bdf8c1b6891cd31e98eafc"
     },
     {
       "path": "local/admin-version.js",
@@ -34,7 +34,7 @@
     },
     {
       "path": "local/auth.js",
-      "sha256": "335cffd691d8d3feec35dc0de27b38d328955d2b5af4f3e88d0fbdb49d80e328"
+      "sha256": "fc89300c0b0a7227e6e26e364b8baa4f6e7b3b65af13cc14c6b589f8a5f4d856"
     },
     {
       "path": "local/automation.js",
@@ -70,7 +70,7 @@
     },
     {
       "path": "local/http-security.js",
-      "sha256": "eeecba85a6f1741550a8ef0be4b0e3ef0d6eb74a41f6cb08f77f7fb11725267f"
+      "sha256": "f3f51cf7cd178adf19d782e37655e4d4e9d8c20689d13c0cb3cce0d33ea70cc9"
     },
     {
       "path": "local/mailer.js",
@@ -81,12 +81,16 @@
       "sha256": "6ff46e35a91fc4a7aba33c9053663227c6704a52b2bd7c3ca1e356e5b296b004"
     },
     {
+      "path": "local/maintenance.js",
+      "sha256": "8e7344406fa3ea43bd3e8824adaae90e79653383b22010f50b56d12d62303607"
+    },
+    {
       "path": "local/membership.js",
       "sha256": "4fc3ff20060ffc090e1676f035b0b11ef2467c05f21e4df0fa933af31ce78558"
     },
     {
       "path": "local/mmoexp-issuer.js",
-      "sha256": "e19456ecea81871e530242022f103713157f4762aab384f45748d30aecdc6ab3"
+      "sha256": "cde234448d29b6477e549f7798f1329ee83d496dfafd54fe3e21b40301ff367e"
     },
     {
       "path": "local/mmoexp-provider.js",
@@ -117,6 +121,10 @@
       "sha256": "273b5bca803489f618860207fbb2ee77d6675955caca36eea432fc6ebd2e6ef5"
     },
     {
+      "path": "local/sports-library.js",
+      "sha256": "c9ff0a8a3850f4d60df313bf8ea187f026b713a9a94f06d62980e13ac33b404b"
+    },
+    {
       "path": "local/store.js",
       "sha256": "6c1ec3ed900ddb21a0a35f0a2bd6c474c9016a83f5fc836a96d71cc55c7af996"
     },
@@ -126,7 +134,7 @@
     },
     {
       "path": "local/wallet.js",
-      "sha256": "f0111fad90e186c0e2a493ec7df26af00108c8a97d32c167d60a220e9436815e"
+      "sha256": "33df581e13cfbbbc2a3407756dcd9efa4b3a5a7bee2094f79af7dae29837dccb"
     },
     {
       "path": "web/account.html",
@@ -174,7 +182,7 @@
     },
     {
       "path": "web/assets/arena-store.js",
-      "sha256": "c712a6a63fd1e32dc336e11009f6ef27e0f3ba9bf4d1f29fdf902c4f02ae0171"
+      "sha256": "0712cd626edbd8e282c3f9421d10cfda57d5eff25c6d16474f38f6e1c03aa321"
     },
     {
       "path": "web/assets/checkin-calendar.css",
@@ -426,7 +434,7 @@
     },
     {
       "path": "web/assets/local-arena.js",
-      "sha256": "5767b2bf55f9efdca04f6ab6ffd4bd548245db7b8ca363d0b436cde3212e76ea"
+      "sha256": "e08b03769131c55e1d79d89de0f78ee2df21b192bb7665b157af0e0b5c683065"
     },
     {
       "path": "web/assets/login-drawer.css",
@@ -526,7 +534,7 @@
     },
     {
       "path": "web/assets/rewards-store.js",
-      "sha256": "3f259f8dcc7fff30f8d853e2479bdd1a1c46ce45bdc527e86c15abc2067ff96f"
+      "sha256": "4b909893d94793f3d6950eaaef9c76d2900b294ac73e782731fa1016f45c5489"
     },
     {
       "path": "web/assets/safe-markup.js",
@@ -810,11 +818,11 @@
     },
     {
       "path": "admin/assets/checkin-editor.js",
-      "sha256": "f550a2b76fb055e502330465f768979edccc3249929e6166fa44ebee18120656"
+      "sha256": "fd9ca465b7c24d7c391474e00f00f21b0d16100f1d15cb03fb3037e3e7a75386"
     },
     {
       "path": "admin/assets/coupon-policy-editor.js",
-      "sha256": "50e9c510f2eaa203803f2ded0124ef086cf942e8ca01b21f2c390c12d14af4c5"
+      "sha256": "b4660881c4dd5cf4cb9a16f4a56150f7ed7b57ebfa85fb25d7aceab70ae62e81"
     },
     {
       "path": "admin/assets/experience.css",
@@ -882,7 +890,7 @@
     },
     {
       "path": "admin/assets/product-manager.js",
-      "sha256": "cf9ec9afe1ff535746641ef0d53091e052754491fdd0ac312c414297d8e2b5b2"
+      "sha256": "d64b6fe02be30ca9d3b87499cc8eb974400030a31301ceb53ee8f40f8150d493"
     },
     {
       "path": "admin/assets/redemption-orders.js",
@@ -930,7 +938,7 @@
     },
     {
       "path": "scripts/admin-password.cjs",
-      "sha256": "6f5dab4183595f4877c49dff5da4bce7c65576eadff4fc5218de7fcdfe89a3e4"
+      "sha256": "16dfb7a4949f90d7fa407c357f1462c42ca4c17402c0de7dd4096e459cedc627"
     },
     {
       "path": "scripts/backup-bundle.cjs",
@@ -963,6 +971,10 @@
     {
       "path": "scripts/helpers/result-review-fixture.cjs",
       "sha256": "0d3729060d014ec7317abd5bfd6f60bb2fd3ee1605fe8dd918430d1f6017cea9"
+    },
+    {
+      "path": "scripts/maintenance.cjs",
+      "sha256": "813a055d873fe401305c3ddfa9f7949276099d6c79acf3d7a89ab0069ae039f3"
     },
     {
       "path": "scripts/restore-bundle.cjs",
@@ -1050,11 +1062,15 @@
     },
     {
       "path": "scripts/test-match-center.cjs",
-      "sha256": "6bf4e3e0b1b63001a8b1a17f5a45833e525fcea15b545e373d7696030891a8c7"
+      "sha256": "11bc2646e4649d60b821ccefde0bc80e4f0d799955ed96a35f9f2778487051ea"
     },
     {
       "path": "scripts/test-operations.cjs",
       "sha256": "69549dd0a752124ed41fec1945c0455b33d7cc8263e7ee29ea8c2d42ba5d9edf"
+    },
+    {
+      "path": "scripts/test-ops.cjs",
+      "sha256": "bdb13f5cff2c33915b5827e9b1386a4fc425e9681b488f7fba4ef9b1124f5cb1"
     },
     {
       "path": "scripts/test-order-numbers.cjs",

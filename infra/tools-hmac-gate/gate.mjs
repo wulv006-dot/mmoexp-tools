@@ -28,7 +28,7 @@ function auditStore(dir, now) {
     if (day === today) return day;
     const cutoff = new Date(Date.parse(today) - 89 * 86400000).toISOString().slice(0, 10);
     for (const name of readdirSync(dir)) {
-      const match = /^(?:audit|quota)-(\d{4}-\d{2}-\d{2})\.(?:jsonl|json)$/.exec(name);
+      const match = /^(?:audit|quota)-(\d{4}-\d{2}-\d{2})\.(?:jsonl(?:\.1(?:\.gz)?)?|json)$/.exec(name);
       if (match && match[1] < cutoff) unlinkSync(join(dir, name));
     }
     let stored = {};

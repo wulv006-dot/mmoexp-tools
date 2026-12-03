@@ -1,7 +1,7 @@
 name: PR fast
 on:
   pull_request:
-    branches: [main]
+    branches: [main, t3/fc27-match-center-app]
   push:
     branches: [main]
 permissions:

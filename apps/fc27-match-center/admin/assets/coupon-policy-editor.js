@@ -15,8 +15,8 @@
    select('折扣模式','couponType',r.couponType||'fixed',[['fixed','固定值'],['percent','百分比']])+
    field('满多少钱（USD，0 为无门槛）','minOrder',r.minOrder??0,'number','min="0" step="0.01" required')+
    field('减多少钱（USD）','couponValue',r.couponValue??1,'number','min="0.01" step="0.01" required')+
-   field('折后比例（80 = 八折，优惠 20%）','discountRatio',r.discountRatio??100-(r.percentOff??10),'number','min="0.01" max="99.99" step="0.01" required')+
-   '<p class="hint" data-ratio-note></p>'+field('封顶金额（USD，0 不封顶）','maxDiscount',r.maxDiscount??0,'number','min="0" step="0.01" required')+
+   field('折后比例（88 = 优惠 12%）','discountRatio',r.discountRatio??100-(r.percentOff??10),'number','min="88" max="99.99" step="0.01" required')+
+   '<p class="hint" data-ratio-note></p>'+field('必填封顶金额（USD）','maxDiscount',r.maxDiscount??0,'number','min="0.01" step="0.01" required')+
    select('是否累加折扣码','couponStackable',r.stackable?'yes':'no',[['no','否'],['yes','是']])+
    field('限制领取数（主站总上限，0 不限制；商城库存另算）','claimLimit',r.claimLimit??0,'number','min="0" step="1" required')+
    field('用户最大领取次数（0 不限制）','userClaimLimit',r.userClaimLimit??0,'number','min="0" step="1" required')+

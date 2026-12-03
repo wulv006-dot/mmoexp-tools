@@ -5,14 +5,17 @@ here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 export BACKUP_BASE="$tmp/local" BACKUP_TARGET="$tmp/offsite"
-mkdir "$BACKUP_BASE" "$BACKUP_TARGET" "$tmp/bin"
+mkdir -m 0700 "$BACKUP_BASE" "$BACKUP_TARGET" "$tmp/bin"
 export PATH="$tmp/bin:$PATH"
 
 # Copy into the simulated destination, with optional independent readback faults.
 cat >"$tmp/bin/rsync" <<'STUB'
 #!/bin/sh
 set -eu
-while [ "$1" != -- ]; do shift; done
+while [ "$1" != -- ]; do
+    [ "$1" != -e ] || { echo "Local rsync must not use SSH" >&2; exit 2; }
+    shift
+done
 shift
 source=$1
 destination=$2
@@ -84,4 +87,12 @@ test -d "$BACKUP_BASE/latest"
 test -f "$BACKUP_TARGET/old/uploads/sample.txt"
 test -f "$BACKUP_BASE/interrupted/INCOMPLETE"
 test ! -e "$BACKUP_TARGET/interrupted"
+# A changed source cannot replace a verified root-owned destination bundle.
+echo 'changed fixture' >"$BACKUP_BASE/latest/p2.db"
+bundle latest 2020-01-03T00:00:00Z
+if sh "$here/backup-sync.sh"; then
+    echo 'Expected a destination manifest collision' >&2
+    exit 1
+fi
+test "$(cat "$BACKUP_TARGET/latest/p2.db")" = 'database fixture'
 echo 'backup-sync tests passed'

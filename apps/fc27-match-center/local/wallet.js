@@ -36,8 +36,32 @@ function createWallet(S,auth,options={}){
   const rules=inventoryRules(A);rules.guest=0;
   return {state:s,rules,owner,revision:Number(S.q.get('SELECT version FROM arena_wallets WHERE owner=?',owner).version),snapshotEpoch,snapshotEpochAt};
  }
- function inventoryRules(A=engine()){const rules=A.rules();rules.rewards=rules.rewards.map(r=>{const total=r.claimLimit>0?Math.min(r.stock,r.claimLimit):r.stock;const available=stock(r);return Object.assign({},r,{availableStock:available,totalStock:total,redeemedCount:S.q.get('SELECT count(*) n FROM arena_orders WHERE reward_id=? AND status<>?',r.id,'cancelled').n});});return rules;}
- function stock(r){const limit=r.claimLimit>0?Math.min(r.stock,r.claimLimit):r.stock;return Math.min(limit,Math.max(0,limit+(r.stockOffset||0)-S.q.get('SELECT count(*) n FROM arena_orders WHERE reward_id=? AND status<>?',r.id,'cancelled').n));}
+ const chinaMonth=()=>new Date(now()+8*3600000).toISOString().slice(0,7);
+ const chinaMonthStart=()=>Date.parse(chinaMonth()+'-01T00:00:00+08:00');
+ function redeemed(r){
+  const args=[r.id,'cancelled'];
+  let sql='SELECT count(*) n FROM arena_orders WHERE reward_id=? AND status<>?';
+  if(Number.isSafeInteger(r.monthlyStock)){
+   const [year,month]=chinaMonth().split('-').map(Number);
+   sql+=' AND created_at>=? AND created_at<?';
+   args.push(chinaMonthStart(),Date.UTC(year,month,1)-8*3600000);
+  }
+  return S.q.get(sql,...args).n;
+ }
+ function stockLimit(r){return r.monthlyStock??(r.claimLimit>0?Math.min(r.stock,r.claimLimit):r.stock);}
+ function inventoryRules(A=engine()){
+  const rules=A.rules();
+  rules.rewards=rules.rewards.map(r=>({...r,availableStock:stock(r),totalStock:r.monthlyStock===null?null:stockLimit(r),redeemedCount:redeemed(r)}));
+  return rules;
+ }
+ function stock(r){
+  if(r.monthlyStock===null)return Number.MAX_SAFE_INTEGER;
+  const limit=stockLimit(r),offset=r.monthlyStock===undefined||r.stockOffsetMonth===chinaMonth()?r.stockOffset||0:0;
+  return Math.min(limit,Math.max(0,limit+offset-redeemed(r)));
+ }
+ function validCoupon(p){
+  return engine().couponValid(p)&&(!p.couponAutoIssue||(/^[1-9]\d*$/.test(String(p.templateId||''))&&p.couponScene==='targeted'));
+ }
  function nextOrderId(){
   // Order dates follow the local operating time (UTC+8). The caller's wallet
   // transaction reserves the sequence together with the order and the debit.
@@ -97,8 +121,9 @@ function createWallet(S,auth,options={}){
     if(result.rewardType!=='points'){
      if(!require('./gateway-policy').validGrantEmail(account.email)) throw err('coupon_email_unsupported',409);
      const reward=result.coupon;
+     const alreadyClaimed=reward?.monthlyCheckin&&S.q.get("SELECT 1 FROM arena_orders WHERE json_extract(data,'$.recipient_uid')=? AND json_extract(data,'$.source')='checkin' AND created_at>=?",checkinUid,chinaMonthStart());
      result.couponUnavailable=true;
-     if(reward&&reward.enabled!==false&&reward.couponScene==='targeted'&&reward.couponAutoIssue===true&&
+     if(!alreadyClaimed&&reward&&reward.enabled!==false&&reward.couponScene==='targeted'&&reward.couponAutoIssue===true&&
         /^[1-9]\d*$/.test(String(reward.templateId||''))&&account.email&&account.mmoexpUserId&&stock(reward)>0&&A.couponValid(reward)){
       const order=A.checkinCoupon(s,reward,result,at);
       S.q.exec('SAVEPOINT checkin_coupon');
@@ -126,7 +151,12 @@ function createWallet(S,auth,options={}){
   if(owner&&actor.role!=='owner')throw err('owner_required',403);
   return actor;
  }
- function adminRules(body){authorize();const r=body.rules;if(r){r.guest=0;r.verify=0;}if(!r||!Array.isArray(r.rewards)||r.rewards.length>500)throw err('invalid_rules');for(const k of ['guest','verify','daily','minStake','matchStakeLimit','couponEveryDays','couponMonthlyLimit','loginTickets','dailyTickets','correctCoins'])if(!Number.isSafeInteger(r[k])||r[k]<0||r[k]>100000)throw err('invalid_rules');if(r.checkin&&r.checkin.ticketMilestones!==undefined){const ms=r.checkin.ticketMilestones,seen=new Set();if(!Array.isArray(ms)||ms.length>31||ms.some(m=>!m||!Number.isSafeInteger(m.day)||m.day<1||m.day>31||!Number.isSafeInteger(m.tickets)||m.tickets<1||m.tickets>100000||seen.has(m.day)||!seen.add(m.day)))throw err('invalid_checkin_milestones');}const ids=new Set();for(const p of r.rewards){if(!p.id||ids.has(p.id)||!Number.isSafeInteger(p.cost)||p.cost<1||!Number.isSafeInteger(p.stock)||p.stock<0)throw err('invalid_reward');if(p.kind==='coupon'&&(!engine().couponValid(p)||p.couponAutoIssue===true&&(!/^[1-9]\d*$/.test(String(p.templateId||''))||p.couponScene!=='targeted')))throw err('invalid_coupon');const old=engine().rules().rewards.find(x=>x.id===p.id);p.stockOffset=old?.stockOffset||0;if(p.setRemainingStock!==undefined){const limit=p.claimLimit>0?Math.min(p.stock,p.claimLimit):p.stock;if(!Number.isSafeInteger(p.setRemainingStock)||p.setRemainingStock<0||p.setRemainingStock>limit)throw err('invalid_remaining_stock');if(old&&p.expectedRemainingStock!==stock(old))throw err('stock_changed_refresh');const used=S.q.get('SELECT count(*) n FROM arena_orders WHERE reward_id=? AND status<>?',p.id,'cancelled').n;p.stockOffset=p.setRemainingStock-limit+used;S.audit('inventory.adjust',{rewardId:p.id,total:p.stock,remaining:p.setRemainingStock,previous:old?stock(old):0});}delete p.setRemainingStock;delete p.expectedRemainingStock;delete p.availableStock;delete p.totalStock;delete p.redeemedCount;ids.add(p.id);}const value=JSON.stringify(r);if(Buffer.byteLength(value)>2*1024*1024)throw err('rules_too_large');S.q.run('INSERT INTO arena_rules(id,data) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data,version=version+1',value);S.audit('arena.rules.save',{products:r.rewards.length});return {ok:true};}
+ function adminRules(body){authorize();const r=body.rules;if(r){r.guest=0;r.verify=0;}if(!r||!Array.isArray(r.rewards)||r.rewards.length>500)throw err('invalid_rules');for(const k of ['guest','verify','daily','minStake','matchStakeLimit','couponEveryDays','couponMonthlyLimit','loginTickets','dailyTickets','correctCoins'])if(!Number.isSafeInteger(r[k])||r[k]<0||r[k]>100000)throw err('invalid_rules');if(r.checkin&&r.checkin.ticketMilestones!==undefined){const ms=r.checkin.ticketMilestones,seen=new Set();if(!Array.isArray(ms)||ms.length>31||ms.some(m=>!m||!Number.isSafeInteger(m.day)||m.day<1||m.day>31||!Number.isSafeInteger(m.tickets)||m.tickets<1||m.tickets>100000||seen.has(m.day)||!seen.add(m.day)))throw err('invalid_checkin_milestones');}if(r.checkin?.rewards!==undefined&&!Array.isArray(r.checkin.rewards))throw err('invalid_checkin_coupon');
+ for(const [index,entry] of (r.checkin?.rewards||[]).entries()){
+  const p=entry?.coupon;
+  if(p&&!engine().couponValid(p))throw err('invalid_checkin_coupon');
+  if(p?.monthlyCheckin&&(index!==19||p.percentOff!==3||p.maxDiscount!==3||p.minOrder!==20||p.validDays!==14||p.stackable||p.couponType!=='percent'||p.couponSite!=='mmoexp'||p.couponScene!=='targeted'))throw err('invalid_checkin_coupon');
+ }const ids=new Set();for(const p of r.rewards){if(!p.id||ids.has(p.id)||!Number.isSafeInteger(p.cost)||p.cost<1||!Number.isSafeInteger(p.stock)||p.stock<0||p.monthlyStock!==undefined&&p.monthlyStock!==null&&(!Number.isSafeInteger(p.monthlyStock)||p.monthlyStock<0))throw err('invalid_reward');if(p.kind==='coupon'&&!validCoupon(p))throw err('invalid_coupon');const old=engine().rules().rewards.find(x=>x.id===p.id);p.stockOffset=old?.stockOffset||0;p.stockOffsetMonth=old?.stockOffsetMonth;if(p.setRemainingStock!==undefined){const limit=stockLimit(p);if(p.monthlyStock===null||!Number.isSafeInteger(p.setRemainingStock)||p.setRemainingStock<0||p.setRemainingStock>limit)throw err('invalid_remaining_stock');if(old&&p.expectedRemainingStock!==stock(old))throw err('stock_changed_refresh');const used=redeemed(p);p.stockOffset=p.setRemainingStock-limit+used;p.stockOffsetMonth=chinaMonth();S.audit('inventory.adjust',{rewardId:p.id,total:p.stock,remaining:p.setRemainingStock,previous:old?stock(old):0});}delete p.setRemainingStock;delete p.expectedRemainingStock;delete p.availableStock;delete p.totalStock;delete p.redeemedCount;ids.add(p.id);}const value=JSON.stringify(r);if(Buffer.byteLength(value)>2*1024*1024)throw err('rules_too_large');S.q.run('INSERT INTO arena_rules(id,data) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data,version=version+1',value);S.audit('arena.rules.save',{products:r.rewards.length});return {ok:true};}
  function orders(body){authorize();return S.q.all('SELECT owner,data FROM arena_orders ORDER BY created_at DESC LIMIT 500').map(x=>({...JSON.parse(x.data),owner:x.owner}));}
  function updateOrder(body){return S.tx(()=>{authorize(true);const row=S.q.get('SELECT * FROM arena_orders WHERE id=?',body.orderId);if(!row)throw err('order_not_found',404);const o=JSON.parse(row.data);if(o.kind==='coupon')throw err('coupon_workflow_required',409);if(['cancelled','completed'].includes(o.status))throw err('order_closed');if(!['approved','completed','cancelled'].includes(body.status))throw err('invalid_status');const A=engine(),s=read(row.owner,A),stored=s.redemptions.find(x=>x.orderId===o.orderId);if(!stored)throw err('order_not_found');if(body.status==='completed'&&!String(body.tracking||'').trim())throw err('delivery_reference_required');if(body.status==='cancelled'){s.balance+=o.cost;A.log(s,'refund',o.cost,'Cancelled '+o.orderId);o.cancelledAt=new Date(now()).toISOString();}if(body.status==='completed')o.completedAt=new Date(now()).toISOString();o.status=body.status;o.tracking=String(body.tracking||'').slice(0,500);if(o.kind==='coupon'&&o.status==='completed')o.couponStatus='issued_to_mmoexp_account';Object.assign(stored,o);save(row.owner,s);S.q.run('UPDATE arena_orders SET status=?,data=? WHERE id=?',o.status,JSON.stringify(o),o.orderId);S.audit('arena.order.'+o.status,{orderId:o.orderId,reference:o.tracking});return {ok:true};});}
  function updateCoupon(id,update){

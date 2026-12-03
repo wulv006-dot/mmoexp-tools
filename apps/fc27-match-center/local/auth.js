@@ -78,7 +78,7 @@ function createAuth(S, options = {}) {
   if(!url.pathname.startsWith('/api/auth/'))return false;
   const json=(status,value)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(value));};
   const token=H.cookie(req,'mc_session');
-  const secure=!!req.socket.encrypted||(process.env.P2_TRUST_PROXY==='1'&&req.headers['x-forwarded-proto']==='https');
+  const secure=!!req.socket.encrypted||(require('./http-security').trustedProxy(req)&&req.headers['x-forwarded-proto']==='https');
   const cookie=(value,maxAge)=>'mc_session='+value+'; Path='+(H.base||'/')+'; HttpOnly; SameSite=Lax; Max-Age='+maxAge+(secure?'; Secure':'');
   try {
    if(req.method==='GET'&&url.pathname==='/api/auth/providers'){json(200,{mode,configured:true,mainLoginEnabled:!!main,emailEnabled:!main});return true;}

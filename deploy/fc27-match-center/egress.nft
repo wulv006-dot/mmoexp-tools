@@ -1,0 +1,16 @@
+table inet mmoexp_match_center {
+    chain output {
+        type filter hook output priority filter; policy accept;
+        meta skuid "mmoexp-match-center" ct direction reply accept
+        meta skuid "mmoexp-match-center" ip daddr 127.0.0.1 tcp dport 18912 accept
+        meta skuid "mmoexp-match-center" udp dport 53 accept
+        meta skuid "mmoexp-match-center" ip daddr != 127.0.0.0/8 tcp dport 53 accept
+        meta skuid "mmoexp-match-center" ip6 daddr != ::1 tcp dport 53 accept
+        meta skuid "mmoexp-match-center" ip daddr 127.0.0.0/8 counter reject
+        meta skuid "mmoexp-match-center" ip6 daddr ::1 counter reject
+        meta skuid "mmoexp-match-center" ip daddr { 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16, 198.18.0.0/15 } counter reject
+        meta skuid "mmoexp-match-center" ip6 daddr { fc00::/7, fe80::/10 } counter reject
+        meta skuid "mmoexp-match-center" fib daddr type unicast tcp dport 443 accept
+        meta skuid "mmoexp-match-center" counter reject
+    }
+}

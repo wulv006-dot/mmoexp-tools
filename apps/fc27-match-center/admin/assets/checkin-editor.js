@@ -41,14 +41,18 @@
    var old=document.querySelector('#checkin-coupon-dialog');if(old){old.close();old.remove();}
    var day=Number(rows.querySelector('[data-checkin-target="'+index+'"]').value)||index+1,c=Object.assign(defaultCoupon(day),coupons[index]||{}),dialog=document.createElement('dialog');
    dialog.id='checkin-coupon-dialog';dialog.className='checkin-coupon-dialog';document.body.append(dialog);
-   dialog.innerHTML=window.mcMarkup('<form><h2>绑定签到券 · 第 '+day+' 次签到</h2><label>定向券<select class="inp" name="binding"><option value="">暂不绑定</option>'+targeted.map(function(r){return '<option value="'+esc(r.id)+'" '+(String(r.templateId)===String(c.templateId)?'selected':'')+'>'+esc(r.name)+' · #'+esc(r.templateId)+'</option>';}).join('')+'</select></label><p class="hint">列表来自商城已绑定定向模板的券。应用后请保存签到设置。</p><button class="btn" type="button" data-checkin-close>取消</button> <button class="btn primary" type="submit">应用</button></form>');
+   dialog.innerHTML=window.mcMarkup('<form><h2>绑定签到券 · 第 '+day+' 次签到</h2><label>定向券<select class="inp" name="binding"><option value="">暂不绑定</option>'+targeted.map(function(r){return '<option value="'+esc(r.id)+'" '+(String(r.templateId)===String(c.templateId)?'selected':'')+'>'+esc(r.name)+' · #'+esc(r.templateId)+'</option>';}).join('')+'</select></label>'+(c.monthlyCheckin?'<label>预建签到模板 ID<input class="inp" name="templateId" inputmode="numeric" pattern="[1-9][0-9]*" value="'+esc(c.templateId||'')+'"></label><label>模板总额度<input class="inp" name="claimLimit" type="number" min="0" step="1" value="'+esc(c.claimLimit||0)+'"></label>':'')+'<p class="hint">列表来自商城已绑定定向模板的券。应用后请保存签到设置。</p><button class="btn" type="button" data-checkin-close>取消</button> <button class="btn primary" type="submit">应用</button></form>');
    var editor=dialog.querySelector('form');
    dialog.querySelector('[data-checkin-close]').onclick=function(){dialog.close();};
    dialog.addEventListener('close',function(){dialog.remove();});
    editor.onsubmit=function(event){
     event.preventDefault();
     var reward=targeted.find(function(r){return r.id===editor.elements.binding.value;});
-    coupons[index]=reward?Object.assign({},reward):Object.assign({},c,{templateId:null,couponAutoIssue:false});
+    if(c.monthlyCheckin){
+     const templateId=reward?.templateId||dialog.querySelector('[name=templateId]').value.trim();
+     coupons[index]={...c,templateId:templateId||null,couponAutoIssue:!!templateId,
+      claimLimit:reward?.claimLimit??Number(dialog.querySelector('[name=claimLimit]').value),userClaimLimit:reward?.userClaimLimit??c.userClaimLimit};
+    }else coupons[index]=reward?Object.assign({},reward):Object.assign({},c,{templateId:null,couponAutoIssue:false});
     dialog.close();totals();dirty();
    };
    dialog.showModal();
