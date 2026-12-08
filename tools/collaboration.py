@@ -240,7 +240,8 @@ def diff_paths(root, base, head):
 
 def classify(paths):
     result = {"backend": False, "frontend": False, "docker": False, "assets": False,
-              "match_center": False, "tools_hmac_gate": False, "match_center_backup": False}
+              "match_center": False, "tools_hmac_gate": False, "match_center_backup": False,
+              "gta_news": False}
     for path in paths:
         safe_path(path)
         if path.startswith(("server/", "db/")):
@@ -249,6 +250,8 @@ def classify(paths):
             result["frontend"] = True
         elif path.startswith("apps/fc27-match-center/"):
             result["match_center"] = True
+        elif path.startswith("apps/gta6-news/"):
+            result["gta_news"] = True
         elif path.startswith("infra/tools-hmac-gate/"):
             result["tools_hmac_gate"] = True
         elif path.startswith("deploy/fc27-match-center/backup-sync"):
@@ -301,6 +304,11 @@ def ci(root, base, head):
         run([executable("go"), "test", "./..."], root / "server", capture=False)
     if scope["frontend"]:
         frontend_build(root)
+    if scope["gta_news"]:
+        news = root / "apps" / "gta6-news"
+        run([sys.executable, "-B", "-m", "unittest", "-v", "test_proxy"], news, capture=False)
+        for script in sorted((news / "public").glob("*.js")):
+            run([executable("node"), "--check", str(script)], news, capture=False)
     if scope["match_center"] or scope["tools_hmac_gate"]:
         npm = executable("npm")
         with tempfile.TemporaryDirectory(prefix="mmoexp-tools-match-center-") as temp:
