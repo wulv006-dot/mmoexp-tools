@@ -1,0 +1,52 @@
+/* A stationary illustrated city behind independently scrolling content. */
+body:not(.console-mode){background:#271333;color:#fff3fb;--pink:#ff9dce;--muted:#d0bbd6;--line:#ff80bd38}
+#app{position:relative;z-index:1}.vice-backdrop{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,#351c4c66,#3618439c 65%,#1d1232cc),url('../wallpapers/originals/Postcards/Vice_City/Vice_City_Postcard_landscape.jpg') center center/cover no-repeat}
+.vice-backdrop:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 25%,#b66db214,transparent 65%),linear-gradient(90deg,transparent,#25152c38 30%,#25152c38 70%,transparent)}
+.vice-comic{position:absolute;top:-5vh;bottom:-5vh;width:clamp(150px,17vw,350px);display:grid;grid-template-rows:1fr 1fr 1.3fr;gap:9px;filter:brightness(.72) saturate(.85)}.vice-comic-left{left:-20px;transform:rotate(-7deg)}.vice-comic-right{right:-20px;transform:rotate(7deg)}.vice-comic i{display:block;border:7px solid #160f22;background-size:cover;background-repeat:no-repeat;box-shadow:0 4px 16px #15081d66}
+.vice-comic-left i:nth-child(1){background-image:url('../wallpapers/originals/Jason_Lucia_Motel/Jason_and_Lucia_Motel_landscape.jpg');background-position:65% center}.vice-comic-left i:nth-child(2){background-image:url('../wallpapers/originals/Real_Dimez/Real_Dimez_landscape.jpg');background-position:60% center}.vice-comic-left i:nth-child(3){background-image:url('../wallpapers/originals/Boobie_Ike/Boobie_Ike_landscape.jpg');background-position:55% center}
+.vice-comic-right i:nth-child(1){background-image:url('../wallpapers/originals/Jason_and_Lucia_02/Jason_and_Lucia_02_landscape.jpg');background-position:60% center}.vice-comic-right i:nth-child(2){background-image:url('../wallpapers/originals/Jason_Lucia_Motel/Jason_and_Lucia_Motel_landscape.jpg');background-position:68% center}.vice-comic-right i:nth-child(3){background-image:url('../wallpapers/originals/Real_Dimez/Real_Dimez_landscape.jpg');background-position:72% center}
+.console-mode .vice-backdrop,.public-map .vice-backdrop{display:none}
+body:not(.console-mode) .header{background:#1b1026f5;border-bottom:1px solid #fa89bf54;box-shadow:0 3px 25px #210d2e55}
+.hero{min-height:510px}.hero:before{background-position:center top!important}.hero:after{background:linear-gradient(90deg,#171125d9 0%,#24152e91 31%,#22112814 65%),linear-gradient(0deg,#271333,transparent 24%)!important}.hero .wrap{padding-top:100px;padding-bottom:105px}
+body:not(.console-mode) :is(.feature-map,.news-feature,.library-home-card,.discovery-home,.discovery-directory,.side-box,.discord-promo,.wallpaper-tile,.wallpaper-full,.guide-tile,.custom-card,.no-content,.ad-banner){border:1px solid #ff8ac1a3;border-radius:24px 24px 28px 12px;box-shadow:0 12px 32px #17091e55,0 0 20px #f65aa312,inset 0 1px 0 #ffc6e92b}
+body:not(.console-mode) :is(.news-feature,.library-home-card,.discovery-home,.discovery-directory,.side-box,.wallpaper-tile,.guide-tile,.custom-card){background:linear-gradient(135deg,#35213ceF,#20152cef)}
+body:not(.console-mode) :is(.feature-map,.news-feature,.library-home-card,.wallpaper-tile,.guide-tile){transition:border-color .18s,box-shadow .18s}
+body:not(.console-mode) :is(.feature-map,.news-feature,.library-home-card,.wallpaper-tile,.guide-tile):hover{border-color:#ffb2da;box-shadow:0 16px 35px #17091e66,0 0 24px #f968b029}
+body:not(.console-mode) .ad-banner:not(.has-image){background:#301d37b3;color:#ddaccc;border-style:dashed;letter-spacing:.12em}
+body:not(.console-mode) .news-layout>:first-child{min-width:0;padding:26px 28px;background:linear-gradient(135deg,#2c1a35f2,#20162ced);border:1px solid #ff8ac194;border-radius:26px 26px 28px 12px;box-shadow:0 15px 35px #180b2459}
+body:not(.console-mode) :is(.article,.discovery-article,.site-info-page,.custom-page){background:linear-gradient(135deg,#2d1c38f5,#21162cf5);border:1px solid #ff8ac1a3;border-radius:28px 28px 32px 14px;padding:36px;margin-top:34px;margin-bottom:44px;box-shadow:0 18px 45px #180b2466}
+body:not(.console-mode) .news-layout .discovery-article{margin:0;padding:28px}
+body:not(.console-mode) .wallpaper-downloads{padding:26px;background:#291a34ef;border:1px solid #ff8ac1a3;border-radius:25px 25px 28px 12px}
+body:not(.console-mode) .discovery-grid{gap:7px}body:not(.console-mode) .discovery-cell{background:#7b3f6440;border:1px solid #ec81b631;border-radius:10px 10px 13px 5px;color:#ffe0f2}body:not(.console-mode) .discovery-cell:hover{background:#b75c8a55;border-color:#ff93c6;color:#fff}body:not(.console-mode) .discovery-cell>small{color:#d3a6c4}
+body:not(.console-mode) :is(.discovery-section h2,.discovery-home h4){color:#ffd3ed;border-left-color:#ff8dc7}body:not(.console-mode) .discovery-tabs button{color:#dfb6d3}body:not(.console-mode) .discovery-tabs button.active{color:#ffc3e3;border-color:#ff91c7}
+body:not(.console-mode) .guide-map-callout{background:#6e38583b;border-color:#f386ba70;border-radius:18px 18px 22px 8px}body:not(.console-mode) .guide-map-callout strong{color:#ffe3f4}
+body:not(.console-mode) .section-head h2{color:#fff3fb;text-shadow:0 3px 10px #24132b}body:not(.console-mode) .section-head h2:before{background:#ff92c9;box-shadow:0 0 11px #ff66b766;border-radius:4px}body:not(.console-mode) .filter{border-radius:20px}body:not(.console-mode) .filter.active{border-color:#ff8bc18c;background:#b7477b35;color:#ffbedf}
+body:not(.console-mode) .story-row{border-bottom-color:#e78db82b}body:not(.console-mode) .story-row img{border-radius:14px}body:not(.console-mode) .btn{border-radius:12px 12px 16px 6px}body:not(.console-mode) .footer{background:#201329e8;border-top:1px solid #f68abe64}
+body:not(.console-mode) .wallpaper-home.full-artwork-card>.wallpaper-home-copy{background:#281a32}
+@media(max-width:1600px){.vice-comic{opacity:.5;width:180px}.vice-comic-left{left:-85px}.vice-comic-right{right:-85px}}
+@media(max-width:1100px){.vice-comic{display:none}.hero{min-height:460px}}
+@media(max-width:780px){.hero{min-height:450px}.hero:before{background-size:auto 100%!important;background-position:59% top!important}.hero:after{background:linear-gradient(90deg,#191024bb,#24152e4d),linear-gradient(0deg,#271333,transparent 35%)!important}body:not(.console-mode) .news-layout>:first-child{padding:20px 17px}body:not(.console-mode) :is(.article,.discovery-article,.site-info-page,.custom-page){padding:23px 18px;margin-top:22px;border-radius:22px 22px 25px 10px}body:not(.console-mode) .wallpaper-downloads{padding:20px}.vice-backdrop{background-position:58% center}}
+/* Keep the title clear of Lucia's face at desktop widths. */
+@media(min-width:781px){.hero .wrap{padding-top:45px;padding-bottom:45px}.hero h1.hero-welcome{width:min(38vw,600px);margin-left:-14px}}
+body:not(.console-mode) .discovery-toolbar .search-field{background:#6e38582b;border-color:#ff8ac15c;border-radius:12px}body:not(.console-mode) :is(.discovery-note,.discovery-section>header>span){color:#cdb1cc}
+/* Keep both characters to the right of the headline, without cropping their heads. */
+@media(min-width:781px){.hero{background:#30475d}.hero:before{transform:translateX(clamp(75px,7vw,135px));background-repeat:no-repeat}.hero:after{background:linear-gradient(90deg,#20162e 0%,#20162ef5 12%,#24152e80 34%,#22112810 65%),linear-gradient(0deg,#271333,transparent 24%)!important}}
+/* One complete portrait on each side. Narrow screens show the city instead of cropped people. */
+.vice-comic{display:none;top:110px;bottom:24px;width:calc((100vw - 1240px)/2 - 34px);max-width:340px;transform:none;opacity:1;filter:brightness(.7) saturate(.85)}
+.vice-comic i{width:100%;height:100%;border:0;box-shadow:none;background-size:contain;background-position:center center!important;background-repeat:no-repeat!important}
+.vice-comic-left{left:16px}.vice-comic-right{right:16px}
+.vice-comic-left i:nth-child(1){background-image:url('../wallpapers/originals/Boobie_Ike/Boobie_Ike_portrait.jpg')}
+.vice-comic-right i:nth-child(1){background-image:url('../wallpapers/originals/Raul_Bautista/Raul_Bautista_portrait.jpg')}
+@media(min-width:1600px){.vice-comic{display:block}}
+body:not(.console-mode) .home-content>.ad-banner.has-image{width:100%;margin:8px auto 44px;border:1px solid #ff8ac1a3;border-radius:23px 23px 28px 12px;background:#291a34;box-shadow:0 12px 32px #17091e55;overflow:hidden}
+.home-content>.ad-banner.has-image img{width:100%;height:auto;max-height:none;object-fit:contain;display:block}
+.home-content>.ad-banner a:focus-visible{outline:3px solid #ffb2da;outline-offset:-4px}
+@media(max-width:780px){body:not(.console-mode) .home-content>.ad-banner.has-image{margin-bottom:30px;border-radius:16px}}
+@media(min-width:1600px){.vice-comic{display:flex;align-items:center}.vice-comic i{height:auto;aspect-ratio:9/16;flex-shrink:0;border:1px solid #ff8ac153;border-radius:22px;overflow:hidden;box-shadow:0 14px 35px #1b0b2e55}}
+
+/* Compact store banner: original lettering and figure keep their display scale. */
+.home-content>.compact-banner .compact-ad-art{display:block;position:relative;aspect-ratio:2800/492;overflow:hidden;background:linear-gradient(110deg,#9295b7,#e2bdcc 46%,#8db6cc)}
+.home-content>.compact-banner .compact-ad-art img{position:absolute;inset:0 auto auto 0;width:100%;height:auto;max-height:none;object-fit:contain;pointer-events:none}
+.compact-ad-art .ad-title-art{mask-image:linear-gradient(to right,#000 46.2%,transparent 50%),linear-gradient(to bottom,#000 48%,transparent 54%);mask-composite:intersect;transform:translateY(-14.43%)}
+.compact-ad-art .ad-person-art{mask-image:linear-gradient(to right,transparent 47%,#000 51%)}
+.compact-ad-art .ad-store-art{mask-image:linear-gradient(to right,transparent 13%,#000 15.5%,#000 34.5%,transparent 37%),linear-gradient(to bottom,transparent 50%,#000 53%,#000 67%,transparent 70%);mask-composite:intersect;transform:translateY(-18%)}
