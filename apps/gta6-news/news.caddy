@@ -1,0 +1,8 @@
+@gtaNews path /tools/gta6/leonida-atlas/api/news/*
+handle @gtaNews {
+    reverse_proxy 127.0.0.1:18916 {
+        header_up -Cookie
+        header_up -Authorization
+        header_up -Proxy-Authorization
+    }
+}
