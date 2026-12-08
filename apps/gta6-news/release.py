@@ -49,6 +49,18 @@ def confirm_feed(url, host=None):
         raise RuntimeError("Live feed not ready")
 
 
+def wait_for_feed(url, host=None):
+    deadline = time.monotonic() + 50
+    while True:
+        try:
+            confirm_feed(url, host)
+            return
+        except (OSError, ValueError, RuntimeError):
+            if time.monotonic() >= deadline:
+                raise
+            time.sleep(1)
+
+
 def restore():
     meta = json.loads((SAVE / "plan.json").read_bytes())
     for path in (INDEX, CADDY):
@@ -69,8 +81,18 @@ def install():
     html, config = INDEX.read_bytes(), CADDY.read_bytes()
     if sha(html) != ORIGINAL or (SAVE / "plan.json").exists():
         raise RuntimeError("Unexpected entry or existing release record")
-    if UNIT.exists() or APP.exists() or WANT.is_symlink():
-        raise RuntimeError("Existing installation needs an explicit upgrade plan")
+    reuse = APP.exists() or UNIT.exists()
+    if WANT.is_symlink() or WANT.exists():
+        raise RuntimeError("Existing enabled installation")
+    if reuse:
+        # A rolled-back attempt leaves the exact stopped service and its cache.
+        files = {APP / name: HERE / name for name in ("proxy.py", "news.caddy")}
+        files[UNIT] = HERE / UNIT.name
+        inactive = subprocess.run(["systemctl", "is-active", UNIT.name],
+                                  capture_output=True, text=True).stdout.strip() == "inactive"
+        if not inactive or any(not dest.is_file() or dest.read_bytes() != src.read_bytes()
+                               for dest, src in files.items()):
+            raise RuntimeError("Existing installation differs from this stopped revision")
     marker = b"\t\t@tools path /tools /tools/*"
     if config.count(marker) != 2:
         raise RuntimeError("Unexpected ingress structure")
@@ -93,21 +115,14 @@ def install():
     shutil.copy2(CADDY, SAVE / CADDY.name)
     shutil.copy2(INDEX, SAVE / INDEX.name)
     replace(SAVE / "plan.json", json.dumps({CADDY.name:sha(changed), INDEX.name:sha(entry)}).encode())
-    APP.mkdir()
+    APP.mkdir(exist_ok=reuse)
     try:
         for name in ("proxy.py", "news.caddy"):
             replace(APP / name, (HERE / name).read_bytes())
         replace(UNIT, (HERE / UNIT.name).read_bytes())
         cmd("systemctl", "daemon-reload")
         cmd("systemctl", "enable", "--now", UNIT.name)
-        for attempt in range(4):
-            try:
-                confirm_feed("http://127.0.0.1:18916" + ROOT)
-                break
-            except OSError:
-                if attempt == 3:
-                    raise
-                time.sleep(2)
+        wait_for_feed("http://127.0.0.1:18916" + ROOT)
         candidate = HERE / "candidate.Caddyfile"
         replace(candidate, changed)
         cmd(str(INGRESS / "caddy"), "validate", "--config", str(candidate), "--adapter", "caddyfile")
@@ -117,7 +132,7 @@ def install():
             raise RuntimeError("Concurrent update detected")
         replace(CADDY, changed)
         cmd("systemctl", "restart", "mmoexp-tools-ingress")
-        confirm_feed("http://" + ingress_ip + ROOT, "www.mmoexp.com")
+        wait_for_feed("http://" + ingress_ip + ROOT, "www.mmoexp.com")
         replace(INDEX, entry)
         print("Installed", sha(entry))
     except BaseException:

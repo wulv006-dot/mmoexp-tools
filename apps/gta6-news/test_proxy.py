@@ -2,8 +2,10 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from proxy import IMAGE, ROOT, Mirror, merged_feed
+from release import wait_for_feed
 
 
 def story(key="one", source="one", version=1):
@@ -13,6 +15,13 @@ def story(key="one", source="one", version=1):
 
 
 class MirrorTest(unittest.TestCase):
+    def test_ingress_readiness_after_restart(self):
+        with patch("release.confirm_feed", side_effect=[ConnectionRefusedError(), None]) as probe:
+            with patch("release.time.sleep") as sleep:
+                wait_for_feed("http://127.0.0.1/feed", "www.mmoexp.com")
+        self.assertEqual(probe.call_count, 2)
+        sleep.assert_called_once()
+
     def test_history_status_and_recovery(self):
         now = [100]
         source = {"items": [story(), story("two","two")], "status":{"lastSuccessAt":"first"}}
